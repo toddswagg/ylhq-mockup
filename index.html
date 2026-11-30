@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><script>(function(){try{var u=new URL(location.href);if(u.searchParams.get("v")!=="r50"){u.searchParams.set("v","r50");location.replace(u.toString())}}catch(e){}})()</script><script id="r41-redir">(function(){var M={"subscriptions":"#/datahub","sub/list-source":"#/datahub?s=list-source","sub/skip-tracing":"#/datahub?s=skip-tracing","sub/list-organizer":"#/datahub","sub/returned-mail":"#/returned-mail"},API="api-builder/?v=r60#/overview/6";function fix(h){if(/^integrations\?tab=templates/.test((h||"").replace(/^#\/?/,"")))return"#/my-templates";var k=(h||"").replace(/^#\/?/,"").split("?")[0];if(k==="test-proof")return"API";return M[k]||null}function go(){var r=fix(location.hash);if(r==="API"){location.replace(new URL(API,location.href).href);return true}if(r){history.replaceState(null,"",location.pathname+location.search+r);return true}return false}go();window.addEventListener("hashchange",function(e){var r=fix(location.hash);if(r==="API"){e.stopImmediatePropagation();location.replace(new URL(API,location.href).href)}else if(r){e.stopImmediatePropagation();location.hash=r}},true)})()</script><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><script>(function(){try{var u=new URL(location.href);if(u.searchParams.get("v")!=="r50"){u.searchParams.set("v","r50");location.replace(u.toString())}}catch(e){}})()</script><script id="r41-redir">(function(){var M={"subscriptions":"#/datahub","sub/list-source":"#/datahub?s=list-source","sub/skip-tracing":"#/datahub?s=skip-tracing","sub/list-organizer":"#/datahub","sub/returned-mail":"#/returned-mail"},API="api-builder/?v=r61#/overview/6";function fix(h){if(/^integrations\?tab=templates/.test((h||"").replace(/^#\/?/,"")))return"#/my-templates";var k=(h||"").replace(/^#\/?/,"").split("?")[0];if(k==="test-proof")return"API";return M[k]||null}function go(){var r=fix(location.hash);if(r==="API"){location.replace(new URL(API,location.href).href);return true}if(r){history.replaceState(null,"",location.pathname+location.search+r);return true}return false}go();window.addEventListener("hashchange",function(e){var r=fix(location.hash);if(r==="API"){e.stopImmediatePropagation();location.replace(new URL(API,location.href).href)}else if(r){e.stopImmediatePropagation();location.hash=r}},true)})()</script><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yellow Letter HQ (MOCKUP, not the live site)</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2420,7 +2420,7 @@ body.embed .tpl-saved{max-width:900px;margin:0 auto}
  <a href="#/postcards" data-p="postcards"><i>3</i>Postcards + Half Page</a>
  <a href="#/letters" data-p="letters"><i>4</i>Letters</a>
  <a href="#/handwritten" data-p="real-handwritten"><i>5</i>Handwritten (Real Handwritten section)</a>
- <a href="#/custom-template" data-p="custom-template"><i>6</i>Design a New Mail Piece</a><a href="#/design-with-ai" data-p="design-with-ai"><i>6a</i>Design it with AI</a><a href="api-builder/?v=r60#/overview/6" data-p="test-proof"><i>6b</i>Test Order &amp; Proof (in the API)</a>
+ <a href="#/custom-template" data-p="custom-template"><i>6</i>Design a New Mail Piece</a><a href="#/design-with-ai" data-p="design-with-ai"><i>6a</i>Design it with AI</a><a href="api-builder/?v=r61#/overview/6" data-p="test-proof"><i>6b</i>Test Order &amp; Proof (in the API)</a>
  <a href="#/cart" data-p="cart"><i>8</i>Cart (demo)</a>
  <a href="#/checkout" data-p="checkout"><i>9</i>Checkout (demo)</a>
  <h5>HQ DataHub</h5>
@@ -6534,7 +6534,7 @@ bp("integrations","Integrations",function(root,arg,Q){var v=Q.v||"",t=Q.tab||"";
   var tb='<div class="bp-mock" style="background:#fff"><span>Section:</span>'+tabs.map(function(x){return '<a class="chip'+(x[0]===t?" on":"")+'" href="#/integrations'+(x[0]?"?tab="+x[0]:"")+'">'+x[1]+'</a>'}).join("")+'<a class="chip" href="#/api-orders">API order history</a></div>';
   var body;
   if(t==="templates")body='<div class="panel" style="padding:26px"><div data-ylib data-ctx="main" data-new="#/custom-template"></div></div>';
-  else if(t==="wallet")body='<div class="panel" style="max-width:860px;padding:0;border:0;background:none;box-shadow:none"><iframe id="wlf" title="Account balance" src="api-builder/?v=r60&embed=proof#/overview/4" style="width:100%;height:1100px;border:0;display:block" scrolling="no"></iframe></div>';
+  else if(t==="wallet")body='<div class="panel" style="max-width:860px;padding:0;border:0;background:none;box-shadow:none"><iframe id="wlf" title="Account balance" src="api-builder/?v=r61&embed=proof#/overview/4" style="width:100%;height:1100px;border:0;display:block" scrolling="no"></iframe></div>';
   else body='<div class="panel" style="max-width:860px"><h3 style="font-size:18px;margin-bottom:4px">API key</h3><p class="muted" style="margin:0 0 12px">Send it in the <code>X-API-Key</code> header on every call. Keep it private, like a password.</p>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="apiK" value="'+KEYM+'" readonly aria-label="API key" style="flex:1;min-width:240px;font-family:ui-monospace,Menlo,monospace"><button class="btn sec" id="apiShow">Show</button><button class="btn" id="apiCopy">Copy</button></div>'+
     '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Mockup, example only. No key is shown. Lost it? <a href="'+lnk("lost-api-key","Lost API Key")+'">Get a new key</a>.</p>'+
@@ -8705,7 +8705,7 @@ setInterval(run,600);window.addEventListener("hashchange",function(){setTimeout(
  '.dz-c{background:#fff;border-radius:16px;width:min(1240px,100%);height:min(96vh,980px);max-height:96vh;overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}'+
  '.dz-h{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid #ECE7D6;position:sticky;top:0;background:#fff;z-index:2}'+
  '.dz-h h2{margin:0;font:800 20px Montserrat,sans-serif;color:#262626}.dz-x{border:0;background:#f4f4f5;border-radius:99px;width:36px;height:36px;font-size:20px;cursor:pointer}'+
- '.dz-b{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:24px;padding:20px 24px}'+
+ '.dz-b{display:block;padding:20px 24px}'+
  '.dz-sec{margin:0 0 16px}.dz-sec>b{display:block;font:700 13px Montserrat,sans-serif;color:#262626;margin:0 0 8px}'+
  '.dz-lay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}'+
  '.dz-lay button{border:1.5px solid #ECE7D6;border-radius:14px;background:#fff;padding:10px;text-align:left;cursor:pointer;font:600 12px "Open Sans",sans-serif;color:#52525b}'+
@@ -8714,15 +8714,10 @@ setInterval(run,600);window.addEventListener("hashchange",function(){setTimeout(
  '.dz-f input,.dz-f textarea,.dz-f select{border:1.5px solid #E4E4E7;border-radius:12px;padding:10px 12px;font:400 14px "Open Sans",sans-serif;width:100%;box-sizing:border-box;background:#fff}'+
  '.dz-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}'+
  '.dz-up{border:2px dashed #E4C75A;border-radius:14px;padding:12px;background:#FFFBEA;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}'+
- '.dz-pv{background:#f4f4f5;border-radius:16px;padding:18px;display:flex;align-items:center;justify-content:center;position:sticky;top:76px;align-self:start;min-height:360px}'+
- '.dz-sheet{background:#fff;box-shadow:0 8px 26px rgba(0,0,0,.18);width:100%;max-width:380px;aspect-ratio:8.5/11;padding:9% 9%;box-sizing:border-box;overflow:hidden;position:relative;display:flex;flex-direction:column;gap:8px;line-height:1.35}'+
- '.dz-sheet.card{aspect-ratio:5.5/4.25;max-width:420px}.dz-env{aspect-ratio:9.5/4.125;max-width:430px;background:#FFFDF5;padding:6% 7%;justify-content:space-between}'+
- '.dz-sheet .hd{font-weight:800;font-size:22px;word-break:break-word}.dz-sheet .bd{font-size:13px;white-space:pre-wrap;word-break:break-word}.dz-sheet .rt{font-size:11px;white-space:pre-wrap;color:#52525b}'+
- '.dz-sheet img.art{max-width:100%;max-height:45%;object-fit:contain;border-radius:6px}.dz-sheet .stamp{position:absolute;right:6%;top:10%;width:46px;height:52px;border:2px dashed #bbb;border-radius:4px}'+
  '.dz-ft{display:flex;gap:10px;justify-content:flex-end;padding:14px 24px 20px;border-top:1px solid #ECE7D6;position:sticky;bottom:0;background:#fff}'+
  '.dz-ft button{height:44px;padding:0 22px;border-radius:999px;font:700 14px Montserrat,sans-serif;cursor:pointer;border:2px solid #FFC523;background:#FFC523;color:#262626}.dz-ft button.sec{background:#fff;border-color:#E4E4E7}'+
  '.dz-err{color:#B54708;font-size:13px;margin-right:auto;align-self:center}'+
- '@media(max-width:800px){.dz{padding:0;align-items:stretch}.dz-c{width:100%;height:100%;max-height:100%;border-radius:0}.dz-b{grid-template-columns:1fr}.dz-pv{position:static;min-height:0}.dz-lay{grid-template-columns:1fr}}'+
+ '@media(max-width:800px){.dz{padding:0;align-items:stretch}.dz-c{width:100%;height:100%;max-height:100%;border-radius:0}.dz-lay{grid-template-columns:1fr}}'+
  '.dz-choice{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}.dz-choice button{border:2px solid #ECE7D6;background:#fff;border-radius:18px;padding:16px;text-align:left;cursor:pointer;font:600 13px "Open Sans",sans-serif;color:#52525b}'+
  '.dz-choice button b{display:block;font:800 16px Montserrat,sans-serif;color:#262626;margin-bottom:4px}.dz-choice button:hover{border-color:#FFC523;background:#FFFBEA}'+
  '.dz-saved{display:flex;gap:10px;align-items:center;background:#ECFDF3;border:1px solid #A6F4C5;border-radius:12px;padding:8px 12px;font-size:13px;margin:0 0 10px;color:#05603A}'+'.dz-have{border:2px solid #FFC523;background:#FFFBEA;border-radius:16px;padding:16px 16px 14px;margin:0 0 18px}.dz-have>b{display:block;font:800 18px Montserrat,sans-serif;color:#262626;margin:0 0 6px}.dz-have p{margin:0 0 10px;font-size:13.5px;color:#3f3f46}'+'.dz-fonts{display:flex;flex-wrap:wrap;gap:8px}.dz-fonts button{border:1.5px solid #E4E4E7;background:#fff;border-radius:12px;padding:8px 12px;cursor:pointer;font-size:16px;color:#262626}.dz-fonts button.on{border-color:#262626;box-shadow:0 0 0 2px #FFC523;background:#FFFBEA}'+'.dz-inks{display:flex;gap:8px;flex-wrap:wrap}.dz-inks button{min-width:86px;border:2px solid transparent;border-radius:999px;padding:8px 14px;cursor:pointer;font:800 13px Montserrat,sans-serif;color:#fff}.dz-inks button.on{box-shadow:0 0 0 2px #fff,0 0 0 4px #262626}.dz-inks button[data-ink=Black]{background:#111;color:#fff}.dz-inks button[data-ink=Blue]{background:#1F4FBF;color:#fff}.dz-inks button[data-ink=Red]{background:#C62828;color:#fff}'+'.dz-ai{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}.dz-ai .btn{align-self:flex-start}'+
@@ -8744,24 +8739,19 @@ setInterval(run,600);window.addEventListener("hashchange",function(){setTimeout(
     '<div class="dz-f"><span class="f" style="font:700 12px Montserrat,sans-serif;color:#52525b">Ink color</span><div class="dz-inks" role="radiogroup" aria-label="Ink color">'+inkBtns()+'</div></div>'+
    '</div>'+
    '<div class="dz-sec"><b>Name it</b><div class="dz-f"><input id="dzName" placeholder="'+(env?"My envelope":"My template")+'" aria-label="Design name"></div></div>'+
-  '</div><div class="dz-pv"><div class="dz-sheet'+(env?" dz-env":"")+'" id="dzSheet"></div></div></div>'+
+  '</div></div>'+
   '<div class="dz-ft"><span class="dz-err" id="dzErr"></span><button type="button" class="sec" data-dzc>Cancel</button><button type="button" data-dzs>Save design</button></div></div>';
   document.body.appendChild(o);
   function g(id){return o.querySelector("#"+id)}
-  function draw(){var s=g("dzSheet");d.headline=g("dzHead")?g("dzHead").value:"";d.body=g("dzBody")?g("dzBody").value:"";d.teaser=g("dzTease")?g("dzTease").value:"";d.describe=g("dzDesc")?g("dzDesc").value:"";
-   s.setAttribute("style", dzFontCSS(d.fontName)+"color:"+d.color);
-   if(env){s.innerHTML='<div class="stamp"></div>'+(d.art?'<img class="art" src="'+d.art+'" alt="" style="max-height:40%;align-self:center">':'')+(d.describe&&!d.art?'<div class="bd" style="font-size:12px">'+e(d.describe)+'</div>':'')+'<div class="hd" style="font-size:'+(d.layout==="teaser"?"15px":"13px")+';align-self:center;text-align:center;font-weight:700;color:'+d.color+'">'+(d.layout==="teaser"?e(d.teaser):"Homeowner Name<br>123 Main St, Anytown, CA 90000")+'</div>'}
-   else{s.className="dz-sheet"+(d.layout==="offer"?" card":"");s.innerHTML=(d.art?'<img class="art" src="'+d.art+'" alt="">':'')+'<div class="hd" style="'+(d.layout==="offer"?"font-size:28px;text-transform:uppercase;":"")+'color:'+d.color+'">'+e(d.headline)+'</div><div class="bd">'+e(d.body)+'</div>'}}
-  draw();
-  o.addEventListener("input",draw);o.addEventListener("change",draw);
-  o.querySelectorAll("[data-lay]").forEach(function(b){b.onclick=function(){o.querySelectorAll("[data-lay]").forEach(function(x){x.classList.toggle("on",x===b)});d.layout=b.getAttribute("data-lay");draw()}});
-  o.querySelectorAll("[data-fn]").forEach(function(b){b.onclick=function(){d.fontName=b.getAttribute("data-fn");o.querySelectorAll("[data-fn]").forEach(function(x){x.classList.toggle("on",x===b)});draw()}});
-  o.querySelectorAll("[data-ink]").forEach(function(b){b.onclick=function(){d.colorName=b.getAttribute("data-ink");d.color=b.getAttribute("data-col");o.querySelectorAll("[data-ink]").forEach(function(x){x.classList.toggle("on",x===b)});draw()}});
+  function sync(){d.headline=g("dzHead")?g("dzHead").value:"";d.body=g("dzBody")?g("dzBody").value:"";d.teaser=g("dzTease")?g("dzTease").value:"";d.describe=g("dzDesc")?g("dzDesc").value:""}
+  o.querySelectorAll("[data-lay]").forEach(function(b){b.onclick=function(){o.querySelectorAll("[data-lay]").forEach(function(x){x.classList.toggle("on",x===b)});d.layout=b.getAttribute("data-lay")}});
+  o.querySelectorAll("[data-fn]").forEach(function(b){b.onclick=function(){d.fontName=b.getAttribute("data-fn");o.querySelectorAll("[data-fn]").forEach(function(x){x.classList.toggle("on",x===b)})}});
+  o.querySelectorAll("[data-ink]").forEach(function(b){b.onclick=function(){d.colorName=b.getAttribute("data-ink");d.color=b.getAttribute("data-col");o.querySelectorAll("[data-ink]").forEach(function(x){x.classList.toggle("on",x===b)})}});
   var ai=g("dzAI");if(ai)ai.onclick=function(){close()};
-  g("dzFile").onchange=function(){var f=this.files&&this.files[0];if(!f)return;d.artName=f.name;g("dzFileN").textContent="Selected: "+f.name;if(/^image\//.test(f.type)){var r=new FileReader();r.onload=function(){d.art=r.result;draw()};r.readAsDataURL(f)}else draw()};
+  g("dzFile").onchange=function(){var f=this.files&&this.files[0];if(!f)return;d.artName=f.name;g("dzFileN").textContent="Selected: "+f.name;if(/^image\//.test(f.type)){var r=new FileReader();r.onload=function(){d.art=r.result};r.readAsDataURL(f)}};
   function close(){o.remove();document.removeEventListener("keydown",kd)}function kd(ev){if(ev.key==="Escape")close()}document.addEventListener("keydown",kd);
   o.querySelector(".dz-x").onclick=close;o.querySelector("[data-dzc]").onclick=function(){close();[60,400].forEach(function(ms){setTimeout(function(){var t=document.getElementById("tv");if(t&&t.classList.contains("open")){var x=document.getElementById("tvX");x&&x.click()}},ms)})};
-  o.querySelector("[data-dzs]").onclick=function(){draw();var nm=g("dzName").value.trim();if(!nm){g("dzErr").textContent="Please name your design.";g("dzName").focus();return}if(!env&&!d.art&&!d.headline.trim()){g("dzErr").textContent="Add a headline or upload your template.";return}
+  o.querySelector("[data-dzs]").onclick=function(){sync();var nm=g("dzName").value.trim();if(!nm){g("dzErr").textContent="Please name your design.";g("dzName").focus();return}if(!env&&!d.art&&!d.headline.trim()){g("dzErr").textContent="Add a headline or upload your template.";return}
    d.name=nm;d.id="DZ"+(Math.floor(Math.random()*900)+100);d.thumb=d.art||"";d.summary=(env?"Envelope":"Template")+" \u201C"+nm+"\u201D: "+(d.artName?"uploaded file "+d.artName:env?(d.describe?"described, ":"")+(d.layout==="teaser"?"teaser line \u201C"+d.teaser+"\u201D":"layout"):"headline \u201C"+d.headline+"\u201D")+", "+d.fontName+", "+d.colorName+" ink.";
    close();try{cb&&cb(d)}catch(x){}[60,400,900].forEach(function(ms){setTimeout(function(){var t=document.getElementById("tv");if(t&&t.classList.contains("open")){var x=document.getElementById("tvX");x&&x.click()}},ms)})};
   setTimeout(function(){g("dzName").focus()},50);
@@ -8933,7 +8923,7 @@ var IC={s:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#
 function init(root){
  if(root.getAttribute("data-ready"))return;root.setAttribute("data-ready","1");
  var ctx=root.getAttribute("data-ctx")||"main",bld=root.getAttribute("data-builder")==="1";
- var base=ctx==="main"?"#/":"../?v=r60#/",proof=ctx==="main"?"#/proof/204518":"#/overview/6";
+ var base=ctx==="main"?"#/":"../?v=r61#/",proof=ctx==="main"?"#/proof/204518":"#/overview/6";
  var S={q:"",cat:"All",priv:true,glob:true,sort:"new",view:"grid",sel:""};
  root.innerHTML='<section class="yl-lib"><header class="yll-h"><div><h2>Template Library</h2><p class="yll-sub"><b data-n></b> templates. Copy an ID and send it as <code>template_on_file</code>.</p></div><div class="yll-ctl"><label class="yll-s">'+IC.s+'<input type="search" placeholder="Search name, product or ID" aria-label="Search templates"></label>'+(root.getAttribute("data-new")?'<a class="yll-btn pri" href="'+root.getAttribute("data-new")+'" style="flex:none">+ New template</a>':'')+'<div class="yll-vw" role="group" aria-label="View"><button type="button" data-v="grid" class="on" aria-label="Grid view" title="Grid view">'+IC.g+'</button><button type="button" data-v="list" aria-label="List view" title="List view">'+IC.l+'</button></div></div></header><div class="yll-bar"><div class="yll-pills" role="group" aria-label="Category"></div><div class="yll-tg"><button type="button" class="yll-chip p on" data-t="priv" aria-pressed="true"><i></i>Private</button><button type="button" class="yll-chip g on" data-t="glob" aria-pressed="true"><i></i>Global</button></div><label class="yll-sort">Sort<select aria-label="Sort"><option value="new">Newest</option><option value="name">Name</option><option value="prod">Product</option></select></label></div><div class="yll-detail" hidden></div><div class="yll-body"></div><p class="yll-foot">Sample templates. Your own Unique IDs show up here as you save them.</p></section>';
  var q=function(s){return root.querySelector(s)};
@@ -9104,10 +9094,10 @@ function render(root,arg,q,raw){
    var cz=window.ylCanon?window.ylCanon(p.canon):{k:p.k,p:p.name};
    var n=+(sessionStorage.getItem("ylTplN")||5600)+1;sessionStorage.setItem("ylTplN",n);var id="CT"+n;
    try{var A=JSON.parse(sessionStorage.getItem("ylSavedTpls")||"[]");A.unshift({id:id,n:nm,p:cz.p,s:"Private",img:tplImg(p.tpl),d:new Date().toLocaleDateString("en-US",{month:"short",day:"2-digit",year:"numeric"}),k:cz.k});sessionStorage.setItem("ylSavedTpls",JSON.stringify(A))}catch(e){}
-   var href=emb()?"../api-builder/?v=r60#/my-templates":"#/integrations?tab=templates";
+   var href=emb()?"../api-builder/?v=r61#/my-templates":"#/integrations?tab=templates";
    var sv=root.querySelector("#yai-saved");if(sv)sv.remove();
    sv=document.createElement("div");sv.id="yai-saved";sv.className="yai-ban";sv.style.margin="16px 0 0";
-   sv.innerHTML='<span>Saved. &ldquo;'+esc(nm)+'&rdquo; ('+esc(cz.p)+') was saved to My Templates.</span><a class="yai-btn sm" href="'+(emb()?'../?v=r60#/my-templates':'#/my-templates')+'"'+(emb()?' target="_top"':'')+'>View in My Templates</a>';
+   sv.innerHTML='<span>Saved. &ldquo;'+esc(nm)+'&rdquo; ('+esc(cz.p)+') was saved to My Templates.</span><a class="yai-btn sm" href="'+(emb()?'../?v=r61#/my-templates':'#/my-templates')+'"'+(emb()?' target="_top"':'')+'>View in My Templates</a>';
    root.querySelector(".yai-up").appendChild(sv);sv.style.gridColumn="1/-1";
    btn.disabled=false;btn.textContent="Upload and check";sv.scrollIntoView({block:"center"});
    })();
@@ -9202,8 +9192,8 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 if(window.__nh40)return;window.__nh40=1;
 var API=!!document.querySelector(".ylhq-api"),EMB=/[?&]embed=/.test(location.search);
 if(EMB)return;
-var M=API?"../?v=r60#/":"#/";
-var apiHref=API?"#/home":"api-builder/?v=r60#/home";
+var M=API?"../?v=r61#/":"#/";
+var apiHref=API?"#/home":"api-builder/?v=r61#/home";
 var logoEl=document.querySelector(".logo img, .hdr img");var logo=logoEl?logoEl.getAttribute("src"):"";
 function a(h,t,x){return '<a href="'+h+'"'+(x||"")+'>'+t+'</a>'}
 var design='<a href="'+M+'my-templates">My Templates<small>Your saved designs</small></a><a href="'+M+'custom-template">Design a New Mail Piece<small>Letters, postcards, handwritten</small></a><a href="'+M+'design-with-ai">Design it with AI<small>Use our prompts with Grok, ChatGPT or Claude</small></a><a href="'+M+'handwriting-font">Make your handwriting font<small>Your own handwriting for handwritten mail</small></a>';
@@ -9224,14 +9214,14 @@ function mount(){
   kids.forEach(function(k){if(k.matches&&!k.classList.contains("ylhq-api")&&k.tagName==="DIV"&&/Yellow Letter HQ mockup/.test(k.innerText||"")&&k.children.length<8)k.style.display="none"});
   document.body.insertAdjacentHTML("afterbegin",h);
   var cur=/api-builder/.test(location.pathname)?"B":"A";
-  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r60 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r60#/home">Main site</a><a href="../api/?v=r60#/home">API Version A (no builder)</a><a href="../api-builder/?v=r60#/home">API Version B (with builder)</a><a href="../pages/?v=r60">Pages index</a></div></div>');
+  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r61 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r61#/home">Main site</a><a href="../api/?v=r61#/home">API Version A (no builder)</a><a href="../api-builder/?v=r61#/home">API Version B (with builder)</a><a href="../pages/?v=r61">Pages index</a></div></div>');
   document.querySelector("#nhtag > button").onclick=function(){document.getElementById("nhtag").classList.toggle("open")};
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup r55</b>";
-  var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r60#/home">API Version A: no builder</a><a href="api-builder/?v=r60#/home">API Version B: with builder</a><h5 id="r44rh">Viewing as</h5><a href="#" id="r44role">API Customer</a>');
+  var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r61#/home">API Version A: no builder</a><a href="api-builder/?v=r61#/home">API Version B: with builder</a><h5 id="r44rh">Viewing as</h5><a href="#" id="r44role">API Customer</a>');
  }
- if(API){var sb=document.getElementById("side");if(sb){var addSide=function(){if(sb.querySelector(".nhside")||!sb.children.length)return;var d=document.createElement("div");d.className="nhside";d.innerHTML='<a href="../?v=r60#/integrations" class="nhs"><span class="ic">&#9881;</span>Integrations</a>';var anchor=sb.querySelector('a[href*="my-templates"]');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(d,anchor);else sb.appendChild(d)};new MutationObserver(addSide).observe(sb,{childList:true,subtree:true});addSide()}}
+ if(API){var sb=document.getElementById("side");if(sb){var addSide=function(){if(sb.querySelector(".nhside")||!sb.children.length)return;var d=document.createElement("div");d.className="nhside";d.innerHTML='<a href="../?v=r61#/integrations" class="nhs"><span class="ic">&#9881;</span>Integrations</a>';var anchor=sb.querySelector('a[href*="my-templates"]');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(d,anchor);else sb.appendChild(d)};new MutationObserver(addSide).observe(sb,{childList:true,subtree:true});addSide()}}
  var nh=document.getElementById("nh");
  nh.addEventListener("click",function(e){var b=e.target.closest(".nhd>.nhb");var all=nh.querySelectorAll(".nhd");
   if(b){var d=b.parentNode,o=d.classList.contains("open");all.forEach(function(x){x.classList.remove("open")});if(!o)d.classList.add("open");b.setAttribute("aria-expanded",!o);return}
@@ -9313,7 +9303,7 @@ setInterval(tick,400);window.addEventListener("hashchange",function(){setTimeout
  st.textContent="script#r44tagjs,script#r44api,script#r44head,script#r44pick{display:none!important}.r44hwt{opacity:.75;border-style:dashed!important;cursor:default!important}.r44hwt .r44pend{display:inline-block;background:#FEF0C7;color:#B54708;border-radius:99px;padding:2px 10px;font:700 12px Montserrat,sans-serif;margin-top:2px}.r44hwt a{font:700 12px Montserrat,sans-serif;color:#262626}";
  document.head.appendChild(st);
  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#r44role");if(!t)return;e.preventDefault();try{localStorage.setItem("ylhq_role",role==="reg"?"api":"reg")}catch(x){}if(API&&/^#\/(overview|home)/.test(location.hash))location.hash="#/overview/3";location.reload()},true);
- var HWHREF=API?"../?v=r60#/handwriting-font":"#/handwriting-font";
+ var HWHREF=API?"../?v=r61#/handwriting-font":"#/handwriting-font";
  function tick(){
   var rb=document.getElementById("r44role");if(rb){var lab=(role==="reg"?"Regular customer":"API Customer")+" \u21C6";rb.textContent=API?"Viewing as: "+lab:lab}
   [].forEach.call(document.querySelectorAll(".nhm small"),function(s){if(s.textContent==="All templates and IDs")s.textContent="Your saved designs"});
