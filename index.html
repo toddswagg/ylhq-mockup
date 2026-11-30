@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><script>(function(){try{var u=new URL(location.href);if(u.searchParams.get("v")!=="r50"){u.searchParams.set("v","r50");location.replace(u.toString())}}catch(e){}})()</script><script id="r41-redir">(function(){var M={"subscriptions":"#/datahub","sub/list-source":"#/datahub?s=list-source","sub/skip-tracing":"#/datahub?s=skip-tracing","sub/list-organizer":"#/datahub","sub/returned-mail":"#/returned-mail"},API="api-builder/?v=r61#/overview/6";function fix(h){if(/^integrations\?tab=templates/.test((h||"").replace(/^#\/?/,"")))return"#/my-templates";var k=(h||"").replace(/^#\/?/,"").split("?")[0];if(k==="test-proof")return"API";return M[k]||null}function go(){var r=fix(location.hash);if(r==="API"){location.replace(new URL(API,location.href).href);return true}if(r){history.replaceState(null,"",location.pathname+location.search+r);return true}return false}go();window.addEventListener("hashchange",function(e){var r=fix(location.hash);if(r==="API"){e.stopImmediatePropagation();location.replace(new URL(API,location.href).href)}else if(r){e.stopImmediatePropagation();location.hash=r}},true)})()</script><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><script>(function(){try{var u=new URL(location.href);if(u.searchParams.get("v")!=="r50"){u.searchParams.set("v","r50");location.replace(u.toString())}}catch(e){}})()</script><script id="r41-redir">(function(){var M={"subscriptions":"#/datahub","sub/list-source":"#/datahub?s=list-source","sub/skip-tracing":"#/datahub?s=skip-tracing","sub/list-organizer":"#/datahub","sub/returned-mail":"#/returned-mail"},API="api-builder/?v=r62#/overview/6";function fix(h){if(/^integrations\?tab=templates/.test((h||"").replace(/^#\/?/,"")))return"#/my-templates";var k=(h||"").replace(/^#\/?/,"").split("?")[0];if(k==="test-proof")return"API";return M[k]||null}function go(){var r=fix(location.hash);if(r==="API"){location.replace(new URL(API,location.href).href);return true}if(r){history.replaceState(null,"",location.pathname+location.search+r);return true}return false}go();window.addEventListener("hashchange",function(e){var r=fix(location.hash);if(r==="API"){e.stopImmediatePropagation();location.replace(new URL(API,location.href).href)}else if(r){e.stopImmediatePropagation();location.hash=r}},true)})()</script><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yellow Letter HQ (MOCKUP, not the live site)</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2420,7 +2420,7 @@ body.embed .tpl-saved{max-width:900px;margin:0 auto}
  <a href="#/postcards" data-p="postcards"><i>3</i>Postcards + Half Page</a>
  <a href="#/letters" data-p="letters"><i>4</i>Letters</a>
  <a href="#/handwritten" data-p="real-handwritten"><i>5</i>Handwritten (Real Handwritten section)</a>
- <a href="#/custom-template" data-p="custom-template"><i>6</i>Design a New Mail Piece</a><a href="#/design-with-ai" data-p="design-with-ai"><i>6a</i>Design it with AI</a><a href="api-builder/?v=r61#/overview/6" data-p="test-proof"><i>6b</i>Test Order &amp; Proof (in the API)</a>
+ <a href="#/custom-template" data-p="custom-template"><i>6</i>Design a New Mail Piece</a><a href="#/design-with-ai" data-p="design-with-ai"><i>6a</i>Design it with AI</a><a href="api-builder/?v=r62#/overview/6" data-p="test-proof"><i>6b</i>Test Order &amp; Proof (in the API)</a>
  <a href="#/cart" data-p="cart"><i>8</i>Cart (demo)</a>
  <a href="#/checkout" data-p="checkout"><i>9</i>Checkout (demo)</a>
  <h5>HQ DataHub</h5>
@@ -2697,7 +2697,7 @@ function modal(title,html,btns){
   (btns||[{label:"Close",cls:"btn"}]).forEach(function(b){var e=document.createElement("button");e.className=b.cls||"btn";e.textContent=b.label;e.onclick=function(){if(b.fn&&b.fn()===false)return;closeModal()};f.appendChild(e)});
   $("#dim").classList.add("on");setTimeout(function(){var x=f.querySelector("button:last-child");if(x)x.focus()},30);
 }
-function closeModal(){$("#dim").classList.remove("on");var d=document.getElementById("dim");if(d)d.classList.remove("r59-lg","wz");if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
+function closeModal(){$("#dim").classList.remove("on");var d=document.getElementById("dim");if(d)d.classList.remove("r59-lg","wz","r62-lib");if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}}
 function demo(title,what){modal(title,'<span class="demo-badge">DEMO ONLY</span><p>'+what+'</p><p class="muted">This is a mockup. No order, login, payment or approval happens here, and nothing is sent to Yellow Letter HQ.</p>')}
 $("#mX").onclick=closeModal;
 $("#dim").addEventListener("click",function(e){if(e.target.id==="dim")closeModal()});
@@ -3010,7 +3010,10 @@ function envUpHTML(){
 var ENV_LIB=[
   {id:"el1",name:"Acme Investments #10 (on file)",img:"https://www.yellowletterhq.com/wp-content/uploads/2022/03/10Yellow-700x700.png",note:"Last used Oct 22, 2026 · order #204518"},
   {id:"el2",name:"Blue honeycomb return #10 (on file)",img:"https://www.yellowletterhq.com/wp-content/uploads/2024/09/New-envelope-700x700.png",note:"Last used Sep 30, 2026 · order #203902"},
-  {id:"el3",name:"Logo white #10 (on file)",img:"https://www.yellowletterhq.com/wp-content/uploads/2022/03/10Pink-700x700.png",note:"Last used Sep 2, 2026 · order #203455"}
+  {id:"el3",name:"Logo white #10 (on file)",img:"https://www.yellowletterhq.com/wp-content/uploads/2022/03/10Pink-700x700.png",note:"Last used Sep 2, 2026 · order #203455"},
+  {id:"el4",name:"Yellow #10 (on file)",img:"https://www.yellowletterhq.com/wp-content/uploads/2022/03/10Yellow-700x700.png",note:"Last used Aug 18, 2026 · order #203080"},
+  {id:"el5",name:"Bee print #10 (on file)",img:"https://www.yellowletterhq.com/wp-content/uploads/2025/09/Printed-BEE-10ENV-1-700x700.jpg",note:"Last used Jul 21, 2026 · order #202850"},
+  {id:"el6",name:"Fall floral #10 (on file)",img:"https://www.yellowletterhq.com/wp-content/uploads/2026/11/FALL-FLORAL-10-700x700.jpg",note:"Last used Nov 4, 2026 · order #204200"}
 ];
 function envLibRow(){return ["__envlib","Your Library",0,-1,3]}
 function envLibOpen(){
@@ -3020,6 +3023,7 @@ function envLibOpen(){
   modal("Your Library — saved custom envelopes",
     '<p class="help" style="margin-top:0">Custom envelopes you have on file. Pick one to use it on this order.</p><div class="ct-choice">'+items+'</div>',
     [{label:"Close",cls:"btn sec"}]);
+  var dimEl=document.getElementById("dim");if(dimEl)dimEl.classList.add("r62-lib");
   var box=document.querySelector(".modal .ct-choice")||document.querySelector("#dim .ct-choice");
   if(box)box.addEventListener("click",function(ev){
     var b=ev.target.closest("[data-envlib]");if(!b)return;
@@ -3050,9 +3054,18 @@ var YLLIB=[
  {k:"tpl",route:"letters/sealed",prod:"Pressure Sealed Letter",name:"Pressure Sealed Action Requested",img:"https://www.yellowletterhq.com/wp-content/uploads/2025/08/Pressure-Sealed-Action-Requested-768x432.jpg",note:"Last used Oct 2, 2026 · order #203690"},
  {k:"tpl",route:"postcards/fc425",prod:"4.25 x 5.5 Postcard",name:"Absentee - Blessed Postcard",img:"https://www.yellowletterhq.com/wp-content/uploads/2025/07/Absentee-Blessed-Postcard-1-768x432.jpg",note:"Last used Oct 28, 2026 · order #203977"},
  {k:"tpl",route:"postcards/fc425",prod:"4.25 x 5.5 Postcard",name:"Absentee - Handwritten Postcard",img:"https://www.yellowletterhq.com/wp-content/uploads/2025/07/Absentee-Handwritten-Postcard-1-768x432.jpg",note:"Last used Aug 30, 2026 · order #203201"},
+ {k:"tpl",route:"postcards/fc425",prod:"4.25 x 5.5 Postcard",name:"Just Listed Postcard",img:"https://www.yellowletterhq.com/wp-content/uploads/2025/07/Just-Listed-Postcard-1-768x432.jpg",note:"Last used Aug 12, 2026 · order #203044"},
+ {k:"tpl",route:"postcards/half",prod:"Half Page Postcard (8.5 x 5.5)",name:"Yellow Letter Postcard",img:"https://www.yellowletterhq.com/wp-content/uploads/2025/07/Yellow-Letter-Postcard-1-768x432.jpg",note:"Last used Jul 28, 2026 · order #202911"},
+ {k:"tpl",route:"letters/a6",prod:"Letter with Invitation Envelope",name:"Invitation with Letter",img:"https://www.yellowletterhq.com/wp-content/uploads/2021/08/Invitation-with-Letter-768x432.png",note:"Last used Jul 9, 2026 · order #202770"},
+ {k:"tpl",route:"letters/hwcards",prod:"Real Handwritten Greeting Cards",name:"Family Picture",img:"https://www.yellowletterhq.com/wp-content/uploads/2025/07/Family-Picture-Actual-Handwritten-768x432.jpg",note:"Last used Jun 20, 2026 · order #202601"},
+ {k:"tpl",route:"postcards/jumbo",prod:"Jumbo Postcard (5.5 x 11)",name:"We Missed You",img:"https://www.yellowletterhq.com/wp-content/uploads/2025/09/WE-MISSED-YOU-JUMBO-768x432.jpg",note:"Last used Jun 2, 2026 · order #202488"},
+ {k:"tpl",route:"letters/notes",prod:"Digital Folded Notes",name:"HW Folded Note",img:"https://www.yellowletterhq.com/wp-content/uploads/2025/12/HWFolded-Note-768x432.jpg",note:"Last used May 15, 2026 · order #202301"},
  {k:"env",route:"letters/check",prod:"Check Letter",id:"el1"},
  {k:"env",route:"letters/no10",prod:"Letter with #10 Envelope",id:"el2"},
- {k:"env",route:"letters/a6",prod:"Letter with Invitation Envelope",id:"el3"}
+ {k:"env",route:"letters/a6",prod:"Letter with Invitation Envelope",id:"el3"},
+ {k:"env",route:"letters/no10",prod:"Letter with #10 Envelope",id:"el4"},
+ {k:"env",route:"letters/no10",prod:"Letter with #10 Envelope",id:"el5"},
+ {k:"env",route:"letters/no10",prod:"Letter with #10 Envelope",id:"el6"}
 ];
 function ylLibHere(route){return location.hash.replace(/\?.*$/,"")==="#/"+route}
 function ylLibItems(kind){return YLLIB.filter(function(x){return x.k===kind}).map(function(x){if(x.k==="env"){var e=ENV_LIB.filter(function(y){return y.id===x.id})[0]||{};return {k:x.k,route:x.route,prod:x.prod,id:x.id,name:e.name,img:e.img,note:e.note}}return x})}
@@ -3063,10 +3076,11 @@ function ylLibApply(it){
 }
 function ylLibOpen(kind){
   var its=ylLibItems(kind),h="";
-  its.forEach(function(x,i){h+='<button type="button" class="ct-choice-card" data-ylib="'+i+'" style="text-align:left"><img class="ct-choice-img" src="'+x.img+'" alt="'+esc(x.name)+'"><span class="ct-choice-b"><b>'+esc(x.name)+'</b><span class="ylib-prod">'+esc(x.prod)+'</span><span>'+esc(x.note||"")+'</span></span></button>'});
+  its.forEach(function(x,i){h+='<button type="button" class="ct-choice-card" data-ylpick="'+i+'" style="text-align:left"><img class="ct-choice-img" src="'+x.img+'" alt="'+esc(x.name)+'"><span class="ct-choice-b"><b>'+esc(x.name)+'</b><span class="ylib-prod">'+esc(x.prod)+'</span><span>'+esc(x.note||"")+'</span></span></button>'});
   modal("Your Library",'<p class="help" style="margin-top:0">Past '+(kind==="env"?"envelopes":"designs")+' from every product. Pick one to use it. If it belongs to another product, you will go to that product with it already selected.</p><div class="ct-choice">'+h+'</div>',[{label:"Close",cls:"btn sec"}]);
+  var dimEl=document.getElementById("dim");if(dimEl)dimEl.classList.add("r62-lib");
   var box=document.querySelector("#dim .ct-choice,.modal .ct-choice");
-  if(box)box.addEventListener("click",function(ev){var b=ev.target.closest("[data-ylib]");if(!b)return;var it=its[+b.getAttribute("data-ylib")];
+  if(box)box.addEventListener("click",function(ev){var b=ev.target.closest("[data-ylpick]");if(!b)return;var it=its[+b.getAttribute("data-ylpick")];
     var dim=document.getElementById("dim");if(dim)dim.classList.remove("on");try{closeModal()}catch(e){}
     if(ylLibHere(it.route)){ylLibApply(it)}else{try{sessionStorage.setItem("ylLibPre",JSON.stringify(it))}catch(e){}location.hash="#/"+it.route}
   });
@@ -6534,7 +6548,7 @@ bp("integrations","Integrations",function(root,arg,Q){var v=Q.v||"",t=Q.tab||"";
   var tb='<div class="bp-mock" style="background:#fff"><span>Section:</span>'+tabs.map(function(x){return '<a class="chip'+(x[0]===t?" on":"")+'" href="#/integrations'+(x[0]?"?tab="+x[0]:"")+'">'+x[1]+'</a>'}).join("")+'<a class="chip" href="#/api-orders">API order history</a></div>';
   var body;
   if(t==="templates")body='<div class="panel" style="padding:26px"><div data-ylib data-ctx="main" data-new="#/custom-template"></div></div>';
-  else if(t==="wallet")body='<div class="panel" style="max-width:860px;padding:0;border:0;background:none;box-shadow:none"><iframe id="wlf" title="Account balance" src="api-builder/?v=r61&embed=proof#/overview/4" style="width:100%;height:1100px;border:0;display:block" scrolling="no"></iframe></div>';
+  else if(t==="wallet")body='<div class="panel" style="max-width:860px;padding:0;border:0;background:none;box-shadow:none"><iframe id="wlf" title="Account balance" src="api-builder/?v=r62&embed=proof#/overview/4" style="width:100%;height:1100px;border:0;display:block" scrolling="no"></iframe></div>';
   else body='<div class="panel" style="max-width:860px"><h3 style="font-size:18px;margin-bottom:4px">API key</h3><p class="muted" style="margin:0 0 12px">Send it in the <code>X-API-Key</code> header on every call. Keep it private, like a password.</p>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="apiK" value="'+KEYM+'" readonly aria-label="API key" style="flex:1;min-width:240px;font-family:ui-monospace,Menlo,monospace"><button class="btn sec" id="apiShow">Show</button><button class="btn" id="apiCopy">Copy</button></div>'+
     '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Mockup, example only. No key is shown. Lost it? <a href="'+lnk("lost-api-key","Lost API Key")+'">Get a new key</a>.</p>'+
@@ -8923,7 +8937,7 @@ var IC={s:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#
 function init(root){
  if(root.getAttribute("data-ready"))return;root.setAttribute("data-ready","1");
  var ctx=root.getAttribute("data-ctx")||"main",bld=root.getAttribute("data-builder")==="1";
- var base=ctx==="main"?"#/":"../?v=r61#/",proof=ctx==="main"?"#/proof/204518":"#/overview/6";
+ var base=ctx==="main"?"#/":"../?v=r62#/",proof=ctx==="main"?"#/proof/204518":"#/overview/6";
  var S={q:"",cat:"All",priv:true,glob:true,sort:"new",view:"grid",sel:""};
  root.innerHTML='<section class="yl-lib"><header class="yll-h"><div><h2>Template Library</h2><p class="yll-sub"><b data-n></b> templates. Copy an ID and send it as <code>template_on_file</code>.</p></div><div class="yll-ctl"><label class="yll-s">'+IC.s+'<input type="search" placeholder="Search name, product or ID" aria-label="Search templates"></label>'+(root.getAttribute("data-new")?'<a class="yll-btn pri" href="'+root.getAttribute("data-new")+'" style="flex:none">+ New template</a>':'')+'<div class="yll-vw" role="group" aria-label="View"><button type="button" data-v="grid" class="on" aria-label="Grid view" title="Grid view">'+IC.g+'</button><button type="button" data-v="list" aria-label="List view" title="List view">'+IC.l+'</button></div></div></header><div class="yll-bar"><div class="yll-pills" role="group" aria-label="Category"></div><div class="yll-tg"><button type="button" class="yll-chip p on" data-t="priv" aria-pressed="true"><i></i>Private</button><button type="button" class="yll-chip g on" data-t="glob" aria-pressed="true"><i></i>Global</button></div><label class="yll-sort">Sort<select aria-label="Sort"><option value="new">Newest</option><option value="name">Name</option><option value="prod">Product</option></select></label></div><div class="yll-detail" hidden></div><div class="yll-body"></div><p class="yll-foot">Sample templates. Your own Unique IDs show up here as you save them.</p></section>';
  var q=function(s){return root.querySelector(s)};
@@ -9094,10 +9108,10 @@ function render(root,arg,q,raw){
    var cz=window.ylCanon?window.ylCanon(p.canon):{k:p.k,p:p.name};
    var n=+(sessionStorage.getItem("ylTplN")||5600)+1;sessionStorage.setItem("ylTplN",n);var id="CT"+n;
    try{var A=JSON.parse(sessionStorage.getItem("ylSavedTpls")||"[]");A.unshift({id:id,n:nm,p:cz.p,s:"Private",img:tplImg(p.tpl),d:new Date().toLocaleDateString("en-US",{month:"short",day:"2-digit",year:"numeric"}),k:cz.k});sessionStorage.setItem("ylSavedTpls",JSON.stringify(A))}catch(e){}
-   var href=emb()?"../api-builder/?v=r61#/my-templates":"#/integrations?tab=templates";
+   var href=emb()?"../api-builder/?v=r62#/my-templates":"#/integrations?tab=templates";
    var sv=root.querySelector("#yai-saved");if(sv)sv.remove();
    sv=document.createElement("div");sv.id="yai-saved";sv.className="yai-ban";sv.style.margin="16px 0 0";
-   sv.innerHTML='<span>Saved. &ldquo;'+esc(nm)+'&rdquo; ('+esc(cz.p)+') was saved to My Templates.</span><a class="yai-btn sm" href="'+(emb()?'../?v=r61#/my-templates':'#/my-templates')+'"'+(emb()?' target="_top"':'')+'>View in My Templates</a>';
+   sv.innerHTML='<span>Saved. &ldquo;'+esc(nm)+'&rdquo; ('+esc(cz.p)+') was saved to My Templates.</span><a class="yai-btn sm" href="'+(emb()?'../?v=r62#/my-templates':'#/my-templates')+'"'+(emb()?' target="_top"':'')+'>View in My Templates</a>';
    root.querySelector(".yai-up").appendChild(sv);sv.style.gridColumn="1/-1";
    btn.disabled=false;btn.textContent="Upload and check";sv.scrollIntoView({block:"center"});
    })();
@@ -9192,8 +9206,8 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 if(window.__nh40)return;window.__nh40=1;
 var API=!!document.querySelector(".ylhq-api"),EMB=/[?&]embed=/.test(location.search);
 if(EMB)return;
-var M=API?"../?v=r61#/":"#/";
-var apiHref=API?"#/home":"api-builder/?v=r61#/home";
+var M=API?"../?v=r62#/":"#/";
+var apiHref=API?"#/home":"api-builder/?v=r62#/home";
 var logoEl=document.querySelector(".logo img, .hdr img");var logo=logoEl?logoEl.getAttribute("src"):"";
 function a(h,t,x){return '<a href="'+h+'"'+(x||"")+'>'+t+'</a>'}
 var design='<a href="'+M+'my-templates">My Templates<small>Your saved designs</small></a><a href="'+M+'custom-template">Design a New Mail Piece<small>Letters, postcards, handwritten</small></a><a href="'+M+'design-with-ai">Design it with AI<small>Use our prompts with Grok, ChatGPT or Claude</small></a><a href="'+M+'handwriting-font">Make your handwriting font<small>Your own handwriting for handwritten mail</small></a>';
@@ -9214,14 +9228,14 @@ function mount(){
   kids.forEach(function(k){if(k.matches&&!k.classList.contains("ylhq-api")&&k.tagName==="DIV"&&/Yellow Letter HQ mockup/.test(k.innerText||"")&&k.children.length<8)k.style.display="none"});
   document.body.insertAdjacentHTML("afterbegin",h);
   var cur=/api-builder/.test(location.pathname)?"B":"A";
-  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r61 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r61#/home">Main site</a><a href="../api/?v=r61#/home">API Version A (no builder)</a><a href="../api-builder/?v=r61#/home">API Version B (with builder)</a><a href="../pages/?v=r61">Pages index</a></div></div>');
+  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r62 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r62#/home">Main site</a><a href="../api/?v=r62#/home">API Version A (no builder)</a><a href="../api-builder/?v=r62#/home">API Version B (with builder)</a><a href="../pages/?v=r62">Pages index</a></div></div>');
   document.querySelector("#nhtag > button").onclick=function(){document.getElementById("nhtag").classList.toggle("open")};
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup r55</b>";
-  var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r61#/home">API Version A: no builder</a><a href="api-builder/?v=r61#/home">API Version B: with builder</a><h5 id="r44rh">Viewing as</h5><a href="#" id="r44role">API Customer</a>');
+  var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r62#/home">API Version A: no builder</a><a href="api-builder/?v=r62#/home">API Version B: with builder</a><h5 id="r44rh">Viewing as</h5><a href="#" id="r44role">API Customer</a>');
  }
- if(API){var sb=document.getElementById("side");if(sb){var addSide=function(){if(sb.querySelector(".nhside")||!sb.children.length)return;var d=document.createElement("div");d.className="nhside";d.innerHTML='<a href="../?v=r61#/integrations" class="nhs"><span class="ic">&#9881;</span>Integrations</a>';var anchor=sb.querySelector('a[href*="my-templates"]');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(d,anchor);else sb.appendChild(d)};new MutationObserver(addSide).observe(sb,{childList:true,subtree:true});addSide()}}
+ if(API){var sb=document.getElementById("side");if(sb){var addSide=function(){if(sb.querySelector(".nhside")||!sb.children.length)return;var d=document.createElement("div");d.className="nhside";d.innerHTML='<a href="../?v=r62#/integrations" class="nhs"><span class="ic">&#9881;</span>Integrations</a>';var anchor=sb.querySelector('a[href*="my-templates"]');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(d,anchor);else sb.appendChild(d)};new MutationObserver(addSide).observe(sb,{childList:true,subtree:true});addSide()}}
  var nh=document.getElementById("nh");
  nh.addEventListener("click",function(e){var b=e.target.closest(".nhd>.nhb");var all=nh.querySelectorAll(".nhd");
   if(b){var d=b.parentNode,o=d.classList.contains("open");all.forEach(function(x){x.classList.remove("open")});if(!o)d.classList.add("open");b.setAttribute("aria-expanded",!o);return}
@@ -9303,7 +9317,7 @@ setInterval(tick,400);window.addEventListener("hashchange",function(){setTimeout
  st.textContent="script#r44tagjs,script#r44api,script#r44head,script#r44pick{display:none!important}.r44hwt{opacity:.75;border-style:dashed!important;cursor:default!important}.r44hwt .r44pend{display:inline-block;background:#FEF0C7;color:#B54708;border-radius:99px;padding:2px 10px;font:700 12px Montserrat,sans-serif;margin-top:2px}.r44hwt a{font:700 12px Montserrat,sans-serif;color:#262626}";
  document.head.appendChild(st);
  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#r44role");if(!t)return;e.preventDefault();try{localStorage.setItem("ylhq_role",role==="reg"?"api":"reg")}catch(x){}if(API&&/^#\/(overview|home)/.test(location.hash))location.hash="#/overview/3";location.reload()},true);
- var HWHREF=API?"../?v=r61#/handwriting-font":"#/handwriting-font";
+ var HWHREF=API?"../?v=r62#/handwriting-font":"#/handwriting-font";
  function tick(){
   var rb=document.getElementById("r44role");if(rb){var lab=(role==="reg"?"Regular customer":"API Customer")+" \u21C6";rb.textContent=API?"Viewing as: "+lab:lab}
   [].forEach.call(document.querySelectorAll(".nhm small"),function(s){if(s.textContent==="All templates and IDs")s.textContent="Your saved designs"});
@@ -9631,6 +9645,29 @@ body.dm .r51-notes{display:none !important}
   .r60-mail-row{grid-template-columns:1fr}
 }
 </style>
+
+<style id="r62-css">
+/* r62: Your Library popup is almost full page; header/footer stay put, the list scrolls */
+#dim.r62-lib{padding:3vh 2vw;align-items:center;justify-content:center}
+#dim.r62-lib .modal{
+  width:96vw;height:94vh;max-width:96vw;max-height:94vh;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  box-sizing:border-box;
+}
+#dim.r62-lib .mh,#dim.r62-lib .mf{flex:0 0 auto;position:relative;z-index:1;background:#fff}
+#dim.r62-lib .mf{background:var(--soft,#fafafa)}
+#dim.r62-lib .mb{flex:1 1 auto;min-height:0;overflow:auto;-webkit-overflow-scrolling:touch}
+#dim.r62-lib .ct-choice{grid-template-columns:repeat(2,minmax(0,1fr))}
+#dim.r62-lib .ct-choice-card{min-width:0}
+#dim.r62-lib .ct-choice-img{display:block;width:100%;height:200px;max-height:22vh;object-fit:cover;object-position:center;background:#F4F4F5}
+@media(max-width:700px){
+  #dim.r62-lib{padding:0;align-items:stretch}
+  #dim.r62-lib .modal{width:100%;height:100%;max-width:100%;max-height:100%;border-radius:0}
+  #dim.r62-lib .ct-choice{grid-template-columns:1fr}
+}
+</style>
+
 
 <style id="r54-css">
 html.r54-proof-on,body.r54-proof-on{overflow:visible;height:auto}
