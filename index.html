@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><script>(function(){try{var u=new URL(location.href);if(u.searchParams.get("v")!=="r50"){u.searchParams.set("v","r50");location.replace(u.toString())}}catch(e){}})()</script><script id="r41-redir">(function(){var M={"subscriptions":"#/datahub","sub/list-source":"#/datahub?s=list-source","sub/skip-tracing":"#/datahub?s=skip-tracing","sub/list-organizer":"#/datahub","sub/returned-mail":"#/returned-mail"},API="api-builder/?v=r63#/overview/6";function fix(h){if(/^integrations\?tab=templates/.test((h||"").replace(/^#\/?/,"")))return"#/my-templates";var k=(h||"").replace(/^#\/?/,"").split("?")[0];if(k==="test-proof")return"API";return M[k]||null}function go(){var r=fix(location.hash);if(r==="API"){location.replace(new URL(API,location.href).href);return true}if(r){history.replaceState(null,"",location.pathname+location.search+r);return true}return false}go();window.addEventListener("hashchange",function(e){var r=fix(location.hash);if(r==="API"){e.stopImmediatePropagation();location.replace(new URL(API,location.href).href)}else if(r){e.stopImmediatePropagation();location.hash=r}},true)})()</script><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><script>(function(){try{var u=new URL(location.href);if(u.searchParams.get("v")!=="r50"){u.searchParams.set("v","r50");location.replace(u.toString())}}catch(e){}})()</script><script id="r41-redir">(function(){var M={"subscriptions":"#/datahub","sub/list-source":"#/datahub?s=list-source","sub/skip-tracing":"#/datahub?s=skip-tracing","sub/list-organizer":"#/datahub","sub/returned-mail":"#/returned-mail"},API="api-builder/?v=r64#/overview/6";function fix(h){if(/^integrations\?tab=templates/.test((h||"").replace(/^#\/?/,"")))return"#/my-templates";var k=(h||"").replace(/^#\/?/,"").split("?")[0];if(k==="test-proof")return"API";return M[k]||null}function go(){var r=fix(location.hash);if(r==="API"){location.replace(new URL(API,location.href).href);return true}if(r){history.replaceState(null,"",location.pathname+location.search+r);return true}return false}go();window.addEventListener("hashchange",function(e){var r=fix(location.hash);if(r==="API"){e.stopImmediatePropagation();location.replace(new URL(API,location.href).href)}else if(r){e.stopImmediatePropagation();location.hash=r}},true)})()</script><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yellow Letter HQ (MOCKUP, not the live site)</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2420,7 +2420,7 @@ body.embed .tpl-saved{max-width:900px;margin:0 auto}
  <a href="#/postcards" data-p="postcards"><i>3</i>Postcards + Half Page</a>
  <a href="#/letters" data-p="letters"><i>4</i>Letters</a>
  <a href="#/handwritten" data-p="real-handwritten"><i>5</i>Handwritten (Real Handwritten section)</a>
- <a href="#/custom-template" data-p="custom-template"><i>6</i>Design a New Mail Piece</a><a href="#/design-with-ai" data-p="design-with-ai"><i>6a</i>Design it with AI</a><a href="api-builder/?v=r63#/overview/6" data-p="test-proof"><i>6b</i>Test Order &amp; Proof (in the API)</a>
+ <a href="#/custom-template" data-p="custom-template"><i>6</i>Design a New Mail Piece</a><a href="#/design-with-ai" data-p="design-with-ai"><i>6a</i>Design it with AI</a><a href="api-builder/?v=r64#/overview/6" data-p="test-proof"><i>6b</i>Test Order &amp; Proof (in the API)</a>
  <a href="#/cart" data-p="cart"><i>8</i>Cart (demo)</a>
  <a href="#/checkout" data-p="checkout"><i>9</i>Checkout (demo)</a>
  <h5>HQ DataHub</h5>
@@ -6647,7 +6647,7 @@ bp("integrations","Integrations",function(root,arg,Q){var v=Q.v||"",t=Q.tab||"";
   var tb='<div class="bp-mock" style="background:#fff"><span>Section:</span>'+tabs.map(function(x){return '<a class="chip'+(x[0]===t?" on":"")+'" href="#/integrations'+(x[0]?"?tab="+x[0]:"")+'">'+x[1]+'</a>'}).join("")+'<a class="chip" href="#/api-orders">API order history</a></div>';
   var body;
   if(t==="templates")body='<div class="panel" style="padding:26px"><div data-ylib data-ctx="main" data-new="#/custom-template"></div></div>';
-  else if(t==="wallet")body='<div class="panel" style="max-width:860px;padding:0;border:0;background:none;box-shadow:none"><iframe id="wlf" title="Account balance" src="api-builder/?v=r63&embed=proof#/overview/4" style="width:100%;height:1100px;border:0;display:block" scrolling="no"></iframe></div>';
+  else if(t==="wallet")body='<div class="panel" style="max-width:860px;padding:0;border:0;background:none;box-shadow:none"><iframe id="wlf" title="Account balance" src="api-builder/?v=r64&embed=proof#/overview/4" style="width:100%;height:1100px;border:0;display:block" scrolling="no"></iframe></div>';
   else body='<div class="panel" style="max-width:860px"><h3 style="font-size:18px;margin-bottom:4px">API key</h3><p class="muted" style="margin:0 0 12px">Send it in the <code>X-API-Key</code> header on every call. Keep it private, like a password.</p>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="apiK" value="'+KEYM+'" readonly aria-label="API key" style="flex:1;min-width:240px;font-family:ui-monospace,Menlo,monospace"><button class="btn sec" id="apiShow">Show</button><button class="btn" id="apiCopy">Copy</button></div>'+
     '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Mockup, example only. No key is shown. Lost it? <a href="'+lnk("lost-api-key","Lost API Key")+'">Get a new key</a>.</p>'+
@@ -7789,7 +7789,7 @@ function counts(){var o=W.st.lo||{dup:"mailing_property",tout:false,trust:false}
   h+='<p class="help" style="margin:8px 0 0">Turn off upload tool skips the whole clean up: no duplicate removal and no address checks. You pay for every row.</p>';
   if(!W.ran)return h+'<div style="margin-top:12px"><button type="button" class="btn" id="wzRun">Clean my list</button></div>';
   var c=counts();if(c.o.tout)return h+'<div class="wz-cnt"><div><span>Rows in your list</span><b>'+n(c.rows)+'</b></div><div><span>Records to mail (nothing removed)</span><span>'+n(c.fin)+'</span></div></div><button type="button" class="btn sec sm" id="wzRun">Clean again</button>';
-  return h+(c.unsub?'<div class="wz-note" role="status" id="wzDnmDown">Do Not Mail and returned mail were not checked, because this account is not subscribed. Those counts show as 0.</div>':c.down?'<div class="wz-note" role="status" id="wzDnmDown">The Do Not Mail and returned mail check didn\u2019t run this time, so those counts show as 0. The rest of the clean-up still finished.</div>':'')+'<div class="wz-bar"><i style="width:100%"></i></div><div class="wz-cnt" id="wzCnt">'+
+  return h+(c.unsub?'<div class="wz-note" role="status" id="wzDnmDown">Do Not Mail and returned mail were not checked, because this account is not subscribed. Those counts show as 0.</div>':c.down?'<div class="yl-dnmwarn wz-dnmwarn" role="alert" id="wzDnmDown"><span class="yl-dnmwarn-ic" aria-hidden="true">!</span><div><b>Your Do Not Mail records were not removed.</b><span>List Organizer was unavailable, so please remove them from your list yourself before mailing. The rest of the clean-up still finished.</span></div></div>':'')+'<div class="wz-bar"><i style="width:100%"></i></div><div class="wz-cnt" id="wzCnt">'+
    '<div><span>Rows in your list (file format checked)</span><b>'+n(c.rows)+'</b></div>'+
    '<div><span>Duplicates removed ('+({mailing_property:"mailing and property",mailing:"mailing",property:"property"}[c.o.dup]||"none")+')</span><span class="m">'+(c.d?'&minus; '+n(c.d):'0')+'</span></div>'+
    (c.real?'<div><span>Do Not Mail records removed (your Do Not Mail list)'+(c.unsub?' &mdash; &ldquo;Not subscribed&rdquo;':c.down?' &mdash; not checked this time':'')+'</span><span class="m" id="wzDnm">'+(c.dnm&&!c.down&&!c.unsub?'&minus; '+n(c.dnm):'0')+'</span></div><div><span>Returned mail removed<small class="ylrp-def" style="margin:0">Mail we sent to this address before came back undeliverable.</small>'+(c.unsub?' &mdash; &ldquo;Not subscribed&rdquo;':c.down?' &mdash; not checked this time':'')+'</span><span class="m">'+(c.ret&&!c.down&&!c.unsub?'&minus; '+n(c.ret):'0')+'</span></div>'+(c.u&&!c.down&&!c.unsub?'<div><span>Undeliverable addresses removed</span><span class="m">&minus; '+n(c.u)+'</span></div>':''):'<div><span>Undeliverable addresses removed (USPS CASS check)</span><span class="m">&minus; '+n(c.u)+'</span></div>'+
@@ -7981,6 +7981,12 @@ function counts(){var o=W.st.lo||{dup:"mailing_property",tout:false,trust:false}
 .yl-seeres{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:10px 14px;background:#fff7db;border-radius:12px;font-size:14px}
 @media(max-width:520px){.ylrp-bd{padding:12px}.ylrp-hero .n{font-size:44px}.ylrp-mf .actions{flex-direction:column-reverse}.ylrp-mf .actions .btn{width:100%}}
 
+.yl-dnmwarn{display:flex;gap:12px;align-items:flex-start;margin:14px 22px 0;padding:14px 16px;background:#FFF7DB;border:1px solid #F5DB8A;border-left:5px solid #F2B705;border-radius:14px;color:#3d2e00;text-align:left}
+.yl-dnmwarn-ic{flex:0 0 26px;width:26px;height:26px;border-radius:50%;background:#262626;color:#FFD84D;font-weight:900;font-size:15px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+.yl-dnmwarn b{display:block;font-size:15px;font-weight:800;color:#262626;line-height:1.3}
+.yl-dnmwarn span:not(.yl-dnmwarn-ic){display:block;font-size:13.5px;line-height:1.45;margin-top:3px;color:#3f3f46}
+.yl-dnmwarn.wz-dnmwarn{margin:10px 0 12px}.yl-dnmwarn.yl-dnmwarn-card{margin:8px 0 0}
+@media(max-width:520px){.yl-dnmwarn{margin:12px 14px 0}.yl-dnmwarn.wz-dnmwarn,.yl-dnmwarn.yl-dnmwarn-card{margin-left:0;margin-right:0}}
 .ylrp-note{margin:14px 22px 0;padding:12px 16px;background:#f4f4f5;border:1px solid #e4e4e7;border-radius:14px;color:#3f3f46;font-size:13px;line-height:1.45}
 .wz-note{margin:10px 0 12px;padding:10px 12px;background:#f4f4f5;border:1px solid #e4e4e7;border-radius:10px;color:#3f3f46;font-size:13px;line-height:1.45}
 .ylrp-r{display:flex;align-items:flex-start;gap:12px;padding:6px 0;font-size:14px;color:#3f3f46}
@@ -8197,7 +8203,7 @@ function counts(){var o=W.st.lo||{dup:"mailing_property",tout:false,trust:false}
  function asset(name){var p=location.pathname||"/";if(/\/(api|api-builder|pages)(\/|$)/.test(p))p=p.replace(/\/(api|api-builder|pages)(?:\/.*)?$/,"/");p=p.replace(/index\.html$/,"");if(p.slice(-1)!=="/")p+="/";return p+"assets/upload-results/"+name}
  function saveAsset(file,dl){var a=document.createElement("a");a.href=asset(file);a.download=dl||file;document.body.appendChild(a);a.click();a.remove()}
  function waitMs(){return window.ylRP&&ylRP.instant?0:((/[?&#]ylfast=1/.test(location.href+location.hash))?40:700)}
- var DNM_DOWN_NOTE="The Do Not Mail and returned mail check didn't run this time, so those counts show as 0.";var DNM_UNSUB_NOTE="Do Not Mail and returned mail were not checked, because this account is not subscribed.";var RET_DEF="Mail we sent to this address before came back undeliverable.";
+ var DNM_DOWN_NOTE="The Do Not Mail and returned mail check didn't run this time, so those counts show as 0.";var DNM_DOWN_H="Your Do Not Mail records were not removed.",DNM_DOWN_B="List Organizer was unavailable, so please remove them from your list yourself before mailing.";function dnmWarnHTML(cls,id){return '<div class="yl-dnmwarn'+(cls?" "+cls:"")+'" role="alert"'+(id?' id="'+id+'"':"")+'><span class="yl-dnmwarn-ic" aria-hidden="true">!</span><div><b>'+DNM_DOWN_H+'</b><span>'+DNM_DOWN_B+'</span></div></div>'}window.ylDnmWarnHTML=dnmWarnHTML;var DNM_UNSUB_NOTE="Do Not Mail and returned mail were not checked, because this account is not subscribed.";var RET_DEF="Mail we sent to this address before came back undeliverable.";
  function isUnsub(res){return !!(res&&(res.dnmStatus==="unsubscribed"||res.unsub||res.dnmStatus==="off"||res.dnmStatus==="no_organizer_account"))}
  function isDown(res){return !!(res&&!isUnsub(res)&&(res.dnmStatus==="failed"||res.down))}
  function showWait(res,done){CUR=res;ONDONE=done;var my=++SEQ,b=root(),unsub=isUnsub(res)||dnmUnsub(),down=(isDown(res)||dnmDown())&&!unsub;
@@ -8226,7 +8232,7 @@ function counts(){var o=W.st.lo||{dup:"mailing_property",tout:false,trust:false}
     return h+"</div></div>"}
   var mode=unsub?"unsub":(down?"down":"");
   var rows=row("Do Not Mail",r.dnm,mode)+row("Returned mail",r.ret,mode,RET_DEF)+row("Duplicate",r.dup)+row("Same address, spelled differently",r.spelled)+(r.und?row("Undeliverable",r.und):"");
-  var warn=unsub?'<div class="ylrp-note" role="status">'+esc(DNM_UNSUB_NOTE)+'</div>':down?'<div class="ylrp-note" role="status">'+esc(DNM_DOWN_NOTE)+'</div>':'';
+  var warn=unsub?'<div class="ylrp-note" role="status">'+esc(DNM_UNSUB_NOTE)+'</div>':down?dnmWarnHTML("ylrp-dnmwarn","ylrpDnmWarn")+'<div class="ylrp-note" role="status">'+esc(DNM_DOWN_NOTE)+'</div>':'';
   b.innerHTML='<div class="ylrp-m" data-ylrp="'+(down?"downok":"ok")+'"><div class="ylrp-mh"><h2 id="ylrpT">Your list is ready<small>'+esc(name)+'</small></h2><button type="button" class="ylrp-x" id="ylrpX" aria-label="Close">&times;</button></div>'+
    '<div class="ylrp-body"><div class="ylrp-hero"><div class="n" id="ylrpN">'+nf(res.mailed)+'</div><div class="l">will be mailed</div><div class="of">of '+nf(res.total)+' uploaded</div></div>'+
    warn+
@@ -8245,7 +8251,7 @@ function counts(){var o=W.st.lo||{dup:"mailing_property",tout:false,trust:false}
  });
  document.addEventListener("keydown",function(ev){if(ev.key!=="Escape")return;var b=document.getElementById("ylrp");if(!b||!b.classList.contains("open"))return;if(b.querySelector('[data-ylrp="wait"]'))return;finish(CUR)});
  function cardHTML(res){var extra=isUnsub(res)?" \u00b7 \u201cNot subscribed\u201d to Do Not Mail":isDown(res)?" \u00b7 Do Not Mail check didn\u2019t run this time":"";
-  return '<div class="yl-ready" role="status"><span class="yl-ready-ic" aria-hidden="true">\u2713</span><div class="yl-ready-tx"><b>Your list is ready: '+nf(res.mailed)+' records will be mailed.</b><span>'+nf(res.removed)+' removed \u00b7 '+nf(res.changed)+' addresses written the standard way'+extra+'</span></div><button type="button" class="yl-ready-btn" data-ylsee="1">See results</button></div>'}
+  return '<div class="yl-ready" role="status"><span class="yl-ready-ic" aria-hidden="true">\u2713</span><div class="yl-ready-tx"><b>Your list is ready: '+nf(res.mailed)+' records will be mailed.</b><span>'+nf(res.removed)+' removed \u00b7 '+nf(res.changed)+' addresses written the standard way'+extra+'</span></div><button type="button" class="yl-ready-btn" data-ylsee="1">See results</button></div>'+(isDown(res)?dnmWarnHTML("yl-dnmwarn-card"):'')}
  function hostFor(st){if(st===window.PS)return document.querySelector("#pcUpbar .lt-acc-body");if(st===window.RO)return document.querySelector("#roDrop")||document.querySelector("#rStep2");return document.querySelector("#ltUpbar .lt-acc-body")}
  function decorate(){[["lt",window.LS],["pc",window.PS],["ro",window.RO]].forEach(function(pair){var k=pair[0],st=pair[1],acc=hostFor(st);if(!acc)return;
    var wrap=acc.querySelector("#ylSeeRes"+k)||acc.querySelector(".yl-ready-wrap");
@@ -9036,7 +9042,7 @@ var IC={s:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#
 function init(root){
  if(root.getAttribute("data-ready"))return;root.setAttribute("data-ready","1");
  var ctx=root.getAttribute("data-ctx")||"main",bld=root.getAttribute("data-builder")==="1";
- var base=ctx==="main"?"#/":"../?v=r63#/",proof=ctx==="main"?"#/proof/204518":"#/overview/6";
+ var base=ctx==="main"?"#/":"../?v=r64#/",proof=ctx==="main"?"#/proof/204518":"#/overview/6";
  var S={q:"",cat:"All",priv:true,glob:true,sort:"new",view:"grid",sel:""};
  root.innerHTML='<section class="yl-lib"><header class="yll-h"><div><h2>Template Library</h2><p class="yll-sub"><b data-n></b> templates. Copy an ID and send it as <code>template_on_file</code>.</p></div><div class="yll-ctl"><label class="yll-s">'+IC.s+'<input type="search" placeholder="Search name, product or ID" aria-label="Search templates"></label>'+(root.getAttribute("data-new")?'<a class="yll-btn pri" href="'+root.getAttribute("data-new")+'" style="flex:none">+ New template</a>':'')+'<div class="yll-vw" role="group" aria-label="View"><button type="button" data-v="grid" class="on" aria-label="Grid view" title="Grid view">'+IC.g+'</button><button type="button" data-v="list" aria-label="List view" title="List view">'+IC.l+'</button></div></div></header><div class="yll-bar"><div class="yll-pills" role="group" aria-label="Category"></div><div class="yll-tg"><button type="button" class="yll-chip p on" data-t="priv" aria-pressed="true"><i></i>Private</button><button type="button" class="yll-chip g on" data-t="glob" aria-pressed="true"><i></i>Global</button></div><label class="yll-sort">Sort<select aria-label="Sort"><option value="new">Newest</option><option value="name">Name</option><option value="prod">Product</option></select></label></div><div class="yll-detail" hidden></div><div class="yll-body"></div><p class="yll-foot">Sample templates. Your own Unique IDs show up here as you save them.</p></section>';
  var q=function(s){return root.querySelector(s)};
@@ -9207,10 +9213,10 @@ function render(root,arg,q,raw){
    var cz=window.ylCanon?window.ylCanon(p.canon):{k:p.k,p:p.name};
    var n=+(sessionStorage.getItem("ylTplN")||5600)+1;sessionStorage.setItem("ylTplN",n);var id="CT"+n;
    try{var A=JSON.parse(sessionStorage.getItem("ylSavedTpls")||"[]");A.unshift({id:id,n:nm,p:cz.p,s:"Private",img:tplImg(p.tpl),d:new Date().toLocaleDateString("en-US",{month:"short",day:"2-digit",year:"numeric"}),k:cz.k});sessionStorage.setItem("ylSavedTpls",JSON.stringify(A))}catch(e){}
-   var href=emb()?"../api-builder/?v=r63#/my-templates":"#/integrations?tab=templates";
+   var href=emb()?"../api-builder/?v=r64#/my-templates":"#/integrations?tab=templates";
    var sv=root.querySelector("#yai-saved");if(sv)sv.remove();
    sv=document.createElement("div");sv.id="yai-saved";sv.className="yai-ban";sv.style.margin="16px 0 0";
-   sv.innerHTML='<span>Saved. &ldquo;'+esc(nm)+'&rdquo; ('+esc(cz.p)+') was saved to My Templates.</span><a class="yai-btn sm" href="'+(emb()?'../?v=r63#/my-templates':'#/my-templates')+'"'+(emb()?' target="_top"':'')+'>View in My Templates</a>';
+   sv.innerHTML='<span>Saved. &ldquo;'+esc(nm)+'&rdquo; ('+esc(cz.p)+') was saved to My Templates.</span><a class="yai-btn sm" href="'+(emb()?'../?v=r64#/my-templates':'#/my-templates')+'"'+(emb()?' target="_top"':'')+'>View in My Templates</a>';
    root.querySelector(".yai-up").appendChild(sv);sv.style.gridColumn="1/-1";
    btn.disabled=false;btn.textContent="Upload and check";sv.scrollIntoView({block:"center"});
    })();
@@ -9305,8 +9311,8 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 if(window.__nh40)return;window.__nh40=1;
 var API=!!document.querySelector(".ylhq-api"),EMB=/[?&]embed=/.test(location.search);
 if(EMB)return;
-var M=API?"../?v=r63#/":"#/";
-var apiHref=API?"#/home":"api-builder/?v=r63#/home";
+var M=API?"../?v=r64#/":"#/";
+var apiHref=API?"#/home":"api-builder/?v=r64#/home";
 var logoEl=document.querySelector(".logo img, .hdr img");var logo=logoEl?logoEl.getAttribute("src"):"";
 function a(h,t,x){return '<a href="'+h+'"'+(x||"")+'>'+t+'</a>'}
 var design='<a href="'+M+'my-templates">My Templates<small>Your saved designs</small></a><a href="'+M+'custom-template">Design a New Mail Piece<small>Letters, postcards, handwritten</small></a><a href="'+M+'design-with-ai">Design it with AI<small>Use our prompts with Grok, ChatGPT or Claude</small></a><a href="'+M+'handwriting-font">Make your handwriting font<small>Your own handwriting for handwritten mail</small></a>';
@@ -9327,14 +9333,14 @@ function mount(){
   kids.forEach(function(k){if(k.matches&&!k.classList.contains("ylhq-api")&&k.tagName==="DIV"&&/Yellow Letter HQ mockup/.test(k.innerText||"")&&k.children.length<8)k.style.display="none"});
   document.body.insertAdjacentHTML("afterbegin",h);
   var cur=/api-builder/.test(location.pathname)?"B":"A";
-  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r63 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r63#/home">Main site</a><a href="../api/?v=r63#/home">API Version A (no builder)</a><a href="../api-builder/?v=r63#/home">API Version B (with builder)</a><a href="../pages/?v=r63">Pages index</a></div></div>');
+  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r64 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r64#/home">Main site</a><a href="../api/?v=r64#/home">API Version A (no builder)</a><a href="../api-builder/?v=r64#/home">API Version B (with builder)</a><a href="../pages/?v=r64">Pages index</a></div></div>');
   document.querySelector("#nhtag > button").onclick=function(){document.getElementById("nhtag").classList.toggle("open")};
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup r55</b>";
-  var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r63#/home">API Version A: no builder</a><a href="api-builder/?v=r63#/home">API Version B: with builder</a><h5 id="r44rh">Viewing as</h5><a href="#" id="r44role">API Customer</a>');
+  var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r64#/home">API Version A: no builder</a><a href="api-builder/?v=r64#/home">API Version B: with builder</a><h5 id="r44rh">Viewing as</h5><a href="#" id="r44role">API Customer</a>');
  }
- if(API){var sb=document.getElementById("side");if(sb){var addSide=function(){if(sb.querySelector(".nhside")||!sb.children.length)return;var d=document.createElement("div");d.className="nhside";d.innerHTML='<a href="../?v=r63#/integrations" class="nhs"><span class="ic">&#9881;</span>Integrations</a>';var anchor=sb.querySelector('a[href*="my-templates"]');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(d,anchor);else sb.appendChild(d)};new MutationObserver(addSide).observe(sb,{childList:true,subtree:true});addSide()}}
+ if(API){var sb=document.getElementById("side");if(sb){var addSide=function(){if(sb.querySelector(".nhside")||!sb.children.length)return;var d=document.createElement("div");d.className="nhside";d.innerHTML='<a href="../?v=r64#/integrations" class="nhs"><span class="ic">&#9881;</span>Integrations</a>';var anchor=sb.querySelector('a[href*="my-templates"]');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(d,anchor);else sb.appendChild(d)};new MutationObserver(addSide).observe(sb,{childList:true,subtree:true});addSide()}}
  var nh=document.getElementById("nh");
  nh.addEventListener("click",function(e){var b=e.target.closest(".nhd>.nhb");var all=nh.querySelectorAll(".nhd");
   if(b){var d=b.parentNode,o=d.classList.contains("open");all.forEach(function(x){x.classList.remove("open")});if(!o)d.classList.add("open");b.setAttribute("aria-expanded",!o);return}
@@ -9416,7 +9422,7 @@ setInterval(tick,400);window.addEventListener("hashchange",function(){setTimeout
  st.textContent="script#r44tagjs,script#r44api,script#r44head,script#r44pick{display:none!important}.r44hwt{opacity:.75;border-style:dashed!important;cursor:default!important}.r44hwt .r44pend{display:inline-block;background:#FEF0C7;color:#B54708;border-radius:99px;padding:2px 10px;font:700 12px Montserrat,sans-serif;margin-top:2px}.r44hwt a{font:700 12px Montserrat,sans-serif;color:#262626}";
  document.head.appendChild(st);
  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#r44role");if(!t)return;e.preventDefault();try{localStorage.setItem("ylhq_role",role==="reg"?"api":"reg")}catch(x){}if(API&&/^#\/(overview|home)/.test(location.hash))location.hash="#/overview/3";location.reload()},true);
- var HWHREF=API?"../?v=r63#/handwriting-font":"#/handwriting-font";
+ var HWHREF=API?"../?v=r64#/handwriting-font":"#/handwriting-font";
  function tick(){
   var rb=document.getElementById("r44role");if(rb){var lab=(role==="reg"?"Regular customer":"API Customer")+" \u21C6";rb.textContent=API?"Viewing as: "+lab:lab}
   [].forEach.call(document.querySelectorAll(".nhm small"),function(s){if(s.textContent==="All templates and IDs")s.textContent="Your saved designs"});
