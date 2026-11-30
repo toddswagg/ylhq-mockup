@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><script>(function(){try{var u=new URL(location.href);if(u.searchParams.get("v")!=="r50"){u.searchParams.set("v","r50");location.replace(u.toString())}}catch(e){}})()</script><script id="r41-redir">(function(){var M={"subscriptions":"#/datahub","sub/list-source":"#/datahub?s=list-source","sub/skip-tracing":"#/datahub?s=skip-tracing","sub/list-organizer":"#/datahub","sub/returned-mail":"#/returned-mail"},API="api-builder/?v=r59#/overview/6";function fix(h){if(/^integrations\?tab=templates/.test((h||"").replace(/^#\/?/,"")))return"#/my-templates";var k=(h||"").replace(/^#\/?/,"").split("?")[0];if(k==="test-proof")return"API";return M[k]||null}function go(){var r=fix(location.hash);if(r==="API"){location.replace(new URL(API,location.href).href);return true}if(r){history.replaceState(null,"",location.pathname+location.search+r);return true}return false}go();window.addEventListener("hashchange",function(e){var r=fix(location.hash);if(r==="API"){e.stopImmediatePropagation();location.replace(new URL(API,location.href).href)}else if(r){e.stopImmediatePropagation();location.hash=r}},true)})()</script><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><script>(function(){try{var u=new URL(location.href);if(u.searchParams.get("v")!=="r50"){u.searchParams.set("v","r50");location.replace(u.toString())}}catch(e){}})()</script><script id="r41-redir">(function(){var M={"subscriptions":"#/datahub","sub/list-source":"#/datahub?s=list-source","sub/skip-tracing":"#/datahub?s=skip-tracing","sub/list-organizer":"#/datahub","sub/returned-mail":"#/returned-mail"},API="api-builder/?v=r60#/overview/6";function fix(h){if(/^integrations\?tab=templates/.test((h||"").replace(/^#\/?/,"")))return"#/my-templates";var k=(h||"").replace(/^#\/?/,"").split("?")[0];if(k==="test-proof")return"API";return M[k]||null}function go(){var r=fix(location.hash);if(r==="API"){location.replace(new URL(API,location.href).href);return true}if(r){history.replaceState(null,"",location.pathname+location.search+r);return true}return false}go();window.addEventListener("hashchange",function(e){var r=fix(location.hash);if(r==="API"){e.stopImmediatePropagation();location.replace(new URL(API,location.href).href)}else if(r){e.stopImmediatePropagation();location.hash=r}},true)})()</script><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yellow Letter HQ (MOCKUP, not the live site)</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2420,7 +2420,7 @@ body.embed .tpl-saved{max-width:900px;margin:0 auto}
  <a href="#/postcards" data-p="postcards"><i>3</i>Postcards + Half Page</a>
  <a href="#/letters" data-p="letters"><i>4</i>Letters</a>
  <a href="#/handwritten" data-p="real-handwritten"><i>5</i>Handwritten (Real Handwritten section)</a>
- <a href="#/custom-template" data-p="custom-template"><i>6</i>Design a New Mail Piece</a><a href="#/design-with-ai" data-p="design-with-ai"><i>6a</i>Design it with AI</a><a href="api-builder/?v=r59#/overview/6" data-p="test-proof"><i>6b</i>Test Order &amp; Proof (in the API)</a>
+ <a href="#/custom-template" data-p="custom-template"><i>6</i>Design a New Mail Piece</a><a href="#/design-with-ai" data-p="design-with-ai"><i>6a</i>Design it with AI</a><a href="api-builder/?v=r60#/overview/6" data-p="test-proof"><i>6b</i>Test Order &amp; Proof (in the API)</a>
  <a href="#/cart" data-p="cart"><i>8</i>Cart (demo)</a>
  <a href="#/checkout" data-p="checkout"><i>9</i>Checkout (demo)</a>
  <h5>HQ DataHub</h5>
@@ -3856,7 +3856,7 @@ function renderCfg(){
   more+='<div class="fld r50-opt"><div class="r50-opt-row"><label class="f" for="pcRetOn">Return Mail List after delivery <span class="muted">($49)</span> <button type="button" class="pill-help" id="retHelp">Learn more</button></label>'+r50Sw("pcRetOn",!!PS.ret,"ret","1")+'</div></div>';
   more+=r51NotesHTML("pc",PS);
   more+=listLeadHTML("pc",PS);
-  var mailBody='<div class="r53-mail">'+YL_APPR_NOTE+'<div class="fld"><label class="f" for="drops">Mail batches</label><select class="inp" id="drops"><option value="">Please make a selection</option><option value="all"'+(PS.drops==="all"?" selected":"")+'>Mail All At Once</option><option value="multi"'+(PS.drops==="multi"?" selected":"")+'>Multiple Mail Drops</option></select><p class="help">Choose batches first, then the dates, so you are not setting dates twice.</p></div>'+schedBatchHTML("pc",PS)+'<div class="fld"><label class="f" for="day">Mail day</label><select class="inp" id="day"><option value="">Please make a selection</option>'+["ASAP","Monday (order by Wednesday 3:30 PM Pacific)","Wednesday (order by Friday 3:30 PM Pacific)","Friday (order by Tuesday 3:30 PM Pacific)"].map(function(d){return '<option'+(PS.day===d?" selected":"")+'>'+d+'</option>'}).join("")+'</select></div>'+schedStartHTML("pc",PS)+'<div id="pcBatchDates"></div><button type="button" class="btn sm form-next" data-form-next="mail">Continue</button></div>';
+  var mailBody='<div class="r53-mail">'+YL_APPR_NOTE+'<div class="r60-mail-row"><div class="fld"><label class="f" for="drops">Mail batches</label><select class="inp" id="drops"><option value="">Please make a selection</option><option value="all"'+(PS.drops==="all"?" selected":"")+'>Mail All At Once</option><option value="multi"'+(PS.drops==="multi"?" selected":"")+'>Multiple Mail Drops</option></select><p class="help">Choose batches first, then the dates, so you are not setting dates twice.</p></div><div class="fld"><label class="f" for="day">Mail day</label><select class="inp" id="day"><option value="">Please make a selection</option>'+["ASAP","Monday (order by Wednesday 3:30 PM Pacific)","Wednesday (order by Friday 3:30 PM Pacific)","Friday (order by Tuesday 3:30 PM Pacific)"].map(function(d){return '<option'+(PS.day===d?" selected":"")+'>'+d+'</option>'}).join("")+'</select></div></div>'+schedBatchHTML("pc",PS)+schedStartHTML("pc",PS)+'<div id="pcBatchDates"></div><button type="button" class="btn sm form-next" data-form-next="mail">Continue</button></div>';
   var accs='<div class="lt-accs">'+fontAcc+'<details class="lt-acc" id="pcMoreAcc"><summary><span class="lt-acc-k">Other options<small id="pcMoreSum">Lead type and extras</small></span></summary><div class="lt-acc-body">'+more+'</div></details></div>';
   var upbar='<details class="panel of-form lt-upbar lt-acc" id="pcUpbar"><summary><span class="lt-acc-k">Your list<small id="pcListSum"></small></span></summary><div class="lt-acc-body">'+listToolHTML("pc",PS)+dropBox("list","Your list","CSV only","Select files",PS.files)+'<a href="#" class="lt-csv-link" id="exCsv">Example CSV</a></div></details>';
   var mailAcc='<details class="panel of-form lt-acc" id="pcMailAcc"><summary><span class="lt-acc-k">Mail dates<small id="pcMailSum"></small></span></summary><div class="lt-acc-body">'+mailBody+'</div></details>';
@@ -4314,7 +4314,7 @@ function pfMailHTML(o,s){
   var rows=o.drops.map(function(d,i){var t=pfParse(d);return '<li><b>Batch '+(i+1)+'</b> '+(late?'<s class="pv-old">':'')+(t?ylFmt(t):esc(d))+(late?'</s>':'')+' <span class="chip '+(late?'bad':ovr?'y':'b')+'">'+(late?'Passed':ovr?'Override: change freely':'Still works if you approve now')+'</span></li>'}).join("");
   if(s==="ok")return '<div class="panel pf-mail"><h3>Mail dates</h3><ul class="pf-orig">'+rows.replace(/<span class="chip[^>]*>[^<]*<\/span>/g,'')+'</ul><p class="help">Your proof is approved, so these dates are final.</p></div>';
   if(s)return '';
-  var mailBody='<div class="fld"><label class="f" for="pfDrops">Mail batches <span class="req">Required*</span></label><select class="inp" id="pfDrops"><option value="all"'+(PF.drops==="all"?" selected":"")+'>Mail All At Once</option><option value="multi"'+(PF.drops==="multi"?" selected":"")+'>Multiple Mail Drops</option></select><p class="help">Choose batches first, then the dates, so you are not setting dates twice.</p></div>'+schedBatchHTML("pf",PF)+'<div class="fld"><label class="f" for="pfDay">Mail day <span class="req">Required*</span></label><select class="inp" id="pfDay"><option value="">Please make a selection</option>'+[YL_DAYS[0],YL_DAYS[1],YL_DAYS[2],YL_THU,YL_DAYS[3]].map(function(d){return O(d,d,PF.day===d)}).join("")+'</select></div>'+schedStartHTML("pf",PF)+'<div id="pfBatchDates"></div>';
+  var mailBody='<div class="r60-mail-row"><div class="fld"><label class="f" for="pfDrops">Mail batches <span class="req">Required*</span></label><select class="inp" id="pfDrops"><option value="all"'+(PF.drops==="all"?" selected":"")+'>Mail All At Once</option><option value="multi"'+(PF.drops==="multi"?" selected":"")+'>Multiple Mail Drops</option></select><p class="help">Choose batches first, then the dates, so you are not setting dates twice.</p></div><div class="fld"><label class="f" for="pfDay">Mail day <span class="req">Required*</span></label><select class="inp" id="pfDay"><option value="">Please make a selection</option>'+[YL_DAYS[0],YL_DAYS[1],YL_DAYS[2],YL_THU,YL_DAYS[3]].map(function(d){return O(d,d,PF.day===d)}).join("")+'</select></div></div>'+schedBatchHTML("pf",PF)+schedStartHTML("pf",PF)+'<div id="pfBatchDates"></div>';
   return '<div class="panel of-form pf-mail" id="pfMail"><h3>Mail dates</h3>'+YL_APPR_NOTE+
    '<div class="pf-orig"><b>Dates you chose when you ordered</b><ul>'+rows+'</ul></div>'+
    (late?'<div class="pv-red pv-red-in" role="alert"><b>Your original mail dates have passed. You must choose new dates before approving.</b></div>':ovr?'<div class="pv-ovr-note"><span class="chip y">Date override</span> This account can change mail dates freely from the moment the proof is sent, even after the cutoff. The production-day minimum below still applies.</div>':'<p class="help">If you approve by the cutoff, these dates stand. You can also change them now.</p>')+
@@ -5727,7 +5727,7 @@ function renderLCfg(){
   if(!p.hw&&p.k==="trifold")more+=triFoldHTML("lt",LS);
   more+=r51NotesHTML("lt",LS);
   more+=listLeadHTML("lt",LS);
-  var mailBody='<div class="r53-mail">'+YL_APPR_NOTE+'<div class="fld"><label class="f" for="ldrops">Mail batches <span class="req">Required*</span></label><select class="inp" id="ldrops"><option value="">Please make a selection</option><option value="all"'+(LS.drops==="all"?" selected":"")+'>Mail All At Once</option><option value="multi"'+(LS.drops==="multi"?" selected":"")+'>Multiple Mail Drops</option></select><p class="help">Choose batches first, then the dates, so you are not setting dates twice.</p></div>'+schedBatchHTML("lt",LS)+'<div class="fld"><label class="f" for="lday">Mail day <span class="req">Required*</span></label><select class="inp" id="lday"><option value="">Please make a selection</option>'+[YL_DAYS[0],YL_DAYS[1],YL_DAYS[2],YL_THU,YL_DAYS[3]].map(function(d){return o(d,d,LS.day===d)}).join("")+'</select></div>'+schedStartHTML("lt",LS)+'<div id="ltBatchDates"></div><button type="button" class="btn sm form-next" data-form-next="mail">Continue</button></div>';
+  var mailBody='<div class="r53-mail">'+YL_APPR_NOTE+'<div class="r60-mail-row"><div class="fld"><label class="f" for="ldrops">Mail batches <span class="req">Required*</span></label><select class="inp" id="ldrops"><option value="">Please make a selection</option><option value="all"'+(LS.drops==="all"?" selected":"")+'>Mail All At Once</option><option value="multi"'+(LS.drops==="multi"?" selected":"")+'>Multiple Mail Drops</option></select><p class="help">Choose batches first, then the dates, so you are not setting dates twice.</p></div><div class="fld"><label class="f" for="lday">Mail day <span class="req">Required*</span></label><select class="inp" id="lday"><option value="">Please make a selection</option>'+[YL_DAYS[0],YL_DAYS[1],YL_DAYS[2],YL_THU,YL_DAYS[3]].map(function(d){return o(d,d,LS.day===d)}).join("")+'</select></div></div>'+schedBatchHTML("lt",LS)+schedStartHTML("lt",LS)+'<div id="ltBatchDates"></div><button type="button" class="btn sm form-next" data-form-next="mail">Continue</button></div>';
   var postbar='<details class="panel of-form lt-postbar lt-acc" id="ltPostAcc"><summary><span class="lt-acc-k">Postage<small id="ltPostSum"></small></span></summary><div class="lt-acc-body"><div id="lpseg"></div><button type="button" class="btn sm form-next" data-form-next="post">Continue</button></div></details>';
   var hasEnvFonts=envs.filter(function(x){return x&&x!=="None"}).length>0;
 
@@ -6534,7 +6534,7 @@ bp("integrations","Integrations",function(root,arg,Q){var v=Q.v||"",t=Q.tab||"";
   var tb='<div class="bp-mock" style="background:#fff"><span>Section:</span>'+tabs.map(function(x){return '<a class="chip'+(x[0]===t?" on":"")+'" href="#/integrations'+(x[0]?"?tab="+x[0]:"")+'">'+x[1]+'</a>'}).join("")+'<a class="chip" href="#/api-orders">API order history</a></div>';
   var body;
   if(t==="templates")body='<div class="panel" style="padding:26px"><div data-ylib data-ctx="main" data-new="#/custom-template"></div></div>';
-  else if(t==="wallet")body='<div class="panel" style="max-width:860px;padding:0;border:0;background:none;box-shadow:none"><iframe id="wlf" title="Account balance" src="api-builder/?v=r59&embed=proof#/overview/4" style="width:100%;height:1100px;border:0;display:block" scrolling="no"></iframe></div>';
+  else if(t==="wallet")body='<div class="panel" style="max-width:860px;padding:0;border:0;background:none;box-shadow:none"><iframe id="wlf" title="Account balance" src="api-builder/?v=r60&embed=proof#/overview/4" style="width:100%;height:1100px;border:0;display:block" scrolling="no"></iframe></div>';
   else body='<div class="panel" style="max-width:860px"><h3 style="font-size:18px;margin-bottom:4px">API key</h3><p class="muted" style="margin:0 0 12px">Send it in the <code>X-API-Key</code> header on every call. Keep it private, like a password.</p>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="apiK" value="'+KEYM+'" readonly aria-label="API key" style="flex:1;min-width:240px;font-family:ui-monospace,Menlo,monospace"><button class="btn sec" id="apiShow">Show</button><button class="btn" id="apiCopy">Copy</button></div>'+
     '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Mockup, example only. No key is shown. Lost it? <a href="'+lnk("lost-api-key","Lost API Key")+'">Get a new key</a>.</p>'+
@@ -8933,7 +8933,7 @@ var IC={s:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#
 function init(root){
  if(root.getAttribute("data-ready"))return;root.setAttribute("data-ready","1");
  var ctx=root.getAttribute("data-ctx")||"main",bld=root.getAttribute("data-builder")==="1";
- var base=ctx==="main"?"#/":"../?v=r59#/",proof=ctx==="main"?"#/proof/204518":"#/overview/6";
+ var base=ctx==="main"?"#/":"../?v=r60#/",proof=ctx==="main"?"#/proof/204518":"#/overview/6";
  var S={q:"",cat:"All",priv:true,glob:true,sort:"new",view:"grid",sel:""};
  root.innerHTML='<section class="yl-lib"><header class="yll-h"><div><h2>Template Library</h2><p class="yll-sub"><b data-n></b> templates. Copy an ID and send it as <code>template_on_file</code>.</p></div><div class="yll-ctl"><label class="yll-s">'+IC.s+'<input type="search" placeholder="Search name, product or ID" aria-label="Search templates"></label>'+(root.getAttribute("data-new")?'<a class="yll-btn pri" href="'+root.getAttribute("data-new")+'" style="flex:none">+ New template</a>':'')+'<div class="yll-vw" role="group" aria-label="View"><button type="button" data-v="grid" class="on" aria-label="Grid view" title="Grid view">'+IC.g+'</button><button type="button" data-v="list" aria-label="List view" title="List view">'+IC.l+'</button></div></div></header><div class="yll-bar"><div class="yll-pills" role="group" aria-label="Category"></div><div class="yll-tg"><button type="button" class="yll-chip p on" data-t="priv" aria-pressed="true"><i></i>Private</button><button type="button" class="yll-chip g on" data-t="glob" aria-pressed="true"><i></i>Global</button></div><label class="yll-sort">Sort<select aria-label="Sort"><option value="new">Newest</option><option value="name">Name</option><option value="prod">Product</option></select></label></div><div class="yll-detail" hidden></div><div class="yll-body"></div><p class="yll-foot">Sample templates. Your own Unique IDs show up here as you save them.</p></section>';
  var q=function(s){return root.querySelector(s)};
@@ -9104,10 +9104,10 @@ function render(root,arg,q,raw){
    var cz=window.ylCanon?window.ylCanon(p.canon):{k:p.k,p:p.name};
    var n=+(sessionStorage.getItem("ylTplN")||5600)+1;sessionStorage.setItem("ylTplN",n);var id="CT"+n;
    try{var A=JSON.parse(sessionStorage.getItem("ylSavedTpls")||"[]");A.unshift({id:id,n:nm,p:cz.p,s:"Private",img:tplImg(p.tpl),d:new Date().toLocaleDateString("en-US",{month:"short",day:"2-digit",year:"numeric"}),k:cz.k});sessionStorage.setItem("ylSavedTpls",JSON.stringify(A))}catch(e){}
-   var href=emb()?"../api-builder/?v=r59#/my-templates":"#/integrations?tab=templates";
+   var href=emb()?"../api-builder/?v=r60#/my-templates":"#/integrations?tab=templates";
    var sv=root.querySelector("#yai-saved");if(sv)sv.remove();
    sv=document.createElement("div");sv.id="yai-saved";sv.className="yai-ban";sv.style.margin="16px 0 0";
-   sv.innerHTML='<span>Saved. &ldquo;'+esc(nm)+'&rdquo; ('+esc(cz.p)+') was saved to My Templates.</span><a class="yai-btn sm" href="'+(emb()?'../?v=r59#/my-templates':'#/my-templates')+'"'+(emb()?' target="_top"':'')+'>View in My Templates</a>';
+   sv.innerHTML='<span>Saved. &ldquo;'+esc(nm)+'&rdquo; ('+esc(cz.p)+') was saved to My Templates.</span><a class="yai-btn sm" href="'+(emb()?'../?v=r60#/my-templates':'#/my-templates')+'"'+(emb()?' target="_top"':'')+'>View in My Templates</a>';
    root.querySelector(".yai-up").appendChild(sv);sv.style.gridColumn="1/-1";
    btn.disabled=false;btn.textContent="Upload and check";sv.scrollIntoView({block:"center"});
    })();
@@ -9202,8 +9202,8 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 if(window.__nh40)return;window.__nh40=1;
 var API=!!document.querySelector(".ylhq-api"),EMB=/[?&]embed=/.test(location.search);
 if(EMB)return;
-var M=API?"../?v=r59#/":"#/";
-var apiHref=API?"#/home":"api-builder/?v=r59#/home";
+var M=API?"../?v=r60#/":"#/";
+var apiHref=API?"#/home":"api-builder/?v=r60#/home";
 var logoEl=document.querySelector(".logo img, .hdr img");var logo=logoEl?logoEl.getAttribute("src"):"";
 function a(h,t,x){return '<a href="'+h+'"'+(x||"")+'>'+t+'</a>'}
 var design='<a href="'+M+'my-templates">My Templates<small>Your saved designs</small></a><a href="'+M+'custom-template">Design a New Mail Piece<small>Letters, postcards, handwritten</small></a><a href="'+M+'design-with-ai">Design it with AI<small>Use our prompts with Grok, ChatGPT or Claude</small></a><a href="'+M+'handwriting-font">Make your handwriting font<small>Your own handwriting for handwritten mail</small></a>';
@@ -9224,14 +9224,14 @@ function mount(){
   kids.forEach(function(k){if(k.matches&&!k.classList.contains("ylhq-api")&&k.tagName==="DIV"&&/Yellow Letter HQ mockup/.test(k.innerText||"")&&k.children.length<8)k.style.display="none"});
   document.body.insertAdjacentHTML("afterbegin",h);
   var cur=/api-builder/.test(location.pathname)?"B":"A";
-  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r59 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r59#/home">Main site</a><a href="../api/?v=r59#/home">API Version A (no builder)</a><a href="../api-builder/?v=r59#/home">API Version B (with builder)</a><a href="../pages/?v=r59">Pages index</a></div></div>');
+  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r60 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r60#/home">Main site</a><a href="../api/?v=r60#/home">API Version A (no builder)</a><a href="../api-builder/?v=r60#/home">API Version B (with builder)</a><a href="../pages/?v=r60">Pages index</a></div></div>');
   document.querySelector("#nhtag > button").onclick=function(){document.getElementById("nhtag").classList.toggle("open")};
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup r55</b>";
-  var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r59#/home">API Version A: no builder</a><a href="api-builder/?v=r59#/home">API Version B: with builder</a><h5 id="r44rh">Viewing as</h5><a href="#" id="r44role">API Customer</a>');
+  var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r60#/home">API Version A: no builder</a><a href="api-builder/?v=r60#/home">API Version B: with builder</a><h5 id="r44rh">Viewing as</h5><a href="#" id="r44role">API Customer</a>');
  }
- if(API){var sb=document.getElementById("side");if(sb){var addSide=function(){if(sb.querySelector(".nhside")||!sb.children.length)return;var d=document.createElement("div");d.className="nhside";d.innerHTML='<a href="../?v=r59#/integrations" class="nhs"><span class="ic">&#9881;</span>Integrations</a>';var anchor=sb.querySelector('a[href*="my-templates"]');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(d,anchor);else sb.appendChild(d)};new MutationObserver(addSide).observe(sb,{childList:true,subtree:true});addSide()}}
+ if(API){var sb=document.getElementById("side");if(sb){var addSide=function(){if(sb.querySelector(".nhside")||!sb.children.length)return;var d=document.createElement("div");d.className="nhside";d.innerHTML='<a href="../?v=r60#/integrations" class="nhs"><span class="ic">&#9881;</span>Integrations</a>';var anchor=sb.querySelector('a[href*="my-templates"]');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(d,anchor);else sb.appendChild(d)};new MutationObserver(addSide).observe(sb,{childList:true,subtree:true});addSide()}}
  var nh=document.getElementById("nh");
  nh.addEventListener("click",function(e){var b=e.target.closest(".nhd>.nhb");var all=nh.querySelectorAll(".nhd");
   if(b){var d=b.parentNode,o=d.classList.contains("open");all.forEach(function(x){x.classList.remove("open")});if(!o)d.classList.add("open");b.setAttribute("aria-expanded",!o);return}
@@ -9313,7 +9313,7 @@ setInterval(tick,400);window.addEventListener("hashchange",function(){setTimeout
  st.textContent="script#r44tagjs,script#r44api,script#r44head,script#r44pick{display:none!important}.r44hwt{opacity:.75;border-style:dashed!important;cursor:default!important}.r44hwt .r44pend{display:inline-block;background:#FEF0C7;color:#B54708;border-radius:99px;padding:2px 10px;font:700 12px Montserrat,sans-serif;margin-top:2px}.r44hwt a{font:700 12px Montserrat,sans-serif;color:#262626}";
  document.head.appendChild(st);
  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#r44role");if(!t)return;e.preventDefault();try{localStorage.setItem("ylhq_role",role==="reg"?"api":"reg")}catch(x){}if(API&&/^#\/(overview|home)/.test(location.hash))location.hash="#/overview/3";location.reload()},true);
- var HWHREF=API?"../?v=r59#/handwriting-font":"#/handwriting-font";
+ var HWHREF=API?"../?v=r60#/handwriting-font":"#/handwriting-font";
  function tick(){
   var rb=document.getElementById("r44role");if(rb){var lab=(role==="reg"?"Regular customer":"API Customer")+" \u21C6";rb.textContent=API?"Viewing as: "+lab:lab}
   [].forEach.call(document.querySelectorAll(".nhm small"),function(s){if(s.textContent==="All templates and IDs")s.textContent="Your saved designs"});
@@ -9629,6 +9629,16 @@ body.dm .r51-notes{display:none !important}
 @media (max-width:700px){
   #ltMoreAcc .r53-pair,#pcMoreAcc .r53-pair{grid-template-columns:1fr}
   .r53-mail{grid-template-columns:1fr}
+}
+</style>
+
+<style id="r60-css">
+.r60-mail-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 12px;grid-column:1/-1;align-items:start;min-width:0;width:100%}
+.r60-mail-row>.fld{margin:0 !important;min-width:0}
+.r60-mail-row .inp{width:100%;max-width:100%;box-sizing:border-box}
+.r60-mail-row .help{margin:6px 0 0}
+@media (max-width:360px){
+  .r60-mail-row{grid-template-columns:1fr}
 }
 </style>
 
