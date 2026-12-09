@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><script>(function(){try{var u=new URL(location.href);if(u.searchParams.get("v")!=="r50"){u.searchParams.set("v","r50");location.replace(u.toString())}}catch(e){}})()</script><script id="r41-redir">(function(){var M={"subscriptions":"#/datahub","sub/list-source":"#/datahub?s=list-source","sub/skip-tracing":"#/datahub?s=skip-tracing","sub/list-organizer":"#/datahub","sub/returned-mail":"#/returned-mail"},API="api-builder/?v=r65#/overview/6";function fix(h){if(/^integrations\?tab=templates/.test((h||"").replace(/^#\/?/,"")))return"#/my-templates";var k=(h||"").replace(/^#\/?/,"").split("?")[0];if(k==="test-proof")return"API";return M[k]||null}function go(){var r=fix(location.hash);if(r==="API"){location.replace(new URL(API,location.href).href);return true}if(r){history.replaceState(null,"",location.pathname+location.search+r);return true}return false}go();window.addEventListener("hashchange",function(e){var r=fix(location.hash);if(r==="API"){e.stopImmediatePropagation();location.replace(new URL(API,location.href).href)}else if(r){e.stopImmediatePropagation();location.hash=r}},true)})()</script><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><script>(function(){try{var u=new URL(location.href);if(u.searchParams.get("v")!=="r50"){u.searchParams.set("v","r50");location.replace(u.toString())}}catch(e){}})()</script><script id="r41-redir">(function(){var M={"subscriptions":"#/datahub","sub/list-source":"#/datahub?s=list-source","sub/skip-tracing":"#/datahub?s=skip-tracing","sub/list-organizer":"#/datahub","sub/returned-mail":"#/returned-mail"},API="api-builder/?v=r66#/overview/6";function fix(h){if(/^integrations\?tab=templates/.test((h||"").replace(/^#\/?/,"")))return"#/my-templates";var k=(h||"").replace(/^#\/?/,"").split("?")[0];if(k==="test-proof")return"API";return M[k]||null}function go(){var r=fix(location.hash);if(r==="API"){location.replace(new URL(API,location.href).href);return true}if(r){history.replaceState(null,"",location.pathname+location.search+r);return true}return false}go();window.addEventListener("hashchange",function(e){var r=fix(location.hash);if(r==="API"){e.stopImmediatePropagation();location.replace(new URL(API,location.href).href)}else if(r){e.stopImmediatePropagation();location.hash=r}},true)})()</script><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yellow Letter HQ (MOCKUP, not the live site)</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1521,7 +1521,7 @@ a.bm-link,.crumbs a:hover{text-decoration-color:var(--y);text-decoration-thickne
 .lt-picked-img.tpl-lib .tpl-lib-k,.lt-buy-tile .tpl-lib .tpl-lib-k{font-size:8px;letter-spacing:.04em}
 .selected-template-image.tpl-lib{width:220px;max-width:46%;height:auto;aspect-ratio:16/9;flex:none}
 .tv-ph.tpl-lib,.tv-lib{width:min(520px,90%);aspect-ratio:16/9;margin:0 auto}
-#ltMoreAcc .req,#pcMoreAcc .req,#ltCfg .lo-lead .req,#pcCfg .lo-lead .req,#ltBatchF .req,#pcBatchF .req{display:inline-block;background:#f5c400;color:#111;font-weight:800;font-size:10px;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:middle}
+#rCreate .req,#ltMoreAcc .req,#pcMoreAcc .req,#ltCfg .lo-lead .req,#pcCfg .lo-lead .req,#ltBatchF .req,#pcBatchF .req{display:inline-block;background:#f5c400;color:#111;font-weight:800;font-size:10px;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:middle}
 .lt-buy-sum{display:flex;flex-direction:column;gap:10px;padding:12px 14px;border:2px solid #f5c400;border-radius:14px;background:#fffdf3}
 .lt-buy-sum-h{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:14px}
 .lt-buy-miss{background:#fff3c4;border:1px solid #f5c400;color:#3a2a00;border-radius:10px;padding:8px 10px;font-size:13.5px;font-weight:700}
@@ -2113,8 +2113,9 @@ body.embed .tpl-saved{max-width:900px;margin:0 auto}
 
 <!-- RAPID ORDER (live: THEME page-rapid-orders.php, classes ylhq-ro-*) -->
 <div class="scr" id="s-rapid"><div class="wrap page"><div class="panel">
- <h1 style="font-size:28px">Rapid Orders</h1>
- <p style="margin:6px 0 14px">Pick a product you've used before and mail it to a new list in a few quick steps. Cancelled, refunded, on-hold, failed, and unfinished orders can't be reused. <button type="button" class="rohow-link" data-rohow>How it works</button></p>
+ <div class="rn-head"><div class="rn-head-t"><h1 style="font-size:28px">Rapid Orders</h1>
+ <p style="margin:6px 0 0">Pick a product you've used before, or a saved Rapid Order template, and mail it to a new list in a few quick steps. Cancelled, refunded, on-hold, failed, and unfinished orders can't be reused. <button type="button" class="rohow-link" data-rohow>How it works</button></p></div>
+ <button type="button" class="btn rn-new" id="rnNew">Create New Rapid Order Template</button></div>
  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn sec" href="#/rapid-proofs">Review Proofs</a></div>
  <div class="steps" id="rSteps"><button class="on" data-step="1"><i>1</i>Step 1 - Pick a product</button><button data-step="2"><i>2</i>Step 2 - Upload a list</button><button data-step="3"><i>3</i>Step 3 - Pick Drop Date(s)</button></div>
  <div id="rStep1">
@@ -2125,6 +2126,7 @@ body.embed .tpl-saved{max-width:900px;margin:0 auto}
  </div>
  <div id="rStep2" hidden></div>
  <div id="rStep3" hidden></div>
+ <div id="rCreate"></div>
 </div></div></div>
 
 <!-- RAPID ORDER PROOFS (live: THEME page-rapid-order-proofs.php, classes ylhq-proof-*) -->
@@ -2420,7 +2422,7 @@ body.embed .tpl-saved{max-width:900px;margin:0 auto}
  <a href="#/postcards" data-p="postcards"><i>3</i>Postcards + Half Page</a>
  <a href="#/letters" data-p="letters"><i>4</i>Letters</a>
  <a href="#/handwritten" data-p="real-handwritten"><i>5</i>Handwritten (Real Handwritten section)</a>
- <a href="#/custom-template" data-p="custom-template"><i>6</i>Design a New Mail Piece</a><a href="#/design-with-ai" data-p="design-with-ai"><i>6a</i>Design it with AI</a><a href="api-builder/?v=r65#/overview/6" data-p="test-proof"><i>6b</i>Test Order &amp; Proof (in the API)</a>
+ <a href="#/custom-template" data-p="custom-template"><i>6</i>Design a New Mail Piece</a><a href="#/design-with-ai" data-p="design-with-ai"><i>6a</i>Design it with AI</a><a href="api-builder/?v=r66#/overview/6" data-p="test-proof"><i>6b</i>Test Order &amp; Proof (in the API)</a>
  <a href="#/cart" data-p="cart"><i>8</i>Cart (demo)</a>
  <a href="#/checkout" data-p="checkout"><i>9</i>Checkout (demo)</a>
  <h5>HQ DataHub</h5>
@@ -2882,7 +2884,7 @@ function route(){
   if(r==="orders")renderOrders();
   if(r==="detail")renderDetail(arg);
   if(r==="proof"){document.body.classList.add("r54-proof-on");document.documentElement.classList.add("r54-proof-on");renderProof(arg)}else{document.body.classList.remove("r54-proof-on");document.documentElement.classList.remove("r54-proof-on")};
-  if(r==="rapid"){renderRapid();roStep(RO.id?RO.step:1);roHowFirst()}
+  if(r==="rapid"){renderRapid();roStep(RO.id?RO.step:1);rnSync();if(!/[?&]new=1/.test(location.hash))roHowFirst()}
   if(r==="rapid-proofs")renderRP();
   if(r==="datahub-signup")renderDHS(arg);
   if(r==="subscriptions")renderSubs();
@@ -3089,7 +3091,7 @@ function ylLibThumb(x,isEnv){
     var src=(x.img&&/assets\//.test(x.img))?x.img:"assets/env-custom-thumb.jpg";
     return '<div class="im r59-proof"><div class="r59-pthumb pc" style="background:#f6f3ea"><img src="'+src+'" alt="" style="width:100%;height:100%;object-fit:cover;display:block"></div><span class="tag rdy">Proof</span></div>';
   }
-  return roProofThumb({title:x.name,prod:x.prod,ready:true});
+  return roProofThumb({title:x.name,prod:x.prod,ready:true,img:x.img});
 }
 function ylLibCardHTML(x,attr,isEnv){
   var dash="\u2014",prod=x.prod||(isEnv?"Custom envelope":""),title=x.name||prod||"Saved design";
@@ -4579,7 +4581,7 @@ function tplPostKey(s){s=String(s||"");return /nonprofit/i.test(s)?"np":/standar
 function tplPrice(rec,q){var c=(rec.cid||"").split(":"),t=c[0],k=c[1],base=0,i;
   if(t==="pc"){var p=PC.filter(function(x){return x.k===k})[0];if(!p)return 0;i=tierIdx(q);base=p.fc[i];if(rec.post==="std")base=r3(base-STD_OFF)}
   else{var p2=PROD_K[k];if(!p2)return 0;i=lTier(p2,q);base=p2.std[i];if(rec.post==="fc")base=p2.hw?p2.fcT[i]:r3(base+.241);else if(rec.post==="np")base=npOf(base)}
-  var add=(rec.envCost||0)+(rec.hwEnv?.35:0)+(rec.sn?.06:0)+(rec.sp==="2"?.15:rec.sp?.10:0)+(rec.gl?.02:0);
+  var add=(rec.envCost||0)+(rec.hwEnv?.35:0)+(rec.sn?.06:0)+(rec.sp==="2"?.15:rec.sp?.10:0)+(rec.gl?.02:0)+(rec.eos?.03:0)+(rec.fsPlus||0)+(rec.efPlus||0);
   return r3(base+add)}
 window.__tplrec=function(){return TPLREC};
 /* the source a Rapid Order step reads: the saved template record when a ready template is picked, otherwise the picked past order */
@@ -4598,13 +4600,17 @@ function roSizeOf(prod, extra){
   return map[p]||"";
 }
 function roProofThumb(src){
+  /* r66: the card shows the template's real proof picture. The Proof badge sits in its own strip under the picture, so it never covers a title or a size. */
   var prod=src.prod||"", kind=/postcard/i.test(prod)?"pc":(/greeting|folded note|folded notes/i.test(prod)?"card":"letter");
   var title=(src.title&&src.title!=="\u2014")?src.title:prod;
+  var tag='<span class="tag'+(src.ready?" rdy":"")+'">Proof</span>';
+  var u=src.thumb||src.img||"";
+  if(u)return '<div class="im r66-thumb"><div class="r66-img"><img src="'+esc(u)+'" alt="Proof of '+esc(title||"template")+'"'+(src.ti!=null?' data-ti="'+src.ti+'" onerror="roThumbFail(this)"':'')+' loading="lazy" decoding="async"></div><div class="r66-bar">'+tag+'</div></div>';
   var img="";
   if(/greeting/i.test(prod))img="assets/hw-greeting-card.png";
   else if(/handwrit|folded note/i.test(prod))img="assets/hw-card-front.jpg";
   var body=img?'<img src="'+img+'" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:4px">':'<div class="hd">'+esc(title||"Proof")+'</div><div class="bd">Sample proof. Names and addresses from the list are merged in.</div><div class="addr">Jane Homeowner<br>123 Main St<br>Anytown, CA 90000</div>';
-  return '<div class="im r59-proof"><div class="r59-pthumb '+kind+'">'+body+'</div><span class="tag'+(src.ready?" rdy":"")+'">Proof</span></div>';
+  return '<div class="im r66-thumb"><div class="r66-img r66-ph"><div class="r59-pthumb '+kind+'">'+body+'</div></div><div class="r66-bar">'+tag+'</div></div>';
 }
 function roTileHTML(src){
   var dash="\u2014";
@@ -4614,7 +4620,9 @@ function roTileHTML(src){
   var piece=esc(src.prod||dash)+'<br><small class="muted">'+esc(size||dash)+'</small>';
   var im=roProofThumb(src);
   var env=src.env&&/^none$/i.test(String(src.env))?"No envelope":src.env;
-  var btn=src.pickt
+  var btn=src.pickrt
+    ?'<button class="btn sm" data-pickrt="'+esc(src.pickrt)+'">Order this product again</button>'
+    :src.pickt
     ?'<button class="btn sm" data-pickt="1">Order this product again</button>'
     :'<button class="btn sm" data-pick="'+src.pick+'">Order this product again</button>';
   return '<div class="rcard'+(src.ready?" rdy":"")+'">'+im
@@ -4629,7 +4637,7 @@ function roTileHTML(src){
     +'</div>'
     +'<p class="rdy-src">'+(src.srcLine?esc(src.srcLine):"\u00a0")+'</p>'
     +'<p class="rdy-note">'+(src.note||"\u00a0")+'</p>'
-    +'<div class="ft"><span class="muted">'+(src.ft||"Approved design")+'</span>'+btn+'</div></div>';
+    +'<div class="ft"><span class="muted">'+(src.ft||"Approved design")+(src.rm?'<br><button type="button" class="linkbtn rn-rm" data-rtrm="'+esc(src.rm)+'">Remove</button>':'')+'</span>'+btn+'</div></div>';
 }
 function roEqualTiles(){
   var g=document.getElementById("rgrid");if(!g)return;
@@ -4646,7 +4654,8 @@ function renderRapid(){
   var nt=$("#roNoTpl");if(!nt){nt=document.createElement("div");nt.id="roNoTpl";nt.className="bp-bad";nt.setAttribute("role","alert");nt.style.margin="0 0 14px";nt.textContent="The selected past order has no uploaded template files. Please contact customer support.";$("#rgrid").parentNode.insertBefore(nt,$("#rgrid"))}
   nt.style.display=/[?&]v=notpl/.test(location.hash)?"":"none";
   var showR=!eos&&(!q||(RDY.tpl+" "+RDY.prod+" ready to mail template").toLowerCase().indexOf(q)>-1);
-  if(showR)$("#rcount").textContent+=", plus 1 ready to mail template";
+  var rts=RTPLS.filter(function(r){return (!eos||r.eos)&&(!q||(r.name+" "+r.prod+" "+(r.srcName||"")+" rapid order template").toLowerCase().indexOf(q)>-1)});
+  if(showR||rts.length){var nT=(showR?1:0)+rts.length;$("#rcount").textContent+=", plus "+nT+" ready to mail template"+(nT===1?"":"s")}
   var rdy="";
   if(showR){
     var rc=TPLREC[RDY.basis]||{};
@@ -4661,10 +4670,10 @@ function renderRapid(){
       ft:"Proof approved"
     });
   }
-  $("#rgrid").innerHTML=(L.length||showR)?rdy+L.map(function(o,i){
+  $("#rgrid").innerHTML=(L.length||showR||rts.length)?rts.map(rtTile).join("")+rdy+L.map(function(o,i){
     var d=(typeof ODET!=="undefined"&&ODET[o.id])?ODET[o.id]:{};
     return roTileHTML({
-      pick:o.id,img:o.img,custom:i%3!==2,tag:i%3===2?"Your Library":"Custom",
+      pick:o.id,img:o.img,thumb:o.img,custom:i%3!==2,tag:i%3===2?"Your Library":"Custom",
       title:d.tpl||"\u2014",chip:o.eos?"EOS template":"Template",
       prod:o.prod,size:d.size||"",paper:d.paper||"",ink:d.fcol||d.ink||"",
       env:d.env||"",post:o.post,proof:"Approved design",prints:"",
@@ -4679,6 +4688,278 @@ function renderRapid(){
 if(!window.__r51roEq){window.__r51roEq=1;window.addEventListener("resize",function(){if(typeof roEqualTiles==="function")roEqualTiles()});}
 $("#rq").addEventListener("input",renderRapid);
 $("#eosOnly").onclick=function(){eos=!eos;renderRapid()};
+/* ================= r66 (Dec 9, Josh): Rapid Orders template pictures, Proof badge fix, and Create New Rapid Order Template ================= */
+var RT_KEY="ylRapidTpls",RTPLS=[];
+(function(){try{RTPLS=JSON.parse(sessionStorage.getItem(RT_KEY)||"[]")}catch(e){RTPLS=[]}RTPLS.forEach(function(r){TPLREC[r.id]=r})})();
+function rtSave(){try{sessionStorage.setItem(RT_KEY,JSON.stringify(RTPLS))}catch(e){}}
+function rtNextId(){var n=0;RTPLS.forEach(function(r){var m=/^RT-(\d+)$/.exec(r.id);if(m)n=Math.max(n,+m[1])});return "RT-"+(n+1)}
+window.roThumbFail=function(el){var i=el.getAttribute("data-ti");el.onerror=null;if(i!==null&&i!==""&&GAL.imgs[+i]){el.src=GAL.imgs[+i]}};
+window.__rapidTpls=function(){return RTPLS};
+/* options text for a saved Rapid Order template (same labels and prices as the order page) */
+function rtOpts(r,prices){var a=[];
+  if(r.gl)a.push("Glossy"+(prices?" +2\u00a2":""));
+  if(r.qr==="yes")a.push("QR code"+(prices?"":(r.qrUrl?" ("+r.qrUrl+")":"")));
+  if(r.eos)a.push("Easy Offer System ("+(r.eosSrc||"Zillow")+")"+(prices?" +3\u00a2":""));
+  if(r.undel)a.push("Bad address list"+(prices?" $19":""));
+  if(r.retList)a.push("Return Mail List"+(prices?" $49":""));
+  return a}
+function rtTile(r){
+  var cust=r.src==="custom",sd=CT_SAVED[0],opts=rtOpts(r,false);
+  return roTileHTML({
+    ready:1,pickrt:r.id,rm:r.id,img:r.img,ti:r.ti,title:r.name,chip:"Rapid Order template",
+    prod:r.prod,size:r.size||"",paper:r.paper||"",ink:r.ink||"",env:r.env||"",
+    post:(r.postLabel||"").replace(/ Postage$/,""),
+    proof:cust?("Approved "+(r.approved||"")):"New proof each order",
+    prints:"Return address and phone from your list, or your saved default ("+(cust?(r.ret||sd.n):sd.n)+" \u00b7 "+(cust?(r.phone||sd.ph):sd.ph)+")",
+    srcLine:"Source: "+(cust?"your approved custom template, ":"global template, ")+(r.srcName||""),
+    note:(opts.length?"Options: "+esc(opts.join(", "))+". ":"")+((r.leads&&r.leads.length)?"Lead type: "+esc(r.leads.join(", "))+".":(opts.length?"":"No extra options.")),
+    ft:"Rapid Order template"});
+}
+/* ---------- Create New Rapid Order Template ---------- */
+var RN=null;
+function rnReset(){RN={branch:"",pk:"",ti:-1,tn:"",cust:"",post:"",fcol:"",fs:"",paper:"",ef:"",name:"",done:{},open:"src",gloss:false,qr:"no",qrUrl:"",eos:false,undel:false,ret:false,leads:[],q:"",err:{}}}
+function rnCid(p){return p.scr==="postcards"?"pc:"+p.k:(p.k==="hwnotes"||p.k==="hwcards")?"hw:"+p.k:"lt:"+p.k}
+var RN_PRODS=null;
+function rnProds(){
+  if(RN_PRODS)return RN_PRODS;var L=[];
+  GAL.g.forEach(function(g){g.prods.forEach(function(p){
+    if(p.scr==="letters"&&p.k==="jumbo")return; /* Jumbo Letter is hidden (Josh) */
+    var t=[];p.t.forEach(function(x,i){if(/^New Custom Design/i.test(x[0])||isPastTpl(x[0]))return;t.push({n:x[0],ti:x[1],v:x[2]})});
+    if(t.length)L.push({g:g.id,scr:p.scr,k:p.k,name:p.name,t:t,cid:rnCid(p)})})});
+  var ord={letters:0,handwritten:1,postcards:2};L.sort(function(a,b){return (ord[a.g]-ord[b.g])});
+  return RN_PRODS=L}
+function rnProd(){var r=null;rnProds().forEach(function(p){if(p.cid===RN.pk)r=p});return r}
+function rnPosts(P){
+  var t=P.cid.split(":")[0],k=P.cid.split(":")[1],o=[];
+  if(t==="pc"){var pc=PC.filter(function(x){return x.k===k})[0]||{};
+    if(pc.std)o.push(["std",POST_STD.replace(" Postage","")==="Standard"?"Standard (Marketing Mail)":POST_STD,"4\u00a2 less per piece \u00b7 200 minimum"]);
+    o.push(["fc","First Class","Faster \u00b7 bad addresses come back to you \u00b7 100 minimum"]);
+  }else{var p=PROD_K[k]||{};
+    o.push(["std","Standard (Marketing Mail)","Lowest price"]);
+    if(p.fc||p.hw)o.push(["fc","First Class",p.hw?"Faster \u00b7 bad addresses come back to you":"+$0.241 per piece"]);
+    if(typeof npOK==="function"&&npOK())o.push(["np","Nonprofit","$0.210 less than Standard \u00b7 authorized account"]);
+  }
+  return o}
+function rnPostLabel(v){return v==="fc"?POST_FC:v==="np"?POST_NP:POST_STD}
+function rnPostShort(v){return v==="fc"?"First Class":v==="np"?"Nonprofit":"Standard (Marketing Mail)"}
+function rnCols(P){var c=optColOf(P.cid),fo=optFontsOf(P.cid);
+  var fs=(fo.fs||[]).filter(function(v){return v!=="Custom"}); /* no custom font on standard products (Josh) */
+  return {font:c.font,paper:c.paper,plus:c.plus,fs:fs,ef:(/^lt:hw(10|6)$/.test(P.cid)?(fo.ef||[]):[])}}
+function rnDefaults(P){var c=rnCols(P);
+  RN.fcol=c.font.indexOf("Red")>-1?"Red":(c.font[0]||""); /* font colors default to Red (Josh) */
+  RN.fs=c.fs.indexOf("Typed")>-1?"Typed":(c.fs[0]||"");
+  RN.paper=c.paper[0]||"";
+  RN.ef=c.ef.length?(c.ef.indexOf("Typed")>-1?"Typed":c.ef[0]):"";
+  RN.gloss=false;
+  var ps=rnPosts(P);RN.post=ps[0][0];
+  RN.done.post=false;RN.done.font=false;RN.done.more=false}
+/* the envelope follows the letter color (Background): plain envelope in the same color */
+function rnEnv(cid,paper){
+  if(/^lt:hw(10|6)$/.test(cid)){var hr=(optEnvOf(cid)||[])[0];return {txt:hr?hr[1]:"Handwritten envelope",key:hr?hr[0]:"",cost:0}}
+  var L=(typeof ctEnvOf==="function"?ctEnvOf(cid):[]).filter(function(r){return r&&r[0]!=="__custom"&&!r[4]});
+  if(!L.length)return {txt:"No envelope",key:"",cost:0};
+  var pick=null;L.forEach(function(r){if(!pick&&!r[2]&&paper&&r[1].toLowerCase().indexOf(paper.toLowerCase())===0)pick=r});
+  if(!pick)L.forEach(function(r){if(!pick&&!r[2]&&/^white/i.test(r[1]))pick=r});
+  if(!pick)pick=L[0];
+  return {txt:pick[1],key:pick[0],cost:+pick[2]||0}}
+function rnCustoms(){var L=[];
+  Object.keys(TPLREC).forEach(function(id){var r=TPLREC[id];if(r.rapid)return;L.push({id:id,name:r.name,prod:r.prod,img:r.img,approved:r.approved,ok:true})});
+  try{JSON.parse(sessionStorage.getItem("ylSavedTpls")||"[]").forEach(function(x){L.push({id:"",name:x.n,prod:x.p,img:x.img,ok:false})})}catch(e){}
+  return L}
+function rnDefsSteps(){return RN.branch==="custom"?[["src","Starting template"],["review","Your template"],["save","Name and save"]]:[["src","Starting template"],["post","Postage"],["font","Select your font"],["more","Other options"],["save","Name and save"]]}
+function rnIsDone(id){
+  if(id==="src")return RN.branch==="global"?RN.ti>-1:RN.branch==="custom"?!!RN.cust:false;
+  if(id==="save")return false;
+  return !!RN.done[id]}
+function rnLocked(id){var d=rnDefsSteps();for(var i=0;i<d.length;i++){if(d[i][0]===id)return false;if(!rnIsDone(d[i][0]))return true}return false}
+function rnFirstOpen(from){var d=rnDefsSteps(),i,id;
+  var s=-1;for(i=0;i<d.length;i++)if(d[i][0]===from)s=i;
+  for(i=s+1;i<d.length;i++){id=d[i][0];if(id==="save"||!rnIsDone(id))return id}
+  for(i=0;i<d.length;i++){id=d[i][0];if(id!==from&&(id==="save"||!rnIsDone(id)))return id}
+  return "save"}
+function rnShowStep(id){RN.open=id;$$("#rCreate details.rn-acc").forEach(function(d){d.open=d.getAttribute("data-rn")===id});rnLockUI()}
+function rnLockUI(){$$("#rCreate details.rn-acc").forEach(function(d){var id=d.getAttribute("data-rn");d.classList.toggle("rn-locked",rnLocked(id)&&!d.open);d.classList.toggle("rn-ok",rnIsDone(id)&&id!=="save")})}
+function rnAdvance(from){RN.done[from]=true;rnSum();rnShowStep(rnFirstOpen(from));var el=$("#rnS-"+RN.open);if(el&&el.scrollIntoView){try{el.scrollIntoView({block:"start",behavior:"smooth"})}catch(e){}}}
+function rnSum(){var P=rnProd(),s={};
+  if(RN.branch==="global")s.src=RN.ti>-1&&P?(RN.tn+" \u00b7 "+P.name):"Pick a global template";
+  else if(RN.branch==="custom")s.src=RN.cust?(rnCustoms().filter(function(x){return x.id===RN.cust})[0]||{}).name:"Pick an approved custom template";
+  else s.src="Global or custom template";
+  s.post=P&&RN.post?rnPostShort(RN.post):"Pick postage";
+  s.font=P?[RN.fcol,RN.fs,RN.paper].filter(Boolean).join(" \u00b7 "):"";
+  var o=[];if(RN.gloss)o.push("Glossy");if(RN.qr==="yes")o.push("QR code");if(RN.eos)o.push("Easy Offer System");if(RN.undel)o.push("Bad address list");if(RN.ret)o.push("Return Mail List");
+  s.more=(o.length?o.join(", "):"No extras")+(RN.leads.length?" \u00b7 Lead type: "+RN.leads.join(", "):" \u00b7 Lead type needed");
+  s.review=RN.done.review?"Reviewed":"Check the details";
+  s.save=RN.name?RN.name:"Name your template";
+  Object.keys(s).forEach(function(k){var e=$("#rnSm-"+k);if(e)e.textContent=s[k]||""});
+  var pr=$("#rnPrice");if(pr)pr.innerHTML=rnPriceHTML();
+  rnLockUI()}
+function rnRec(){
+  var id="RT-PREVIEW",P=rnProd();if(!P)return null;
+  var cid=P.cid,t=cid.split(":")[0],k=cid.split(":")[1],env=rnEnv(cid,RN.paper);
+  var fsPlus=(OPTFSPLUS[cid]&&OPTFSPLUS[cid][RN.fs])||0,efPlus=(RN.ef==="Print"&&OPTEFPRINT[cid])||0;
+  return {id:id,name:RN.name||RN.tn,rapid:true,src:"global",srcName:RN.tn,cid:cid,prod:P.name,
+    size:CT_SIZE[t==="pc"&&k==="jumbo"?"jumbo_pc":k]||"",paper:RN.paper,ink:RN.fcol,font:RN.fs,ef:RN.ef,
+    env:env.txt,envKey:env.key,envCost:env.cost,hwEnv:false,hwFont:"",sn:false,sp:"",gl:t==="pc"&&RN.gloss,
+    qr:RN.qr,qrUrl:RN.qr==="yes"?(RN.qrUrl||"").trim():"",eos:RN.eos,eosSrc:RN.eos?eosSrc("rn"):"",undel:RN.undel,retList:RN.ret,leads:RN.leads.slice(),
+    fsPlus:fsPlus,efPlus:efPlus,post:RN.post,postLabel:rnPostLabel(RN.post),
+    retSrc:"Saved default: "+CT_SAVED[0].label,ret:CT_SAVED[0].n,phone:CT_SAVED[0].ph,
+    files:["Template: "+RN.tn+" (global template)"],approved:"",img:tUrl(RN.ti),ti:RN.ti,feeOrder:""}}
+function rnPriceHTML(){var r=rnRec();if(!r||!RN.post)return "";
+  var q=250,pp=tplPrice(r,q);
+  return '<div class="rn-price"><b>Price per piece at '+q+' pieces: '+money(pp,3)+'</b><span class="muted">Normal '+esc(r.prod)+' tiers, '+esc(r.postLabel)+(r.gl?", Glossy +2\u00a2":"")+(r.eos?", Easy Offer System +3\u00a2":"")+'. The final price depends on the quantity you mail. '+(r.undel||r.retList?'Flat add-ons: '+[r.undel?"Bad address list $19":"",r.retList?"Return Mail List $49":""].filter(Boolean).join(", ")+".":"")+'</span></div>'}
+function rnRow(k,label,L,hex,note,cur,name){
+  if(!L||!L.length)return "";
+  if(L.length===1)return '<div class="op-row"><span class="op-l">'+label+note+'</span><p class="opt-fixed" style="margin:0">'+(hex?optSw(L[0],k==="fcol"?"f":"p"):"")+(hex?optFN(L[0]):optFNF(L[0]))+' <span class="muted">(only choice)</span></p></div>';
+  var P=rnProd(),pl=(P&&OPTFSPLUS[P.cid])||{},col=P?rnCols(P):{plus:[]};
+  return '<div class="op-row"><span class="op-l">'+label+note+'</span><div class="opt-sws'+(hex?'':' ft-grid')+'" role="radiogroup" aria-label="'+label+'">'+L.map(function(v){var on=cur===v,plus=k==="paper"&&col.plus.indexOf(v)>-1;
+    return '<label class="opt-sw'+(hex?"":" opt-fs opt-ft")+(on?" on":"")+'"><input type="radio" name="'+name+'" data-rnf="'+k+'" value="'+esc(v)+'"'+(on?" checked":"")+'>'+(hex?'<i style="background:'+hex[v]+'"></i><span>'+optFN(v)+(plus?' <small>+1 cent</small>':'')+'</span>':optFTile(v,(k==="fs"&&pl[v])?'<small>+'+Math.round(pl[v]*100)+' cents</small>':(k==="ef"&&OPTEFPRINT[P.cid]&&v==="Print"?'<small>+25 cents</small>':'')))+'</label>'}).join("")+'</div></div>'}
+function rnGridHTML(){var P=rnProd();if(!P)return '<p class="muted rn-empty">Pick a product to see its global templates.</p>';
+  var q=(RN.q||"").toLowerCase().trim(),n=0;
+  var h=P.t.map(function(t,i){if(q&&t.n.toLowerCase().indexOf(q)<0)return "";n++;var on=RN.ti===t.ti&&RN.tn===t.n;
+    return '<button type="button" class="rn-tc'+(on?" on":"")+'" data-rnt="'+i+'" aria-pressed="'+on+'">'+tImg(t.ti,"rn-timg",t.n,' loading="lazy" decoding="async"')+'<span class="rn-tn">'+esc(t.n)+'</span><b class="rn-ck" aria-hidden="true">&#10003;</b></button>'}).join("");
+  return (n?'<div class="rn-tg">'+h+'</div>':'<p class="muted rn-empty">No templates match your search.</p>')+'<p class="muted rn-cnt" style="margin:8px 0 0;font-size:12.5px">'+n+' global template'+(n===1?"":"s")+' for '+esc(P.name)+'</p>'}
+function rnBody(id){
+  var P=rnProd(),h="";
+  if(id==="src"){
+    h+='<div class="rn-bs" role="radiogroup" aria-label="Starting template">'
+     +'<button type="button" role="radio" aria-checked="'+(RN.branch==="global")+'" class="rn-b'+(RN.branch==="global"?" on":"")+'" data-rnb="global"><b>Global template</b><small>Available to everyone. You choose the postage, font, colors and options.</small></button>'
+     +'<button type="button" role="radio" aria-checked="'+(RN.branch==="custom")+'" class="rn-b'+(RN.branch==="custom"?" on":"")+'" data-rnb="custom"><b>One of my approved custom templates</b><small>Used as it is. Only designs with an approved proof can be picked.</small></button></div>';
+    if(RN.branch==="global"){
+      var grp={letters:"Letters",handwritten:"Real handwritten",postcards:"Postcards"},seen={},opts='<option value="">Choose a product</option>';
+      rnProds().forEach(function(p){if(!seen[p.g]){seen[p.g]=1;opts+=(opts.indexOf("<optgroup")>-1?'</optgroup>':'')+'<optgroup label="'+grp[p.g]+'">'}opts+='<option value="'+p.cid+'"'+(RN.pk===p.cid?" selected":"")+'>'+esc(p.name)+'</option>'});opts+='</optgroup>';
+      h+='<div class="rn-pick"><div class="fld"><label class="f" for="rnProd">Product</label><select class="inp" id="rnProd">'+opts+'</select></div>'
+       +'<div class="fld"><label class="f" for="rnQ">Search templates</label><input class="inp" id="rnQ" type="search" placeholder="Search by template name" value="'+esc(RN.q)+'" autocomplete="off"></div></div>'
+       +'<div id="rnGrid">'+rnGridHTML()+'</div>';
+    }else if(RN.branch==="custom"){
+      var C=rnCustoms();
+      h+='<div class="rn-cl">'+C.map(function(c,i){return c.ok
+        ?'<button type="button" class="rn-cc'+(RN.cust===c.id?" on":"")+'" data-rnc="'+esc(c.id)+'" aria-pressed="'+(RN.cust===c.id)+'"><span class="rn-cim"><img src="'+esc(c.img)+'" alt="Proof of '+esc(c.name)+'"></span><span class="rn-ct"><b>'+esc(c.name)+'</b><small>'+esc(c.prod)+'</small><small class="rn-ok">Approved '+esc(c.approved||"")+'</small></span><b class="rn-ck" aria-hidden="true">&#10003;</b></button>'
+        :'<div class="rn-cc off" aria-disabled="true"><span class="rn-cim"><img src="'+esc(c.img)+'" alt=""></span><span class="rn-ct"><b>'+esc(c.name)+'</b><small>'+esc(c.prod)+'</small><small>Awaiting first approved proof. It can be picked once it is approved.</small></span></div>'}).join("")+'</div>';
+    }
+  }
+  if(id==="post"&&P){
+    var ps=rnPosts(P);
+    h+='<div class="pseg-l">Postage <span class="req">*</span> <span class="muted" style="font-weight:600">pick one</span></div><div class="pseg" role="radiogroup" aria-label="Postage">'+ps.map(function(o){var on=RN.post===o[0];return '<button type="button" role="radio" aria-checked="'+on+'" class="pseg-b'+(on?" on":"")+'" data-rnps="'+o[0]+'"><b>'+o[1]+'</b><small>'+o[2]+'</small></button>'}).join("")+'</div>'
+     +'<p class="help" style="margin:0">Only the postage this product offers is shown. Nonprofit postage appears only for accounts approved for it.</p>'
+     +'<button type="button" class="btn sm" data-rnnext="post" style="margin-top:12px">Continue</button>';
+  }
+  if(id==="font"&&P){var c=rnCols(P),env=rnEnv(P.cid,RN.paper);
+    h+='<div class="rn-font" style="--yl-ink:'+(OPTFONTHEX[RN.fcol]||"#111")+'">'+rnRow("fcol","Font color",c.font,OPTFONTHEX,"",RN.fcol,"rnfcol")+rnRow("fs","Font style",c.fs,null,"",RN.fs,"rnfs")+rnRow("paper","Background",c.paper,OPTPAPERHEX,' <small class="muted">(paper color)</small>',RN.paper,"rnpaper")+rnRow("ef","Envelope font",c.ef,null,"",RN.ef,"rnef")+'</div>'
+     +(env.txt&&env.txt!=="No envelope"?'<p class="help rn-envnote">Envelope: <b id="rnEnvTxt">'+esc(env.txt)+'</b>. The letter color sets the envelope color.</p>':'')
+     +'<button type="button" class="btn sm" data-rnnext="font" style="margin-top:12px">Continue</button>';
+  }
+  if(id==="more"&&P){var isPc=P.cid.indexOf("pc:")===0,canGloss=isPc&&!/^pc:hw/.test(P.cid);
+    h+=(canGloss?'<div class="fld r50-opt"><div class="r50-opt-row"><label class="f" for="rnGlossOn">Glossy <span class="muted">(+2 cents each)</span></label>'+r50Sw("rnGlossOn",RN.gloss)+'</div></div>':'')
+     +r48QrBody("rn",RN)
+     +'<div class="fld r50-opt"><div class="r50-opt-row"><label class="f" for="rnEosOn">Easy Offer System <span class="muted">(+3 cents)</span> <button type="button" class="pill-help" data-rnhelp="eos">What is this?</button></label>'+r50Sw("rnEosOn",RN.eos)+'</div></div>'+eosxHTML("rn",RN.eos)
+     +'<div class="fld r50-opt"><div class="r50-opt-row"><label class="f" for="rnUndelOn">Bad address list <span class="muted">($19)</span> <button type="button" class="pill-help" data-rnhelp="undel">Learn more</button></label>'+r50Sw("rnUndelOn",RN.undel)+'</div></div>'
+     +'<div class="fld r50-opt"><div class="r50-opt-row"><label class="f" for="rnRetOn">Return Mail List after delivery <span class="muted">($49)</span> <button type="button" class="pill-help" data-rnhelp="ret">Learn more</button></label>'+r50Sw("rnRetOn",RN.ret)+'</div></div>'
+     +listLeadHTML("rn",RN)+'<div class="err" id="rnMoreErr" role="alert"></div>'
+     +'<button type="button" class="btn sm" data-rnnext="more" style="margin-top:12px">Continue</button>';
+  }
+  if(id==="review"){var rc=TPLREC[RN.cust];
+    if(!rc)h+='<p class="muted">Pick an approved custom template in Step 1 first.</p>';
+    else h+='<div class="rn-rv"><div class="rn-rvi"><img src="'+esc(rc.img)+'" alt="Proof of '+esc(rc.name)+'"></div><div class="kv ct-kv"><b>Template</b><span>'+esc(rc.name)+'</span><b>Mails as</b><span>'+esc(rc.prod)+(rc.size?'<br><small class="muted">'+esc(rc.size)+'</small>':'')+'</span><b>Envelope</b><span>'+esc(rc.env||"None")+'</span><b>Paper / ink</b><span>'+esc(rc.paper||"")+' paper \u00b7 '+esc(rc.ink||"")+' ink</span><b>Font</b><span>'+esc(rc.font||"")+'</span><b>Postage</b><span>'+esc((rc.postLabel||"").replace(/ Postage$/,""))+'</span></div></div>'
+     +'<div class="note info rn-supnote"><b>Want a different font, colors or options on this template?</b> For now, changing a custom template needs a request to our support team. We are working on an editor that will let you make these changes yourself in the future. <a class="btn sec sm" href="#/contact" style="margin-top:8px">Contact support</a></div>'
+     +'<button type="button" class="btn sm" data-rnnext="review" style="margin-top:12px">Continue</button>';
+  }
+  if(id==="save"){
+    var pv=RN.branch==="custom"?"":'<div id="rnPrice">'+rnPriceHTML()+'</div>';
+    h+=pv+'<div class="fld"><label class="f" for="rnName">Template name <span class="req">Required*</span></label><input class="inp" id="rnName" maxlength="40" value="'+esc(RN.name)+'" placeholder="Name this Rapid Order template" autocomplete="off"><p class="help">You will see this name on the Rapid Orders page. Nothing is ordered or charged when you save.</p></div><div class="err" id="rnSaveErr" role="alert"></div>'
+     +'<div class="rn-act"><button type="button" class="btn lg" id="rnSave">Save Rapid Order template</button><button type="button" class="btn sec" id="rnCancel">Cancel</button></div>';
+  }
+  return h}
+function rnStepHTML(id,n,title){
+  return '<details class="lt-acc rn-acc" id="rnS-'+id+'" data-rn="'+id+'"'+(RN.open===id?" open":"")+'><summary><span class="lt-acc-k"><span class="ylstep-k">Step '+n+'</span>'+title+'<small id="rnSm-'+id+'"></small></span></summary><div class="lt-acc-body" id="rnB-'+id+'">'+rnBody(id)+'</div></details>'}
+function rnRender(){
+  var c=$("#rCreate");if(!c||!RN)return;
+  var h='<button type="button" class="linkbtn rn-back" id="rnBack">&lsaquo; Back to Rapid Orders</button><h2 class="rn-h2">Create New Rapid Order Template</h2><p class="muted rn-lead">Pick a starting template, set your options, then save it. It shows up on Rapid Orders, ready to mail to any new list. Nothing is ordered or charged.</p><div class="lt-accs rn-accs">';
+  rnDefsSteps().forEach(function(d,i){h+=rnStepHTML(d[0],i+1,d[1])});
+  c.innerHTML=h+'</div>';
+  rnWireBodies();rnSum();rnLockUI()}
+function rnWireBodies(){
+  var q=$("#rnS-more");
+  if(q){r48QrWire("rn",RN,null,null);if(typeof listOptsWire==="function")listOptsWire($("#rnS-more"),"rn",RN)}
+}
+function rnRefreshBody(id){var b=$("#rnB-"+id);if(b){b.innerHTML=rnBody(id);rnWireBodies()}}
+function rnPickTemplate(i){var P=rnProd();if(!P)return;var t=P.t[i];RN.ti=t.ti;RN.tn=t.n;if(!RN.name||RN.name===RN._auto)RN.name=RN._auto=t.n;
+  var g=$("#rnGrid");if(g)g.innerHTML=rnGridHTML();rnAdvance("src");rnRefreshBody("save");rnSum()}
+function rnSetProduct(cid){
+  RN.pk=cid;RN.ti=-1;RN.tn="";RN.q="";RN.done={};var P=rnProd();if(P)rnDefaults(P);
+  ["post","font","more","save"].forEach(function(s){rnRefreshBody(s)});rnSum()}
+function rnSaveIt(){
+  var nm=($("#rnName").value||"").trim(),er=$("#rnSaveErr");
+  if(!nm){er.textContent="Please name your template.";return}
+  var rec;
+  if(RN.branch==="custom"){var o=TPLREC[RN.cust];if(!o){er.textContent="Pick an approved custom template first.";return}
+    rec=Object.assign({},o,{id:rtNextId(),name:nm,rapid:true,src:"custom",srcName:o.name,srcId:o.id,gl:o.gl,qr:"no",qrUrl:"",eos:false,undel:false,retList:false,leads:[]})}
+  else{rec=rnRec();if(!rec)return;rec.id=rtNextId();rec.name=nm}
+  er.textContent="";
+  RTPLS.unshift(rec);TPLREC[rec.id]=rec;rtSave();RN.saved=rec.id;
+  toast("\u2713 Saved. "+nm+" is now in Rapid Orders.");
+  location.hash="#/rapid?saved="+rec.id}
+function rnSync(){
+  var panel=document.querySelector("#s-rapid .panel"),c=$("#rCreate");if(!panel||!c)return;
+  var on=/[?&]new=1(&|$)/.test(location.hash);
+  panel.classList.toggle("rn-creating",on);
+  if(on){if(!RN)rnReset();rnRender();window.scrollTo(0,0)}else{RN=null;c.innerHTML=""}
+  var sv=/[?&]saved=(RT-\d+)/.exec(location.hash);
+  if(sv&&!on){var card=document.querySelector('#rgrid [data-pickrt="'+sv[1]+'"]');card=card&&card.closest(".rcard");if(card){card.classList.add("rn-new-card");setTimeout(function(){try{card.scrollIntoView({block:"center"})}catch(e){}},60)}}}
+(function(){
+  document.addEventListener("click",function(e){
+    var t=e.target;if(!t||!t.closest)return;
+    if(t.closest("#rnNew")){e.preventDefault();location.hash="#/rapid?new=1";return}
+    var c=t.closest("#rCreate");
+    var th=t.closest("#s-rapid .r66-img img");if(th&&!c){var cd=th.closest(".rcard");zvOpen(th.currentSrc||th.src,(cd&&cd.querySelector(".t b")?cd.querySelector(".t b").textContent:"Template"));return}
+    var rm=t.closest("[data-rtrm]");if(rm){var id=rm.getAttribute("data-rtrm");modal("Remove this Rapid Order template?","<p>This removes <b>"+esc((TPLREC[id]||{}).name||id)+"</b> from Rapid Orders. Your approved custom templates and the global templates are not affected.</p>",[{label:"Keep it",cls:"btn sec"},{label:"Remove",cls:"btn",fn:function(){RTPLS=RTPLS.filter(function(r){return r.id!==id});delete TPLREC[id];rtSave();renderRapid()}}]);return}
+    var pk=t.closest("[data-pickrt]");if(pk){var rid=pk.getAttribute("data-pickrt"),rc=TPLREC[rid];if(!rc)return;resetRO();RO.id=rid;RO.rec=rc;RO.tpl={tpl:rc.name,prod:rc.prod,post:(rc.postLabel||"").replace(/ Postage$/,"")};RO.useOld=false;RO.name=rc.name;RO.qty=250;roStep(2);window.scrollTo(0,0);return}
+    if(!c||!RN)return;
+    if(t.closest("#rnBack")||t.closest("#rnCancel")){location.hash="#/rapid";return}
+    var sm=t.closest("summary");
+    if(sm){var d=sm.parentNode,id2=d.getAttribute("data-rn");e.preventDefault();
+      if(d.open){rnShowStep(rnFirstOpen(id2))}
+      else if(rnLocked(id2)){var f=rnFirstOpen("");var dd=rnDefsSteps(),first=null;dd.forEach(function(x){if(!first&&!rnIsDone(x[0]))first=x[0]});toast("Finish the steps above first.");rnShowStep(first||f)}
+      else rnShowStep(id2);
+      return}
+    var b=t.closest("[data-rnb]");if(b){var br=b.getAttribute("data-rnb");if(RN.branch!==br){RN.branch=br;RN.done={};RN.cust="";RN.ti=-1;RN.tn="";RN.pk="";RN.open="src";rnRender()}return}
+    var tc=t.closest("[data-rnt]");if(tc){rnPickTemplate(+tc.getAttribute("data-rnt"));return}
+    var cc=t.closest("[data-rnc]");if(cc){RN.cust=cc.getAttribute("data-rnc");var oc=TPLREC[RN.cust];if(oc&&(!RN.name||RN.name===RN._auto))RN.name=RN._auto=oc.name+" (Rapid Order)";rnRefreshBody("src");rnRefreshBody("review");rnAdvance("src");rnRefreshBody("save");rnSum();return}
+    var ps=t.closest("[data-rnps]");if(ps){RN.post=ps.getAttribute("data-rnps");rnRefreshBody("post");rnAdvance("post");return}
+    var nx=t.closest("[data-rnnext]");if(nx){var s=nx.getAttribute("data-rnnext");
+      if(s==="more"&&!RN.leads.length){var inp=$("#rnLeadIn");if(inp&&inp.value.trim())inp.blur();}
+      if(s==="more"&&!RN.leads.length){$("#rnMoreErr").textContent="Add at least one lead type, like Probate or Vacant.";return}
+      rnAdvance(s);return}
+    var hp=t.closest("[data-rnhelp]");if(hp){var w=hp.getAttribute("data-rnhelp");
+      if(w==="eos")modal("Easy Offer System (EOS)","<p>Increase response rates and seller engagement with a customized cash offer range for each real estate prospect using the Easy Offer System.</p>",[{label:"Close",cls:"btn"}]);
+      if(w==="undel")modal("Bad address list","<p>These are the addresses our address check flagged as undeliverable and removed before mailing. You can add this list as an extra $19 option when you place your order, so you can see which records were taken out and use it to clean your list before the next mailing.</p>",[{label:"Close",cls:"btn"}]);
+      if(w==="ret")modal("Return Mail List","<p>A Return Mail List is built after mailing from USPS returns, about 7 days after delivery, and is $49 per order. It is never 100% complete.</p>",[{label:"Close",cls:"btn"}]);
+      return}
+    if(t.closest("#rnSave")){rnSaveIt();return}
+  });
+  document.addEventListener("change",function(e){
+    var t=e.target;if(!t||!RN||!t.closest||!t.closest("#rCreate"))return;
+    if(t.id==="rnProd"){rnSetProduct(t.value);var g=$("#rnGrid");if(g)g.innerHTML=rnGridHTML();return}
+    if(t.id==="rnGlossOn"){RN.gloss=t.checked;rnSum();return}
+    if(t.id==="rnEosOn"){RN.eos=t.checked;var b=$("#eosx-rn");if(b)b.hidden=!t.checked;rnSum();return}
+    if(t.id==="rnUndelOn"){RN.undel=t.checked;rnSum();return}
+    if(t.id==="rnRetOn"){RN.ret=t.checked;rnSum();return}
+    if(t.id==="rnQrOn"){setTimeout(rnSum,0);return}
+    var f=t.getAttribute&&t.getAttribute("data-rnf");
+    if(f){var P=rnProd();RN[f]=t.value;
+      $$("#rCreate input[name='"+t.name+"']").forEach(function(r){var l=r.closest("label");if(l)l.classList.toggle("on",r.checked)});
+      if(f==="fcol"){var fb=$("#rCreate .rn-font");if(fb)fb.style.setProperty("--yl-ink",OPTFONTHEX[t.value]||"#111");$$("#rCreate .rn-font .ft-s").forEach(function(s){s.style.color=OPTFONTHEX[t.value]||"#111"})}
+      if(f==="paper"&&P){var en=rnEnv(P.cid,RN.paper),el=$("#rnEnvTxt");if(el)el.textContent=en.txt}
+      rnSum()}
+  });
+  document.addEventListener("input",function(e){
+    var t=e.target;if(!t||!RN||!t.closest||!t.closest("#rCreate"))return;
+    if(t.id==="rnQ"){RN.q=t.value;var g=$("#rnGrid");if(g)g.innerHTML=rnGridHTML();return}
+    if(t.id==="rnName"){RN.name=t.value;var s=$("#rnSm-save");if(s)s.textContent=t.value||"Name your template"}
+    if(t.id==="rnQrUrl"||t.id==="rnLeadIn"){setTimeout(rnSum,0)}
+  });
+  document.addEventListener("keydown",function(e){var t=e.target;if(t&&t.id==="rnLeadIn"&&(e.key==="Enter"||e.key===",")){setTimeout(function(){var er=$("#rnMoreErr");if(er&&RN&&RN.leads.length)er.textContent="";rnSum()},0)}});
+})();
+
 
 /* ================= NEW PAGES (Oct 29 2026) ================= */
 function ext(url,label){return '<a href="'+url+'" data-ext="1">'+label+'</a>'}
@@ -6026,7 +6307,10 @@ function renderRP(){
   $$("[data-rpqty]",r).forEach(function(inp){function go(){var id=inp.getAttribute("data-rpqty"),q=parseInt(inp.value,10)||0,sel=$("[data-rpb='"+id+"']",r);if(sel)ylBatchFill(sel,q,null)}inp.addEventListener("input",go);inp.addEventListener("change",go)});
   $$("[data-rpadd]",r).forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-rpadd"),p=get(id),q=parseInt($("[data-rpqty='"+id+"']",r).value,10)||0,dr=$("[data-rpdrop='"+id+"']",r).value,bt=$("[data-rpb='"+id+"']",r).value,e=$("[data-rperr='"+id+"']",r);
     if(q<p.min){e.textContent="Minimum is "+p.min+" pieces.";return}if(!dr||(dr==="multi"&&!bt)){e.textContent="Please make a selection.";return}if(dr==="multi"&&(+bt>ylBatchMax(q))){e.textContent="Each batch needs at least 200 pieces.";return}e.textContent="";
-    if(p.rec){var rc=p.rec;CART.push({name:rc.prod,img:rc.img,post:rc.postLabel,tpl:"Saved template "+rc.name+" ("+rc.id+")",day:$("[data-rpday='"+id+"']",r).value,list:"New list for this mailing",qty:q,ppc:tplPrice(rc,q),flat:0,oname:p.nick,src:rc.id,extra:[rc.size,rc.paper+" paper",rc.ink+" ink",rc.env,dr==="multi"?bt:"Mail All At Once"].filter(Boolean).join(" · ")})}else
+    if(p.rec){var rc=p.rec,ex=[rc.size,rc.paper+" paper",rc.ink+" ink",rc.env,dr==="multi"?bt:"Mail All At Once"].filter(Boolean);
+      var ci={name:rc.prod,img:rc.img,post:rc.postLabel,tpl:"Saved template "+rc.name+" ("+rc.id+")",day:$("[data-rpday='"+id+"']",r).value,list:"New list for this mailing",qty:q,ppc:tplPrice(rc,q),flat:0,oname:p.nick,src:rc.id,extra:ex.join(" · ")};
+      if(rc.rapid){ci.addons=ex.concat(rtOpts(rc,true));ci.flat=(rc.undel?19:0)+(rc.retList?49:0);ci.lead=(rc.leads||[]).join(", ");ci.qr=rc.qr||"no";ci.qrUrl=rc.qrUrl||"";ci.fonts={fs:rc.font,fc:rc.ink,paper:rc.paper,ef:rc.ef}}
+      CART.push(ci)}else
     CART.push({name:p.prod,img:oget(p.src).img,post:oget(p.src).post+" Postage",tpl:"Rapid Order proof "+p.id,day:$("[data-rpday='"+id+"']",r).value,list:"New list for this mailing",qty:q,ppc:p.ppc,flat:0,oname:p.nick,extra:dr==="multi"?bt:"Mail All At Once"});cartBadge();
     setTimeout(function(){location.hash="#/checkout"},10)}});
 }
@@ -6647,7 +6931,7 @@ bp("integrations","Integrations",function(root,arg,Q){var v=Q.v||"",t=Q.tab||"";
   var tb='<div class="bp-mock" style="background:#fff"><span>Section:</span>'+tabs.map(function(x){return '<a class="chip'+(x[0]===t?" on":"")+'" href="#/integrations'+(x[0]?"?tab="+x[0]:"")+'">'+x[1]+'</a>'}).join("")+'<a class="chip" href="#/api-orders">API order history</a></div>';
   var body;
   if(t==="templates")body='<div class="panel" style="padding:26px"><div data-ylib data-ctx="main" data-new="#/custom-template"></div></div>';
-  else if(t==="wallet")body='<div class="panel" style="max-width:860px;padding:0;border:0;background:none;box-shadow:none"><iframe id="wlf" title="Account balance" src="api-builder/?v=r65&embed=proof#/overview/4" style="width:100%;height:1100px;border:0;display:block" scrolling="no"></iframe></div>';
+  else if(t==="wallet")body='<div class="panel" style="max-width:860px;padding:0;border:0;background:none;box-shadow:none"><iframe id="wlf" title="Account balance" src="api-builder/?v=r66&embed=proof#/overview/4" style="width:100%;height:1100px;border:0;display:block" scrolling="no"></iframe></div>';
   else body='<div class="panel" style="max-width:860px"><h3 style="font-size:18px;margin-bottom:4px">API key</h3><p class="muted" style="margin:0 0 12px">Send it in the <code>X-API-Key</code> header on every call. Keep it private, like a password.</p>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="apiK" value="'+KEYM+'" readonly aria-label="API key" style="flex:1;min-width:240px;font-family:ui-monospace,Menlo,monospace"><button class="btn sec" id="apiShow">Show</button><button class="btn" id="apiCopy">Copy</button></div>'+
     '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Mockup, example only. No key is shown. Lost it? <a href="'+lnk("lost-api-key","Lost API Key")+'">Get a new key</a>.</p>'+
@@ -7453,7 +7737,7 @@ function r23Marks(){
   [["drop-list","pc"],["drop-llist","lt"],["drop-rolist","ro"],["drop-flist","px"]].forEach(function(x){var d=document.getElementById(x[0]);if(!d)return;if(document.getElementById(x[1]+"ListOpts")||(x[0]==="drop-llist"&&document.getElementById("ltUptHelp")))return;var ul=document.getElementById("files-"+x[0].slice(5))||d;var nx=ul.nextElementSibling;if(nx&&nx.classList&&nx.classList.contains("upt"))return;ul.insertAdjacentHTML("afterend",'<div class="upt" data-uptk="'+x[1]+'"><div class="upt-h"><span class="upt-badge">YLHQ Upload Tool</span><b>Auto column mapper is on</b></div><p>Drop a CSV list above. We read your column names and match them for you: first and last name, mailing address, city, state and zip, and the property address. You check the matches with a preview of your first rows, then we clean the list (duplicates, bad addresses, movers) before you pay.</p><ol class="upt-steps"><li>Upload</li><li>Match columns</li><li>Clean list</li><li>Agent and return address</li><li>Review</li></ol></div>')});
 }
 var r23T=0;new MutationObserver(function(){if(r23T)return;r23T=setTimeout(function(){r23T=0;try{r23Marks()}catch(e){}},120)}).observe(document.body,{childList:true,subtree:true});
-function r23CharMap(trig){var k=(trig&&trig.closest&&trig.closest("#pcCfg"))?"pc":((trig&&trig.closest&&trig.closest("#ltCfg"))?"lt":(typeof formKind==="function"?formKind():""));var id=(k&&typeof pageProd==="function")?pageProd(k):"";var hwOnly=/^(hw:|pc:hw|lt:hwcardsnotes)/.test(id||"");var isEf=!!(trig&&trig.closest&&trig.closest("#ltEnvFontAcc,#ltEnvFontBody"));var F=(hwOnly||(isEf&&/^lt:hw/.test(id||"")))?["Cursive","Print"]:Object.keys(OPTFF);var st=(typeof OPS!=="undefined"&&id&&OPS[id])||{};var ink=(typeof OPTFONTHEX!=="undefined"&&OPTFONTHEX[st.font])||(hwOnly?"#1F4FBF":"#111111");var s="ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 . , ! ? $ &amp; @ # ( ) - &#39; &quot;";
+function r23CharMap(trig){var k=(trig&&trig.closest&&trig.closest("#pcCfg"))?"pc":((trig&&trig.closest&&trig.closest("#ltCfg"))?"lt":(typeof formKind==="function"?formKind():""));var id=(k&&typeof pageProd==="function")?pageProd(k):"";var inRn=!!(trig&&trig.closest&&trig.closest("#rCreate")&&RN);if(inRn)id=RN.pk;var hwOnly=/^(hw:|pc:hw|lt:hwcardsnotes)/.test(id||"");var isEf=!!(trig&&trig.closest&&trig.closest("#ltEnvFontAcc,#ltEnvFontBody"));var F=(hwOnly||(isEf&&/^lt:hw/.test(id||"")))?["Cursive","Print"]:Object.keys(OPTFF);var st=(typeof OPS!=="undefined"&&id&&OPS[id])||{};if(inRn)st={font:RN.fcol};var ink=(typeof OPTFONTHEX!=="undefined"&&OPTFONTHEX[st.font])||(hwOnly?"#1F4FBF":"#111111");var s="ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 . , ! ? $ &amp; @ # ( ) - &#39; &quot;";
   modal("Font Character Map",'<p style="margin-top:0">'+(hwOnly?"Handwriting fonts only (digital print fonts are not available for this handwritten product).":"Every letter, number and symbol in each font, so you can see how your letter will read. Fonts with * are Life Like Fonts: up to 5 variations of each letter, so it looks written by hand.")+'</p><div class="cmap">'+F.map(function(n){return '<div class="cmap-r"><b>'+optFN(n)+'</b><div class="cmap-s" style="'+optFam(n)+';color:'+ink+'">'+s+'</div></div>'}).join("")+'</div>',[{label:"Close",cls:"btn"}])}
 document.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest)return;
   var z=t.closest(".zbtn");if(z){e.preventDefault();e.stopPropagation();var host=z.parentElement,im=host.querySelector("img");if(im)zvOpen(im.currentSrc||im.src,(host.textContent||"").replace(/\s+/g," ").trim().slice(0,80));return}
@@ -9042,7 +9326,7 @@ var IC={s:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#
 function init(root){
  if(root.getAttribute("data-ready"))return;root.setAttribute("data-ready","1");
  var ctx=root.getAttribute("data-ctx")||"main",bld=root.getAttribute("data-builder")==="1";
- var base=ctx==="main"?"#/":"../?v=r65#/",proof=ctx==="main"?"#/proof/204518":"#/overview/6";
+ var base=ctx==="main"?"#/":"../?v=r66#/",proof=ctx==="main"?"#/proof/204518":"#/overview/6";
  var S={q:"",cat:"All",priv:true,glob:true,sort:"new",view:"grid",sel:""};
  root.innerHTML='<section class="yl-lib"><header class="yll-h"><div><h2>Template Library</h2><p class="yll-sub"><b data-n></b> templates. Copy an ID and send it as <code>template_on_file</code>.</p></div><div class="yll-ctl"><label class="yll-s">'+IC.s+'<input type="search" placeholder="Search name, product or ID" aria-label="Search templates"></label>'+(root.getAttribute("data-new")?'<a class="yll-btn pri" href="'+root.getAttribute("data-new")+'" style="flex:none">+ New template</a>':'')+'<div class="yll-vw" role="group" aria-label="View"><button type="button" data-v="grid" class="on" aria-label="Grid view" title="Grid view">'+IC.g+'</button><button type="button" data-v="list" aria-label="List view" title="List view">'+IC.l+'</button></div></div></header><div class="yll-bar"><div class="yll-pills" role="group" aria-label="Category"></div><div class="yll-tg"><button type="button" class="yll-chip p on" data-t="priv" aria-pressed="true"><i></i>Private</button><button type="button" class="yll-chip g on" data-t="glob" aria-pressed="true"><i></i>Global</button></div><label class="yll-sort">Sort<select aria-label="Sort"><option value="new">Newest</option><option value="name">Name</option><option value="prod">Product</option></select></label></div><div class="yll-detail" hidden></div><div class="yll-body"></div><p class="yll-foot">Sample templates. Your own Unique IDs show up here as you save them.</p></section>';
  var q=function(s){return root.querySelector(s)};
@@ -9213,10 +9497,10 @@ function render(root,arg,q,raw){
    var cz=window.ylCanon?window.ylCanon(p.canon):{k:p.k,p:p.name};
    var n=+(sessionStorage.getItem("ylTplN")||5600)+1;sessionStorage.setItem("ylTplN",n);var id="CT"+n;
    try{var A=JSON.parse(sessionStorage.getItem("ylSavedTpls")||"[]");A.unshift({id:id,n:nm,p:cz.p,s:"Private",img:tplImg(p.tpl),d:new Date().toLocaleDateString("en-US",{month:"short",day:"2-digit",year:"numeric"}),k:cz.k});sessionStorage.setItem("ylSavedTpls",JSON.stringify(A))}catch(e){}
-   var href=emb()?"../api-builder/?v=r65#/my-templates":"#/integrations?tab=templates";
+   var href=emb()?"../api-builder/?v=r66#/my-templates":"#/integrations?tab=templates";
    var sv=root.querySelector("#yai-saved");if(sv)sv.remove();
    sv=document.createElement("div");sv.id="yai-saved";sv.className="yai-ban";sv.style.margin="16px 0 0";
-   sv.innerHTML='<span>Saved. &ldquo;'+esc(nm)+'&rdquo; ('+esc(cz.p)+') was saved to My Templates.</span><a class="yai-btn sm" href="'+(emb()?'../?v=r65#/my-templates':'#/my-templates')+'"'+(emb()?' target="_top"':'')+'>View in My Templates</a>';
+   sv.innerHTML='<span>Saved. &ldquo;'+esc(nm)+'&rdquo; ('+esc(cz.p)+') was saved to My Templates.</span><a class="yai-btn sm" href="'+(emb()?'../?v=r66#/my-templates':'#/my-templates')+'"'+(emb()?' target="_top"':'')+'>View in My Templates</a>';
    root.querySelector(".yai-up").appendChild(sv);sv.style.gridColumn="1/-1";
    btn.disabled=false;btn.textContent="Upload and check";sv.scrollIntoView({block:"center"});
    })();
@@ -9311,8 +9595,8 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 if(window.__nh40)return;window.__nh40=1;
 var API=!!document.querySelector(".ylhq-api"),EMB=/[?&]embed=/.test(location.search);
 if(EMB)return;
-var M=API?"../?v=r65#/":"#/";
-var apiHref=API?"#/home":"api-builder/?v=r65#/home";
+var M=API?"../?v=r66#/":"#/";
+var apiHref=API?"#/home":"api-builder/?v=r66#/home";
 var logoEl=document.querySelector(".logo img, .hdr img");var logo=logoEl?logoEl.getAttribute("src"):"";
 function a(h,t,x){return '<a href="'+h+'"'+(x||"")+'>'+t+'</a>'}
 var design='<a href="'+M+'my-templates">My Templates<small>Your saved designs</small></a><a href="'+M+'custom-template">Design a New Mail Piece<small>Letters, postcards, handwritten</small></a><a href="'+M+'design-with-ai">Design it with AI<small>Use our prompts with Grok, ChatGPT or Claude</small></a><a href="'+M+'handwriting-font">Make your handwriting font<small>Your own handwriting for handwritten mail</small></a>';
@@ -9333,14 +9617,14 @@ function mount(){
   kids.forEach(function(k){if(k.matches&&!k.classList.contains("ylhq-api")&&k.tagName==="DIV"&&/Yellow Letter HQ mockup/.test(k.innerText||"")&&k.children.length<8)k.style.display="none"});
   document.body.insertAdjacentHTML("afterbegin",h);
   var cur=/api-builder/.test(location.pathname)?"B":"A";
-  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r65 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r65#/home">Main site</a><a href="../api/?v=r65#/home">API Version A (no builder)</a><a href="../api-builder/?v=r65#/home">API Version B (with builder)</a><a href="../pages/?v=r65">Pages index</a></div></div>');
+  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r66 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r66#/home">Main site</a><a href="../api/?v=r66#/home">API Version A (no builder)</a><a href="../api-builder/?v=r66#/home">API Version B (with builder)</a><a href="../pages/?v=r66">Pages index</a></div></div>');
   document.querySelector("#nhtag > button").onclick=function(){document.getElementById("nhtag").classList.toggle("open")};
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup r55</b>";
-  var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r65#/home">API Version A: no builder</a><a href="api-builder/?v=r65#/home">API Version B: with builder</a><h5 id="r44rh">Viewing as</h5><a href="#" id="r44role">API Customer</a>');
+  var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r66#/home">API Version A: no builder</a><a href="api-builder/?v=r66#/home">API Version B: with builder</a><h5 id="r44rh">Viewing as</h5><a href="#" id="r44role">API Customer</a>');
  }
- if(API){var sb=document.getElementById("side");if(sb){var addSide=function(){if(sb.querySelector(".nhside")||!sb.children.length)return;var d=document.createElement("div");d.className="nhside";d.innerHTML='<a href="../?v=r65#/integrations" class="nhs"><span class="ic">&#9881;</span>Integrations</a>';var anchor=sb.querySelector('a[href*="my-templates"]');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(d,anchor);else sb.appendChild(d)};new MutationObserver(addSide).observe(sb,{childList:true,subtree:true});addSide()}}
+ if(API){var sb=document.getElementById("side");if(sb){var addSide=function(){if(sb.querySelector(".nhside")||!sb.children.length)return;var d=document.createElement("div");d.className="nhside";d.innerHTML='<a href="../?v=r66#/integrations" class="nhs"><span class="ic">&#9881;</span>Integrations</a>';var anchor=sb.querySelector('a[href*="my-templates"]');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(d,anchor);else sb.appendChild(d)};new MutationObserver(addSide).observe(sb,{childList:true,subtree:true});addSide()}}
  var nh=document.getElementById("nh");
  nh.addEventListener("click",function(e){var b=e.target.closest(".nhd>.nhb");var all=nh.querySelectorAll(".nhd");
   if(b){var d=b.parentNode,o=d.classList.contains("open");all.forEach(function(x){x.classList.remove("open")});if(!o)d.classList.add("open");b.setAttribute("aria-expanded",!o);return}
@@ -9422,7 +9706,7 @@ setInterval(tick,400);window.addEventListener("hashchange",function(){setTimeout
  st.textContent="script#r44tagjs,script#r44api,script#r44head,script#r44pick{display:none!important}.r44hwt{opacity:.75;border-style:dashed!important;cursor:default!important}.r44hwt .r44pend{display:inline-block;background:#FEF0C7;color:#B54708;border-radius:99px;padding:2px 10px;font:700 12px Montserrat,sans-serif;margin-top:2px}.r44hwt a{font:700 12px Montserrat,sans-serif;color:#262626}";
  document.head.appendChild(st);
  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#r44role");if(!t)return;e.preventDefault();try{localStorage.setItem("ylhq_role",role==="reg"?"api":"reg")}catch(x){}if(API&&/^#\/(overview|home)/.test(location.hash))location.hash="#/overview/3";location.reload()},true);
- var HWHREF=API?"../?v=r65#/handwriting-font":"#/handwriting-font";
+ var HWHREF=API?"../?v=r66#/handwriting-font":"#/handwriting-font";
  function tick(){
   var rb=document.getElementById("r44role");if(rb){var lab=(role==="reg"?"Regular customer":"API Customer")+" \u21C6";rb.textContent=API?"Viewing as: "+lab:lab}
   [].forEach.call(document.querySelectorAll(".nhm small"),function(s){if(s.textContent==="All templates and IDs")s.textContent="Your saved designs"});
@@ -9593,6 +9877,86 @@ select.inp,select.sp-sel,select.dd-sel{
   padding-right:32px !important;
 }
 #rpp,#rpp2{min-width:4.75em;padding:6px 32px 6px 10px !important}
+
+/* r66: Rapid Orders template pictures, Proof badge in its own strip, and Create New Rapid Order Template */
+.rn-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.rn-head-t{flex:1 1 420px;min-width:0}
+.rn-new{flex:0 0 auto;white-space:normal;text-align:center}
+@media (max-width:640px){.rn-new{width:100%;margin-top:4px}}
+.rcard .im.r66-thumb{aspect-ratio:auto;display:flex;flex-direction:column;background:#fff8dc;padding:0;min-height:0}
+.r66-img{position:relative;aspect-ratio:16/9;background:#6f7278;overflow:hidden;display:block}
+.r66-img img{width:100%;height:100%;object-fit:contain;display:block;cursor:zoom-in}
+.r66-img.r66-ph{display:flex;align-items:stretch;justify-content:center;padding:10px;aspect-ratio:auto;min-height:160px;background:#fff8dc}
+.r66-bar{display:flex;align-items:center;gap:8px;padding:6px 10px;background:#fff8dc;border-top:1px solid #f1e3a6;min-height:32px}
+.rcard .im.r66-thumb .r66-bar .tag{position:static;display:inline-block;margin:0;top:auto;left:auto;right:auto}
+.rgrid .rcard .ft .rn-rm{font-size:12.5px;margin-top:2px}
+.rn-new-card{box-shadow:0 0 0 3px var(--y,#FFC523),var(--sh-sm)}
+.rn-creating>.rn-head,.rn-creating>.steps,.rn-creating>#rStep1,.rn-creating>#rStep2,.rn-creating>#rStep3{display:none!important}
+#rCreate{display:none}
+.rn-creating>#rCreate{display:block}
+#rCreate .rn-back{margin:0 0 8px;font-size:14px}
+#rCreate .rn-h2{font:800 24px/1.2 Montserrat,sans-serif;margin:0 0 6px;color:var(--ink,#262626)}
+#rCreate .rn-lead{margin:0 0 16px}
+#rCreate .rn-accs{display:flex;flex-direction:column;gap:10px}
+#rCreate details.rn-acc>summary{padding:13px 16px}
+#rCreate details.rn-acc.rn-locked{opacity:.55}
+#rCreate details.rn-acc.rn-ok>summary .lt-acc-k small{color:#15803d}
+#rCreate details.rn-acc .lt-acc-k small{white-space:normal}
+.rn-bs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
+.rn-b{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:12px 14px;border:2px solid var(--line2,#e4e4e7);border-radius:12px;background:#fff;cursor:pointer;color:var(--ink,#262626);font:inherit}
+.rn-b b{font:800 15px Montserrat,sans-serif}
+.rn-b small{color:var(--mu,#6b6248);font-size:13px;line-height:1.35}
+.rn-b.on{border-color:var(--ink,#262626);background:#fffbe6;box-shadow:0 0 0 2px var(--y,#FFC523)}
+.rn-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 10px}
+.rn-pick .fld{margin:0}
+.rn-tg{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-height:460px;overflow:auto;padding:4px;border:1px solid var(--line,#eee6c9);border-radius:12px;background:#faf9f4}
+.rn-tc{position:relative;display:flex;flex-direction:column;gap:6px;text-align:left;padding:6px 6px 8px;border:2px solid transparent;border-radius:10px;background:#fff;cursor:pointer;font:inherit;color:var(--ink,#262626)}
+.rn-tc:hover{border-color:#e5dfcb}
+.rn-tc.on{border-color:var(--ink,#262626);box-shadow:0 0 0 2px var(--y,#FFC523)}
+.rn-timg{width:100%;aspect-ratio:16/9;object-fit:contain;background:#f4f1e4;border-radius:6px;display:block}
+.rn-tn{font:700 12.5px/1.25 var(--body,"Open Sans"),sans-serif;padding:0 4px}
+.rn-ck{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:var(--y,#FFC523);color:var(--ink,#262626);display:none;align-items:center;justify-content:center;font-size:13px}
+.rn-tc.on .rn-ck,.rn-cc.on .rn-ck{display:flex}
+.rn-empty{padding:18px;text-align:center;border:2px dashed var(--line2,#e4e4e7);border-radius:12px;background:#faf9f4}
+.rn-cl{display:flex;flex-direction:column;gap:10px}
+.rn-cc{position:relative;display:flex;gap:12px;align-items:center;text-align:left;padding:10px 12px;border:2px solid var(--line2,#e4e4e7);border-radius:12px;background:#fff;cursor:pointer;font:inherit;color:var(--ink,#262626)}
+.rn-cc.on{border-color:var(--ink,#262626);background:#fffbe6;box-shadow:0 0 0 2px var(--y,#FFC523)}
+.rn-cc.off{opacity:.6;cursor:default;background:#faf9f4}
+.rn-cim{flex:0 0 150px;aspect-ratio:16/9;background:#f4f1e4;border-radius:8px;overflow:hidden;display:block}
+.rn-cim img{width:100%;height:100%;object-fit:contain;display:block}
+.rn-ct{display:flex;flex-direction:column;gap:2px;min-width:0;padding-right:30px}
+.rn-ct b{font:800 15px Montserrat,sans-serif}.rn-ct small{color:var(--mu,#6b6248);font-size:13px}
+.rn-ct small.rn-ok{color:#15803d;font-weight:700}
+.rn-rv{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start;margin:6px 0 12px}
+.rn-rvi{background:#f4f1e4;border-radius:10px;overflow:hidden;aspect-ratio:16/9}.rn-rvi img{width:100%;height:100%;object-fit:contain;display:block}
+.rn-supnote{margin:8px 0 0}
+.rn-price{display:flex;flex-direction:column;gap:3px;padding:10px 14px;border:1px solid #f1e3a6;background:#fff8dc;border-radius:12px;margin:0 0 14px;font-size:13.5px}
+.rn-act{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.rn-envnote{margin:10px 0 0}
+#rCreate .r50-opt-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#rCreate .r50-opt{padding:10px 0;border-bottom:1px solid #f0e6b8;margin:0}
+#rCreate .r50-opt .fld{margin-top:10px}
+#rCreate .lo-lead{margin:12px 0 0}
+#rCreate .lt-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1.5px solid var(--line2,#e4e4e7);border-radius:12px;padding:6px 8px;background:#fff;min-height:44px}
+#rCreate .lt-tag{display:inline-flex;align-items:center;gap:4px;background:#fff8dc;border:1px solid #f1e3a6;border-radius:99px;padding:2px 4px 2px 10px;font-size:13px;font-weight:700}
+#rCreate .lt-tag button{border:0;background:none;cursor:pointer;font-size:16px;line-height:1;padding:0 6px;color:#555}
+#rCreate .lt-in{flex:1 1 180px;border:0;outline:0;font:inherit;min-width:140px;padding:6px 4px;background:transparent}
+#rCreate .lo-lead{display:block!important;text-align:left}
+#rCreate .lo-lead .r53-lead-row{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%}
+#rCreate .lo-lead .r53-lead-row>.f{margin:0;text-align:left;flex:none}
+#rCreate .lo-lead .lt-tags{width:100%;flex:none;min-height:46px;margin:0}
+.r50-sw input:checked ~ .r50-sw-track{background:#111}
+.r50-sw input:checked ~ .r50-sw-track::after{transform:translateX(20px)}
+#rCreate .err:empty{display:none}
+@media (max-width:900px){.rn-tg{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:640px){
+  .rn-bs,.rn-pick{grid-template-columns:1fr}
+  .rn-tg{grid-template-columns:repeat(2,1fr);max-height:420px}
+  .rn-rv{grid-template-columns:1fr}
+  .rn-cc{align-items:flex-start;flex-direction:column}.rn-cim{flex:0 0 auto;width:100%}
+  #rCreate .r50-opt-row{align-items:flex-start}
+  #rCreate .rn-act .btn{width:100%}
+}
 
 /* r51: Rapid Orders tiles — same fields, equal height, buttons at the bottom */
 .rgrid{align-items:stretch}
