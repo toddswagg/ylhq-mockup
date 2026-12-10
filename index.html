@@ -9805,14 +9805,20 @@ function enhanceOpts(){
   window.__r45lead();
 }
 /* r67: one lead type menu for the shop builders and the Rapid Order template creator (same list, same behavior) */
+/* r67 (Josh, Dec 10): Lead Type menu for the shop builders and the Rapid Order creator.
+   The first six match the live product pages (yellowletterhq.com/product/letters and /product/postcard), in the live order and wording.
+   Tired Landlord and Divorce are kept by Josh. "Other" is added after this list and opens a "Specify other lead type" box.
+   On hold (Josh deciding): to bring one back, add it to the list, e.g. "Code Violation", "Expired Listing", "Cash Buyer". */
+var YL_LEAD_TYPES=["Probate","Pre-Foreclosure","Absentee Owner","Vacant","Tax Delinquent","High Equity","Tired Landlord","Divorce"];
 window.__r45lead=function(){
   ["lt","pc","rn"].forEach(function(k){var inp=document.querySelector(".scr.on #"+k+"LeadIn");if(!inp||document.getElementById("r45lead-"+k))return;var box=inp.closest("#"+k+"LeadBox")||inp.parentNode;
     var sel=document.createElement("select");sel.id="r45lead-"+k;sel.className="r45lsel inp";sel.setAttribute("aria-label","Lead type");
-    sel.innerHTML='<option value="">Choose a lead type…</option>'+["Absentee owner","Pre-foreclosure","Probate","Vacant","Tax delinquent","High equity","Tired landlord","Code violation","Divorce","Expired listing","Cash buyer"].map(function(v){return "<option>"+v+"</option>"}).join("")+'<option value="__other">Other (type your own)</option>';
+    sel.innerHTML='<option value="">Please make a selection</option>'+YL_LEAD_TYPES.map(function(v){return "<option>"+v+"</option>"}).join("")+'<option value="__other">Other</option>';
+    inp.placeholder="Specify other lead type";inp.setAttribute("aria-label","Other lead type");
     var row=box.closest(".r53-lead-row")||box.parentNode;
     row.insertBefore(sel,box);
     inp.classList.add("r53-lead-other");
-    sel.onchange=function(){var v=sel.value;if(!v)return;if(v==="__other"){inp.classList.add("on");inp.removeAttribute("hidden");inp.focus();inp.placeholder="Type your lead type, then press Enter";sel.value="";return}inp.value=v;inp.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true}));sel.value="";inp.classList.remove("on")}});
+    sel.onchange=function(){var v=sel.value;if(!v)return;if(v==="__other"){inp.classList.add("on");inp.removeAttribute("hidden");inp.focus();inp.placeholder="Specify other lead type";sel.value="";return}inp.value=v;inp.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true}));sel.value="";inp.classList.remove("on")}});
 };
 
 /* $X.YYY -> $X.YY in visible text */
