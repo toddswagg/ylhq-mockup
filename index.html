@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><script>(function(){try{var u=new URL(location.href);if(u.searchParams.get("v")!=="r50"){u.searchParams.set("v","r50");location.replace(u.toString())}}catch(e){}})()</script><script id="r41-redir">(function(){var M={"subscriptions":"#/datahub","sub/list-source":"#/datahub?s=list-source","sub/skip-tracing":"#/datahub?s=skip-tracing","sub/list-organizer":"#/datahub","sub/returned-mail":"#/returned-mail"},API="api-builder/?v=r70#/overview/6";function fix(h){if(/^integrations\?tab=templates/.test((h||"").replace(/^#\/?/,"")))return"#/my-templates";var k=(h||"").replace(/^#\/?/,"").split("?")[0];if(k==="test-proof")return"API";return M[k]||null}function go(){var r=fix(location.hash);if(r==="API"){location.replace(new URL(API,location.href).href);return true}if(r){history.replaceState(null,"",location.pathname+location.search+r);return true}return false}go();window.addEventListener("hashchange",function(e){var r=fix(location.hash);if(r==="API"){e.stopImmediatePropagation();location.replace(new URL(API,location.href).href)}else if(r){e.stopImmediatePropagation();location.hash=r}},true)})()</script><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><script>(function(){try{var u=new URL(location.href);if(u.searchParams.get("v")!=="r50"){u.searchParams.set("v","r50");location.replace(u.toString())}}catch(e){}})()</script><script id="r41-redir">(function(){var M={"subscriptions":"#/datahub","sub/list-source":"#/datahub?s=list-source","sub/skip-tracing":"#/datahub?s=skip-tracing","sub/list-organizer":"#/datahub","sub/returned-mail":"#/returned-mail"},API="api-builder/?v=r71#/overview/6";function fix(h){if(/^integrations\?tab=templates/.test((h||"").replace(/^#\/?/,"")))return"#/my-templates";var k=(h||"").replace(/^#\/?/,"").split("?")[0];if(k==="test-proof")return"API";return M[k]||null}function go(){var r=fix(location.hash);if(r==="API"){location.replace(new URL(API,location.href).href);return true}if(r){history.replaceState(null,"",location.pathname+location.search+r);return true}return false}go();window.addEventListener("hashchange",function(e){var r=fix(location.hash);if(r==="API"){e.stopImmediatePropagation();location.replace(new URL(API,location.href).href)}else if(r){e.stopImmediatePropagation();location.hash=r}},true)})()</script><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yellow Letter HQ (MOCKUP, not the live site)</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,7 +63,8 @@ label.f{display:block;color:var(--ink);font-weight:600;font-size:14px;margin:0 0
 .inp,select.inp,textarea.inp{width:100%;min-height:44px;border:1px solid var(--line2);border-radius:var(--r-sm);padding:10px 14px;font:15px var(--body);color:var(--ink);background:#fff}
 select.inp{appearance:none;-webkit-appearance:none;padding-right:40px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23262626' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center}
 .inp:focus{outline:0;border-color:var(--yh);box-shadow:var(--focus)}
-.req{color:var(--bad);font-weight:600}
+.req{color:#111;font-weight:700}
+.req-pill{display:inline-block;background:#f5c400;color:#111;font-weight:800;font-size:10px;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:middle;line-height:1.3}
 .fld{margin:0 0 20px}
 .help{font-size:13.5px;color:var(--mu);margin:6px 0 0}
 .new{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.06em;background:var(--okt);color:var(--ok);border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:middle}
@@ -384,7 +385,7 @@ body.menu-open .hl-chat{display:none} /* crawl fix Oct 29: chat teaser covered t
 .hl-on{display:inline-block;width:8px;height:8px;border-radius:50%;background:#22C55E;margin-right:6px;vertical-align:1px}
 .hl-msgs{max-height:min(440px,calc(100vh - 230px))}
 .hl-form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:9px}
-.hl-f{display:grid;gap:4px;font-size:12.5px;font-weight:700;color:var(--ink)}.hl-f i{color:#B42318;font-style:normal}
+.hl-f{display:grid;gap:4px;font-size:12.5px;font-weight:700;color:var(--ink)}.hl-f i{color:#111;font-style:normal}
 .hl-f input,.hl-f textarea{font:14px var(--body);border:1px solid var(--line2,#D4D4D8);border-radius:10px;padding:9px 11px;outline:0;resize:vertical;min-width:0}
 .hl-f input:focus,.hl-f textarea:focus{border-color:var(--y);box-shadow:0 0 0 3px rgba(255,197,35,.35)}
 .hl-cons{display:flex;gap:8px;align-items:flex-start;font-size:11px;line-height:1.45;color:var(--tx)}.hl-cons input{margin-top:2px;accent-color:#2b2b2b;flex:0 0 auto}
@@ -558,7 +559,13 @@ ul.sp-inc{padding:0;margin:0}
 .legal{max-width:900px}.legal-b p{margin:0 0 12px;font-size:15px}.legal-b h2{margin-top:20px}
 /* rapid steps 2-3 and proofs */
 .ro-picked{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:14px;color:var(--ink)}
-.ro-h{font-size:19px;margin:0 0 6px}.ro3{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:0 16px}
+.ro-h{font-size:19px;margin:0 0 6px}.ro3{display:grid;grid-template-columns:1fr 1fr;gap:0 20px;align-items:start}
+.ro3>.fld:first-child,.ro3>.appr-note{grid-column:1/-1}
+.ro3>.fld:first-child .inp{max-width:560px}
+.ro3>.appr-note,#rStep3 .ro3>.appr-note.r53-mail-note{margin:4px 0 20px!important}
+.ro-cont{margin:0 0 12px;padding:10px 14px;background:#fffbea;border:1px solid #f1dd8a;border-radius:10px;font-size:14px}
+.ro-cont .linkbtn{font-weight:700}
+.ro3 .fld .inp{height:46px}
 .ro-nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
 .rp-pend{margin-bottom:16px;border-left:4px solid var(--y)}.rp-prow{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .rp-eta{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--ink);font-size:14px}
@@ -695,7 +702,7 @@ body.on-home .mocktag .hb-btn{display:block}
 .product-heading-all-templates .lpg{font-size:13px;font-weight:700;margin-left:6px;white-space:nowrap}
 /* alignment pass Oct 29 (style only): fields in a row line up, steps on one line, side by side panels match */
 .rp-form .fld,.ro3 .fld{display:flex;flex-direction:column}
-.rp-form .fld>label.f,.ro3 .fld>label.f{flex:1 0 auto}
+.rp-form .fld>label.f,.ro3 .fld>label.f{flex:none;min-height:24px;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .yl-bmode{margin-top:10px;display:grid;gap:8px}
 .rp-mode{grid-column:1/-1;margin-bottom:8px}.rp-foot [data-rpppc]{flex:0 1 auto}.rp-foot .rp-sched{flex:1 1 300px;min-width:0}.rp-mode[hidden]{display:none}.rp-mode .yl-bmode{margin-top:0;grid-template-columns:1fr 1fr}.rp-mode .yl-bmode-h{grid-column:1/-1}
 @media(max-width:700px){.rp-mode .yl-bmode{grid-template-columns:1fr}}
@@ -2441,7 +2448,7 @@ body.embed .tpl-saved{max-width:900px;margin:0 auto}
  <a href="#/postcards" data-p="postcards"><i>3</i>Postcards + Half Page</a>
  <a href="#/letters" data-p="letters"><i>4</i>Letters</a>
  <a href="#/handwritten" data-p="real-handwritten"><i>5</i>Handwritten (Real Handwritten section)</a>
- <a href="#/custom-template" data-p="custom-template"><i>6</i>Design a New Mail Piece</a><a href="#/design-with-ai" data-p="design-with-ai"><i>6a</i>Design it with AI</a><a href="api-builder/?v=r70#/overview/6" data-p="test-proof"><i>6b</i>Test Order &amp; Proof (in the API)</a>
+ <a href="#/custom-template" data-p="custom-template"><i>6</i>Design a New Mail Piece</a><a href="#/design-with-ai" data-p="design-with-ai"><i>6a</i>Design it with AI</a><a href="api-builder/?v=r71#/overview/6" data-p="test-proof"><i>6b</i>Test Order &amp; Proof (in the API)</a>
  <a href="#/cart" data-p="cart"><i>8</i>Cart (demo)</a>
  <a href="#/checkout" data-p="checkout"><i>9</i>Checkout (demo)</a>
  <h5>HQ DataHub</h5>
@@ -2892,6 +2899,7 @@ function route(){
   if(r==="x"){toast((arg||"That page")+" is not part of this mockup. On the live site this opens the "+(arg||"")+" page.");history.replaceState(null,"","#/"+cur);return}
   if(SCREENS.indexOf(r)<0&&!BP[r]){arg=r;r=BP["404"]?"404":"home"}var isBP=!!BP[r];if(typeof guardCheck==="function"){var gd=guardCheck(r,arg);if(gd){location.replace(gd);return}}
   $("#toast").classList.remove("on");
+  var _prevR=String(cur||"").split("/")[0];
   cur=r+(arg?"/"+arg:"");
   $$(".scr").forEach(function(s){s.classList.toggle("on",s.id===(isBP?"s-bp":"s-"+r))});
   $$("#nav a[data-r]").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-r").split(" ").indexOf(r)>-1)});
@@ -2903,7 +2911,7 @@ function route(){
   if(r==="orders")renderOrders();
   if(r==="detail")renderDetail(arg);
   if(r==="proof"){document.body.classList.add("r54-proof-on");document.documentElement.classList.add("r54-proof-on");renderProof(arg)}else{document.body.classList.remove("r54-proof-on");document.documentElement.classList.remove("r54-proof-on")};
-  if(r==="rapid"){renderRapid();roStep(RO.id?RO.step:1);rnSync();if(!/[?&]new=1/.test(location.hash))roHowFirst()}
+  if(r==="rapid"){var _roFresh=_prevR!=="rapid"||window.__roHome;window.__roHome=false;if(_roFresh)RN=null;renderRapid();roStep(_roFresh?1:(RO.id?RO.step:1));rnSync();if(!/[?&]new=1/.test(location.hash))roHowFirst()}
   if(r==="rapid-proofs")renderRP();
   if(r==="datahub-signup")renderDHS(arg);
   if(r==="subscriptions")renderSubs();
@@ -4399,7 +4407,7 @@ function pfMailHTML(o,s){
   var rows=o.drops.map(function(d,i){var t=pfParse(d);return '<li><b>Batch '+(i+1)+'</b> '+(late?'<s class="pv-old">':'')+(t?ylFmt(t):esc(d))+(late?'</s>':'')+' <span class="chip '+(late?'bad':ovr?'y':'b')+'">'+(late?'Passed':ovr?'Override: change freely':'Still works if you approve now')+'</span></li>'}).join("");
   if(s==="ok")return '<div class="panel pf-mail"><h3>Mail dates</h3><ul class="pf-orig">'+rows.replace(/<span class="chip[^>]*>[^<]*<\/span>/g,'')+'</ul><p class="help">Your proof is approved, so these dates are final.</p></div>';
   if(s)return '';
-  var mailBody='<div class="r60-mail-row"><div class="fld"><label class="f" for="pfDrops">Mail batches <span class="req">Required*</span></label><select class="inp" id="pfDrops"><option value="all"'+(PF.drops==="all"?" selected":"")+'>Mail All At Once</option><option value="multi"'+(PF.drops==="multi"?" selected":"")+'>Multiple Mail Drops</option></select><p class="help">Choose batches first, then the dates, so you are not setting dates twice.</p></div><div class="fld"><label class="f" for="pfDay">Mail day <span class="req">Required*</span></label><select class="inp" id="pfDay"><option value="">Please make a selection</option>'+[YL_DAYS[0],YL_DAYS[1],YL_DAYS[2],YL_THU,YL_DAYS[3]].map(function(d){return O(d,d,PF.day===d)}).join("")+'</select></div></div>'+schedBatchHTML("pf",PF)+schedStartHTML("pf",PF)+'<div id="pfBatchDates"></div>';
+  var mailBody='<div class="r60-mail-row"><div class="fld"><label class="f" for="pfDrops">Mail batches <span class="req req-pill">Required*</span></label><select class="inp" id="pfDrops"><option value="all"'+(PF.drops==="all"?" selected":"")+'>Mail All At Once</option><option value="multi"'+(PF.drops==="multi"?" selected":"")+'>Multiple Mail Drops</option></select><p class="help">Choose batches first, then the dates, so you are not setting dates twice.</p></div><div class="fld"><label class="f" for="pfDay">Mail day <span class="req req-pill">Required*</span></label><select class="inp" id="pfDay"><option value="">Please make a selection</option>'+[YL_DAYS[0],YL_DAYS[1],YL_DAYS[2],YL_THU,YL_DAYS[3]].map(function(d){return O(d,d,PF.day===d)}).join("")+'</select></div></div>'+schedBatchHTML("pf",PF)+schedStartHTML("pf",PF)+'<div id="pfBatchDates"></div>';
   return '<div class="panel of-form pf-mail" id="pfMail"><h3>Mail dates</h3>'+YL_APPR_NOTE+
    '<div class="pf-orig"><b>Dates you chose when you ordered</b><ul>'+rows+'</ul></div>'+
    (late?'<div class="pv-red pv-red-in" role="alert"><b>Your original mail dates have passed. You must choose new dates before approving.</b></div>':ovr?'<div class="pv-ovr-note"><span class="chip y">Date override</span> This account can change mail dates freely from the moment the proof is sent, even after the cutoff. The production-day minimum below still applies.</div>':'<p class="help">If you approve by the cutoff, these dates stand. You can also change them now.</p>')+
@@ -4894,7 +4902,7 @@ function rnBody(id){
   }
   if(id==="save"){
     var pv=RN.branch==="custom"?"":'<div id="rnPrice">'+rnPriceHTML()+'</div>';
-    h+=pv+'<div class="fld"><label class="f" for="rnName">Template name <span class="req">Required*</span></label><input class="inp" id="rnName" maxlength="40" value="'+esc(RN.name)+'" placeholder="Name this Rapid Order template" autocomplete="off"><p class="help">You will see this name on the Rapid Orders page. Nothing is ordered or charged when you save.</p></div><div class="err" id="rnSaveErr" role="alert"></div>'
+    h+=pv+'<div class="fld"><label class="f" for="rnName">Template name <span class="req req-pill">Required*</span></label><input class="inp" id="rnName" maxlength="40" value="'+esc(RN.name)+'" placeholder="Name this Rapid Order template" autocomplete="off"><p class="help">You will see this name on the Rapid Orders page. Nothing is ordered or charged when you save.</p></div><div class="err" id="rnSaveErr" role="alert"></div>'
      +'<div class="rn-act"><button type="button" class="btn lg" id="rnSave">Save Rapid Order template</button><button type="button" class="btn sec" id="rnCancel">Cancel</button></div>';
   }
   return h}
@@ -5339,7 +5347,7 @@ function schedStartHTML(pfx,st){var rule=ylRuleFor(pfx),df=ylDefaults(rule),now=
   if(!df.asap)return '';
   if(!st.start||!ylValid(ylParse(st.start),rule,now)){st.start=ylISO(df.asap);st.day="ASAP"}
   if(!st.day)st.day="ASAP";
-  return '<div class="fld dp-fld"><label class="f" for="'+pfx+'Start">Mail date <span class="req">Required*</span></label><p class="help" style="margin:0 0 8px">This is the date we take your mail to the post office, not the date it arrives.</p><div class="dp" data-dp="'+pfx+'"><button type="button" class="inp dp-btn" id="'+pfx+'Start" aria-haspopup="dialog" aria-expanded="false"><span class="dp-v">'+ylFmt(ylParse(st.start))+'</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button><div class="dp-pop" role="dialog" aria-label="Choose a mail date" hidden></div></div><p class="help" style="margin:8px 0 0">By the cutoff time, the proof needs to be approved within 24 hours, or this date moves back. <button type="button" class="linkbtn" data-r59-mg="'+pfx+'">Open the mailing guide</button></p></div>'}
+  return '<div class="fld dp-fld"><label class="f" for="'+pfx+'Start">Mail date <span class="req req-pill">Required*</span></label><div class="dp" data-dp="'+pfx+'"><button type="button" class="inp dp-btn" id="'+pfx+'Start" aria-haspopup="dialog" aria-expanded="false"><span class="dp-v">'+ylFmt(ylParse(st.start))+'</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button><div class="dp-pop" role="dialog" aria-label="Choose a mail date" hidden></div></div><p class="help" style="margin:8px 0 0">This is the date we take your mail to the post office, not the date it arrives.</p><p class="help" style="margin:4px 0 0">By the cutoff time, the proof needs to be approved within 24 hours, or this date moves back. <button type="button" class="linkbtn" data-r59-mg="'+pfx+'">Open the mailing guide</button></p></div>'}
 var YL_BATCH_MIN=200;
 function ylListQty(pfx,st){
   if(st&&st.qty!=null&&String(st.qty)!==""){var q=+st.qty;if(q>0)return q}
@@ -5368,7 +5376,7 @@ function ylModeHTML(key,st,qty){
   var fSub=qty>0?(n>=2?"Each drop mails all "+q+" ("+f(qty*n)+" pieces in total)":"Each drop mails all "+q+" pieces"):"Each drop mails your whole list";
   var nm="ylbm-"+key.replace(/[^a-zA-Z0-9_-]/g,"_");
   var o=function(v,t,sub){return '<label class="yl-bm'+(st.bmode===v?' on':'')+'"><input type="radio" name="'+nm+'" value="'+v+'" data-ylmode="'+key+'"'+(st.bmode===v?' checked':'')+'><span><b>'+t+'</b><small>'+sub+'</small></span></label>'};
-  return '<div class="yl-bmode" role="radiogroup" aria-label="What each drop mails"><div class="yl-bmode-h">What does each drop mail? <span class="req">'+(/^rp/.test(key)?'*':'Required*')+'</span></div>'+o("split","Split the list",sSub)+o("full","Full list every drop",fSub)+'</div>';
+  return '<div class="yl-bmode" role="radiogroup" aria-label="What each drop mails"><div class="yl-bmode-h">What does each drop mail? <span class="req'+(/^rp/.test(key)?'':' req-pill')+'">'+(/^rp/.test(key)?'*':'Required*')+'</span></div>'+o("split","Split the list",sSub)+o("full","Full list every drop",fSub)+'</div>';
 }
 function ylBatchSplit(qty,n){n=Math.max(1,+n||1);qty=+qty||0;var b=Math.floor(qty/n),e=qty%n,o=[],i=0;for(;i<n;i++)o.push(b+(i<e?1:0));return o}
 function ylBatchOptions(max,selected){
@@ -5407,7 +5415,7 @@ function ylBatchSync(st){
 function schedBatchHTML(pfx,st){
   var qty=ylListQty(pfx,st),max=ylBatchMax(qty,st);
   if(st&&+st.batches>max)st.batches=max>=2?max:"";
-  return '<div class="fld" id="'+pfx+'BatchF"'+(st.drops==="multi"?'':' hidden')+'><label class="f" for="'+pfx+'Batch">Number of batches <span class="req">Required*</span></label><select class="inp" id="'+pfx+'Batch"'+(max<2?" disabled":"")+'>'+ylBatchOptions(max,st.batches)+'</select><div class="r63-bhelp">'+ylBatchHelp(qty,+st.batches||0,max,st)+ylModeHTML(pfx,st,qty)+'</div></div>';
+  return '<div class="fld" id="'+pfx+'BatchF"'+(st.drops==="multi"?'':' hidden')+'><label class="f" for="'+pfx+'Batch">Number of batches <span class="req req-pill">Required*</span></label><select class="inp" id="'+pfx+'Batch"'+(max<2?" disabled":"")+'>'+ylBatchOptions(max,st.batches)+'</select><div class="r63-bhelp">'+ylBatchHelp(qty,+st.batches||0,max,st)+ylModeHTML(pfx,st,qty)+'</div></div>';
 }
 function ylDaySel(pfx){return $(pfx==="pc"?"#day":pfx==="lt"?"#lday":pfx==="ro"?"#roDay":pfx==="pf"?"#pfDay":"#none")}
 function ylCal(pfx,st,box,vy,vm){var rule=ylRuleFor(pfx),now=ylNowPT(),df=ylDefaults(rule),sel=st.start,first=ylD(vy,vm,1),startW=first.getUTCDay(),dim=new Date(Date.UTC(vy,vm,0)).getUTCDate(),minM=df.asap?df.asap.getUTCFullYear()*12+df.asap.getUTCMonth():0,curM=vy*12+vm-1;
@@ -5443,10 +5451,10 @@ function listOptsHTML(pfx,st,lead){var o=st.lo||(st.lo={dup:"mailing_property",t
   return '<div class="lo" id="'+pfx+'LO">'+cb("data-lodup","mailing_property",o.dup==="mailing_property","Remove duplicates","Considering: Property Address, City, State and Mailing Address")+
    cb("data-lo","tout",o.tout,"Turn off upload tool","Skip cleaning; you pay for every row")+
    '<details class="lo-more"'+(o.dup==="mailing"||o.dup==="property"?" open":"")+'><summary>More list options</summary>'+cb("data-lodup","mailing",o.dup==="mailing","Remove mailing duplicates","Considering: Mailing Address, City, State")+cb("data-lodup","property",o.dup==="property","Remove property duplicates","Considering: Property Address, City, State")+cb("data-lo","trust",o.trust,'Change Trust names, ex: "Ontiveros 1997 Trust" to "Ontiveros Family"',"")+'</details>'+
-   (lead?'<div class="fld lo-lead" style="margin:14px 0 0"><label class="f" for="'+pfx+'LeadIn">Lead type <span class="req">Required*</span></label><p class="help" style="margin-top:0">Type a lead type, like Probate or Vacant, and press Enter. You can add several.</p><div class="lt-tags" id="'+pfx+'LeadBox">'+leadTagsHTML(st)+'<input class="lt-in" id="'+pfx+'LeadIn" type="text" placeholder="Type your lead type, like Probate or Vacant" autocomplete="off" aria-label="Add a lead type"></div></div>':'')+'</div>'}
+   (lead?'<div class="fld lo-lead" style="margin:14px 0 0"><label class="f" for="'+pfx+'LeadIn">Lead type <span class="req req-pill">Required*</span></label><p class="help" style="margin-top:0">Type a lead type, like Probate or Vacant, and press Enter. You can add several.</p><div class="lt-tags" id="'+pfx+'LeadBox">'+leadTagsHTML(st)+'<input class="lt-in" id="'+pfx+'LeadIn" type="text" placeholder="Type your lead type, like Probate or Vacant" autocomplete="off" aria-label="Add a lead type"></div></div>':'')+'</div>'}
 
 function listLeadHTML(pfx,st){var o=st.lo||(st.lo={dup:"mailing_property",tout:false,trust:true,mail:false,email:""});st.leads=st.leads||[];
-  return '<div class="fld lo-lead r53-lead" id="'+pfx+'LeadWrap"><div class="r53-lead-row"><label class="f" for="'+pfx+'LeadIn">Lead type <span class="req">Required*</span> <button type="button" class="pill-help" id="'+pfx+'LeadHelp">Why?</button></label><div class="lt-tags" id="'+pfx+'LeadBox">'+leadTagsHTML(st)+'<input class="lt-in" id="'+pfx+'LeadIn" type="text" placeholder="Type a lead type, then Enter" autocomplete="off" aria-label="Add a lead type"></div></div></div>'}
+  return '<div class="fld lo-lead r53-lead" id="'+pfx+'LeadWrap"><div class="r53-lead-row"><label class="f" for="'+pfx+'LeadIn">Lead type <span class="req req-pill">Required*</span> <button type="button" class="pill-help" id="'+pfx+'LeadHelp">Why?</button></label><div class="lt-tags" id="'+pfx+'LeadBox">'+leadTagsHTML(st)+'<input class="lt-in" id="'+pfx+'LeadIn" type="text" placeholder="Type a lead type, then Enter" autocomplete="off" aria-label="Add a lead type"></div></div></div>'}
 function listToolHTML(pfx,st){var o=st.lo||(st.lo={dup:"mailing_property",tout:false,trust:true,mail:false,email:"",auto:true});
   if(o.auto==null)o.auto=true;
   var toolOn=!o.tout;
@@ -6182,7 +6190,7 @@ function renderLCfg(){
   if(!p.hw&&p.k==="trifold")more+=triFoldHTML("lt",LS);
   more+=r51NotesHTML("lt",LS);
   more+=listLeadHTML("lt",LS);
-  var mailBody='<div class="r53-mail">'+YL_APPR_NOTE+'<div class="r60-mail-row"><div class="fld"><label class="f" for="ldrops">Mail batches <span class="req">Required*</span></label><select class="inp" id="ldrops"><option value="">Please make a selection</option><option value="all"'+(LS.drops==="all"?" selected":"")+'>Mail All At Once</option><option value="multi"'+(LS.drops==="multi"?" selected":"")+'>Multiple Mail Drops</option></select><p class="help">Choose batches first, then the dates, so you are not setting dates twice.</p></div><div class="fld"><label class="f" for="lday">Mail day <span class="req">Required*</span></label><select class="inp" id="lday"><option value="">Please make a selection</option>'+[YL_DAYS[0],YL_DAYS[1],YL_DAYS[2],YL_THU,YL_DAYS[3]].map(function(d){return o(d,d,LS.day===d)}).join("")+'</select></div></div>'+schedBatchHTML("lt",LS)+schedStartHTML("lt",LS)+'<div id="ltBatchDates"></div><button type="button" class="btn sm form-next" data-form-next="mail">Continue</button></div>';
+  var mailBody='<div class="r53-mail">'+YL_APPR_NOTE+'<div class="r60-mail-row"><div class="fld"><label class="f" for="ldrops">Mail batches <span class="req req-pill">Required*</span></label><select class="inp" id="ldrops"><option value="">Please make a selection</option><option value="all"'+(LS.drops==="all"?" selected":"")+'>Mail All At Once</option><option value="multi"'+(LS.drops==="multi"?" selected":"")+'>Multiple Mail Drops</option></select><p class="help">Choose batches first, then the dates, so you are not setting dates twice.</p></div><div class="fld"><label class="f" for="lday">Mail day <span class="req req-pill">Required*</span></label><select class="inp" id="lday"><option value="">Please make a selection</option>'+[YL_DAYS[0],YL_DAYS[1],YL_DAYS[2],YL_THU,YL_DAYS[3]].map(function(d){return o(d,d,LS.day===d)}).join("")+'</select></div></div>'+schedBatchHTML("lt",LS)+schedStartHTML("lt",LS)+'<div id="ltBatchDates"></div><button type="button" class="btn sm form-next" data-form-next="mail">Continue</button></div>';
   var postbar='<details class="panel of-form lt-postbar lt-acc" id="ltPostAcc"><summary><span class="lt-acc-k">Postage<small id="ltPostSum"></small></span></summary><div class="lt-acc-body"><div id="lpseg"></div><button type="button" class="btn sm form-next" data-form-next="post">Continue</button></div></details>';
   var hasEnvFonts=envs.filter(function(x){return x&&x!=="None"}).length>0;
 
@@ -6298,7 +6306,7 @@ var PROOFS=[{id:"RO-58213",src:204377,nick:"Probate list",created:"Oct 27, 2026,
 function roStep(n){
   if(n>1&&!RO.id){toast("Pick a product first.");return}
   if(n>2&&!RO.files.length){toast("Upload a list first.");return}
-  RO.step=n;$$("#rSteps button").forEach(function(b){var k=+b.getAttribute("data-step");b.classList.toggle("on",k===n);b.classList.toggle("done",k<n)});
+  if(n>1)RO._resume=n;RO.step=n;roContLink(n);$$("#rSteps button").forEach(function(b){var k=+b.getAttribute("data-step");b.classList.toggle("on",k===n);b.classList.toggle("done",k<n)});
   $("#rStep1").hidden=n!==1;$("#rStep2").hidden=n!==2;$("#rStep3").hidden=n!==3;
   if(n===2)renderRO2();if(n===3)renderRO3();
 }
@@ -6324,8 +6332,8 @@ function renderRO3(){
   var o=roSrc(),hw=/Handwritten/.test(o.prod);
   $("#rStep3").innerHTML=roHead()+'<h3 class="ro-h">Step 3. Pick Drop Date(s)</h3><p class="muted" style="margin:0 0 14px">Set your delivery day and campaign start date.</p><div class="ro3">'+
    '<div class="fld"><label class="f" for="roName">Order Name</label><input class="inp" id="roName" placeholder="Name this order (for search later)" maxlength="40" value="'+esc(RO.name||'')+'" autocomplete="off"></div>'+
-   YL_APPR_NOTE+'<div class="fld"><label class="f" for="roDay">Mail day <span class="req">Required*</span></label>'+(hw?'<p class="help" style="margin:0 0 6px">Actual Handwritten Products require 5 days of production after proof approval.</p>':'')+'<select class="inp" id="roDay"><option value="">Please make a selection</option>'+["ASAP","Monday (order by Wednesday 3:30 PM Pacific)","Wednesday (order by Friday 3:30 PM Pacific)","Thursday (order by Saturday 3:30 PM Pacific)","Friday (order by Tuesday 3:30 PM Pacific)"].map(function(d){return '<option'+(RO.day===d?" selected":"")+'>'+d+'</option>'}).join("")+'</select></div>'+
-   '<div class="fld"><label class="f" for="roStart">Mail date <span class="req">Required*</span></label>'+(function(){window.RO_PROD=o.prod||"";var h=schedStartHTML("ro",RO);return h.replace(/^<div class="fld dp-fld">/,"").replace(/<\/div>$/,"").replace(/^<label[^>]*>.*?<\/label>/,"")})()+'</div></div>'+
+   YL_APPR_NOTE+'<div class="fld"><label class="f" for="roDay">Mail day <span class="req req-pill">Required*</span></label><select class="inp" id="roDay"><option value="">Please make a selection</option>'+["ASAP","Monday (order by Wednesday 3:30 PM Pacific)","Wednesday (order by Friday 3:30 PM Pacific)","Thursday (order by Saturday 3:30 PM Pacific)","Friday (order by Tuesday 3:30 PM Pacific)"].map(function(d){return '<option'+(RO.day===d?" selected":"")+'>'+d+'</option>'}).join("")+'</select>'+(hw?'<p class="help" style="margin:8px 0 0">Actual Handwritten Products require 5 days of production after proof approval.</p>':'')+'</div>'+
+   '<div class="fld"><label class="f" for="roStart">Mail date <span class="req req-pill">Required*</span></label>'+(function(){window.RO_PROD=o.prod||"";var h=schedStartHTML("ro",RO);return h.replace(/^<div class="fld dp-fld">/,"").replace(/<\/div>$/,"").replace(/^<label[^>]*>.*?<\/label>/,"")})()+'</div></div>'+
    '<div class="err" id="roErr"></div><div class="ro-nav"><button class="btn sec" id="roB2">&lsaquo; Back</button><button class="btn lg" id="roGen">Generate Proof</button></div><div id="roGenMsg"></div>';
   $("#roChange").onclick=function(){roStep(1)};$("#roB2").onclick=function(){roStep(2)};
   $("#roName").oninput=function(){RO.name=this.value};$("#roDay").onchange=function(){RO.day=this.value};schedWire(document,"ro",RO);
@@ -6336,9 +6344,21 @@ function renderRO3(){
     PROOFS.unshift({id:"RO-"+(58300+PROOFS.length),src:o.id,rec:o.rec||null,nick:nm,created:"Oct 29, 2026, 9:45 AM",prod:o.prod,ppc:o.ppc||.729,qty:o.qty,min:o.rec?tplMin(o.rec):200,day:RO.day.split(" ")[0],ready:false,requested:(function(d){var p=d.split("-");return ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+p[1]-1]+" "+(+p[2])+", "+p[0]})(RO.start)});
     var np=PROOFS[0];setTimeout(function(){np.ready=true;if(cur==="rapid-proofs")renderRP()},8000);
     $("#roGen").disabled=true;
+    var _b2=$("#roB2");if(_b2)_b2.disabled=true;resetRO();RO.gen=true;
     $("#roGenMsg").innerHTML='<div class="note ok" style="margin-top:14px"><b>Your proof is generating, usually about 15 minutes.</b> Click <a href="#/rapid-proofs" style="font-weight:700">Review Proofs</a> above to watch progress.<br><span class="muted">Estimated time remaining: 15:00. Mockup: the sample proof shows as ready after a few seconds. No proof is really made and nothing is ordered.</span></div>';
   };
 }
+/* r71 (Josh, Dec 10): Rapid Orders opens on the home (template list) when you arrive from another page or click Rapid Orders in the nav.
+   An unfinished flow is kept in memory but never reopened by itself: the home shows a small "Continue your unfinished Rapid Order" link.
+   Generate Proof clears the wizard completely, so there is no link after it. */
+function roContLink(n){var s1=$("#rStep1");if(!s1)return;var el=$("#roCont");
+  var show=n===1&&RO&&RO.id&&!RO.gen&&RO._resume>1;
+  if(!show){if(el)el.remove();return}
+  var o=null;try{o=roSrc()}catch(e){}var nm=(RO.tpl&&RO.tpl.tpl)||(o&&o.prod)||"your Rapid Order";
+  var h='<span class="muted">You have an unfinished Rapid Order ('+esc(nm)+', step '+RO._resume+' of 3).</span> <button type="button" class="linkbtn" id="roContGo">Continue your unfinished Rapid Order</button>';
+  if(!el){el=document.createElement("p");el.id="roCont";el.className="ro-cont";s1.insertBefore(el,s1.firstChild)}el.innerHTML=h;
+  $("#roContGo").onclick=function(){roStep(RO._resume);window.scrollTo(0,0)}}
+document.addEventListener("click",function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href="#/rapid"]');if(!a)return;if(/^#\/rapid\/?$/.test(location.hash)){e.preventDefault();RN=null;if(typeof rnSync==="function")rnSync();roStep(1);window.scrollTo(0,0)}else window.__roHome=true},true);
 function resetRO(){RO={id:null,step:1,files:[],useOld:false,name:"",day:"",start:"",gen:false}}
 
 /* ---------- RAPID ORDER PROOFS ---------- */
@@ -7013,7 +7033,7 @@ bp("integrations","Integrations",function(root,arg,Q){var v=Q.v||"",t=Q.tab||"";
   var tb='<div class="bp-mock" style="background:#fff"><span>Section:</span>'+tabs.map(function(x){return '<a class="chip'+(x[0]===t?" on":"")+'" href="#/integrations'+(x[0]?"?tab="+x[0]:"")+'">'+x[1]+'</a>'}).join("")+'<a class="chip" href="#/api-orders">API order history</a></div>';
   var body;
   if(t==="templates")body='<div class="panel" style="padding:26px"><div data-ylib data-ctx="main" data-new="#/custom-template"></div></div>';
-  else if(t==="wallet")body='<div class="panel" style="max-width:860px;padding:0;border:0;background:none;box-shadow:none"><iframe id="wlf" title="Account balance" src="api-builder/?v=r70&embed=proof#/overview/4" style="width:100%;height:1100px;border:0;display:block" scrolling="no"></iframe></div>';
+  else if(t==="wallet")body='<div class="panel" style="max-width:860px;padding:0;border:0;background:none;box-shadow:none"><iframe id="wlf" title="Account balance" src="api-builder/?v=r71&embed=proof#/overview/4" style="width:100%;height:1100px;border:0;display:block" scrolling="no"></iframe></div>';
   else body='<div class="panel" style="max-width:860px"><h3 style="font-size:18px;margin-bottom:4px">API key</h3><p class="muted" style="margin:0 0 12px">Send it in the <code>X-API-Key</code> header on every call. Keep it private, like a password.</p>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="apiK" value="'+KEYM+'" readonly aria-label="API key" style="flex:1;min-width:240px;font-family:ui-monospace,Menlo,monospace"><button class="btn sec" id="apiShow">Show</button><button class="btn" id="apiCopy">Copy</button></div>'+
     '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Mockup, example only. No key is shown. Lost it? <a href="'+lnk("lost-api-key","Lost API Key")+'">Get a new key</a>.</p>'+
@@ -7683,9 +7703,9 @@ function fa14Msgs(id){id=id||"";return /:(notes|hwnotes)$/.test(id)?FA_FOLD:/:(g
 function fa14Tpl(kind){var c=$(kind==="pc"?"#pcCfg":"#ltCfg");if(!c)return;var pan=c.querySelector(".cfg .panel")||c.querySelector(".panel");if(!pan)return;var old=$("#fa14-"+kind,c);if(old)old.remove();
   var id=fa14Id(kind);if(!id)return;var s=fa14St(kind),t=fa14TplName(kind),cus=/^New Custom Design/.test(t),past=/^Past Templates/.test(t),M=fa14Msgs(id),h="";
   if(M&&!cus){if(s.msg==null){s.msg=M[0];s.opt=0}
-    h+='<div class="fld"><label class="f" for="fa14msg">Edit message <span class="req">Required*</span></label><div class="fa14-opts" role="group" aria-label="Message options" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'+M.map(function(m,i){return '<button type="button" class="btn sm'+(s.opt===i?"":" sec")+'" data-fo="'+i+'" aria-pressed="'+(s.opt===i)+'">Option '+(i+1)+'</button>'}).join("")+'</div><textarea class="inp" id="fa14msg" rows="6" maxlength="300">'+esc(s.msg)+'</textarea><p class="help">300 character limit <span class="muted" id="fa14cnt">('+s.msg.length+' of 300)</span></p></div>'}
+    h+='<div class="fld"><label class="f" for="fa14msg">Edit message <span class="req req-pill">Required*</span></label><div class="fa14-opts" role="group" aria-label="Message options" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'+M.map(function(m,i){return '<button type="button" class="btn sm'+(s.opt===i?"":" sec")+'" data-fo="'+i+'" aria-pressed="'+(s.opt===i)+'">Option '+(i+1)+'</button>'}).join("")+'</div><textarea class="inp" id="fa14msg" rows="6" maxlength="300">'+esc(s.msg)+'</textarea><p class="help">300 character limit <span class="muted" id="fa14cnt">('+s.msg.length+' of 300)</span></p></div>'}
   if(cus)h+='<div class="fld"><label class="f" for="fa14say">What do you want your mail piece to say?</label><textarea class="inp" id="fa14say" rows="4">'+esc(s.say||"")+'</textarea><p class="help">You can also upload a word doc or picture of the mail piece.</p></div>';
-  if(past)h+='<div class="fld"><label class="f" for="fa14past">Select a proof of your previous orders below (If you don\'t find it, write the order number manually) <span class="req">Required*</span></label><input class="inp" id="fa14past" maxlength="10" inputmode="numeric" placeholder="Order number" aria-label="Previous order number" value="'+esc(s.past||"")+'" style="max-width:280px"><p class="help"><span id="fa14pc">'+(s.past||"").length+'</span> of 10 max characters</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 8px"><input class="inp" id="fa14ps" type="search" placeholder="Or search by order name" aria-label="Search past orders by name" value="'+esc(s.q||"")+'" style="flex:1;min-width:180px"><button type="button" class="btn sec" id="fa14go">Search</button></div><div id="fa14pl" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"></div></div>';
+  if(past)h+='<div class="fld"><label class="f" for="fa14past">Select a proof of your previous orders below (If you don\'t find it, write the order number manually) <span class="req req-pill">Required*</span></label><input class="inp" id="fa14past" maxlength="10" inputmode="numeric" placeholder="Order number" aria-label="Previous order number" value="'+esc(s.past||"")+'" style="max-width:280px"><p class="help"><span id="fa14pc">'+(s.past||"").length+'</span> of 10 max characters</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 8px"><input class="inp" id="fa14ps" type="search" placeholder="Or search by order name" aria-label="Search past orders by name" value="'+esc(s.q||"")+'" style="flex:1;min-width:180px"><button type="button" class="btn sec" id="fa14go">Search</button></div><div id="fa14pl" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px"></div></div>';
   if(!h)return;var d=document.createElement("div");d.id="fa14-"+kind;d.innerHTML=h;
   var a=pan.querySelector("input[name=leos],input[name=eos]"),f=a&&a.closest(".fld");if(f)f.insertAdjacentElement("beforebegin",d);else{var tf=pan.querySelector("#tplField");if(tf)tf.insertAdjacentElement("afterend",d);else pan.appendChild(d)}
   var er=$(kind==="pc"?"#qerr":"#lqerr");
@@ -9411,7 +9431,7 @@ var IC={s:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#
 function init(root){
  if(root.getAttribute("data-ready"))return;root.setAttribute("data-ready","1");
  var ctx=root.getAttribute("data-ctx")||"main",bld=root.getAttribute("data-builder")==="1";
- var base=ctx==="main"?"#/":"../?v=r70#/",proof=ctx==="main"?"#/proof/204518":"#/overview/6";
+ var base=ctx==="main"?"#/":"../?v=r71#/",proof=ctx==="main"?"#/proof/204518":"#/overview/6";
  var S={q:"",cat:"All",priv:true,glob:true,sort:"new",view:"grid",sel:""};
  root.innerHTML='<section class="yl-lib"><header class="yll-h"><div><h2>Template Library</h2><p class="yll-sub"><b data-n></b> templates. Copy an ID and send it as <code>template_on_file</code>.</p></div><div class="yll-ctl"><label class="yll-s">'+IC.s+'<input type="search" placeholder="Search name, product or ID" aria-label="Search templates"></label>'+(root.getAttribute("data-new")?'<a class="yll-btn pri" href="'+root.getAttribute("data-new")+'" style="flex:none">+ New template</a>':'')+'<div class="yll-vw" role="group" aria-label="View"><button type="button" data-v="grid" class="on" aria-label="Grid view" title="Grid view">'+IC.g+'</button><button type="button" data-v="list" aria-label="List view" title="List view">'+IC.l+'</button></div></div></header><div class="yll-bar"><div class="yll-pills" role="group" aria-label="Category"></div><div class="yll-tg"><button type="button" class="yll-chip p on" data-t="priv" aria-pressed="true"><i></i>Private</button><button type="button" class="yll-chip g on" data-t="glob" aria-pressed="true"><i></i>Global</button></div><label class="yll-sort">Sort<select aria-label="Sort"><option value="new">Newest</option><option value="name">Name</option><option value="prod">Product</option></select></label></div><div class="yll-detail" hidden></div><div class="yll-body"></div><p class="yll-foot">Sample templates. Your own Unique IDs show up here as you save them.</p></section>';
  var q=function(s){return root.querySelector(s)};
@@ -9582,10 +9602,10 @@ function render(root,arg,q,raw){
    var cz=window.ylCanon?window.ylCanon(p.canon):{k:p.k,p:p.name};
    var n=+(sessionStorage.getItem("ylTplN")||5600)+1;sessionStorage.setItem("ylTplN",n);var id="CT"+n;
    try{var A=JSON.parse(sessionStorage.getItem("ylSavedTpls")||"[]");A.unshift({id:id,n:nm,p:cz.p,s:"Private",img:tplImg(p.tpl),d:new Date().toLocaleDateString("en-US",{month:"short",day:"2-digit",year:"numeric"}),k:cz.k});sessionStorage.setItem("ylSavedTpls",JSON.stringify(A))}catch(e){}
-   var href=emb()?"../api-builder/?v=r70#/my-templates":"#/integrations?tab=templates";
+   var href=emb()?"../api-builder/?v=r71#/my-templates":"#/integrations?tab=templates";
    var sv=root.querySelector("#yai-saved");if(sv)sv.remove();
    sv=document.createElement("div");sv.id="yai-saved";sv.className="yai-ban";sv.style.margin="16px 0 0";
-   sv.innerHTML='<span>Saved. &ldquo;'+esc(nm)+'&rdquo; ('+esc(cz.p)+') was saved to My Templates.</span><a class="yai-btn sm" href="'+(emb()?'../?v=r70#/my-templates':'#/my-templates')+'"'+(emb()?' target="_top"':'')+'>View in My Templates</a>';
+   sv.innerHTML='<span>Saved. &ldquo;'+esc(nm)+'&rdquo; ('+esc(cz.p)+') was saved to My Templates.</span><a class="yai-btn sm" href="'+(emb()?'../?v=r71#/my-templates':'#/my-templates')+'"'+(emb()?' target="_top"':'')+'>View in My Templates</a>';
    root.querySelector(".yai-up").appendChild(sv);sv.style.gridColumn="1/-1";
    btn.disabled=false;btn.textContent="Upload and check";sv.scrollIntoView({block:"center"});
    })();
@@ -9680,8 +9700,8 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 if(window.__nh40)return;window.__nh40=1;
 var API=!!document.querySelector(".ylhq-api"),EMB=/[?&]embed=/.test(location.search);
 if(EMB)return;
-var M=API?"../?v=r70#/":"#/";
-var apiHref=API?"#/home":"api-builder/?v=r70#/home";
+var M=API?"../?v=r71#/":"#/";
+var apiHref=API?"#/home":"api-builder/?v=r71#/home";
 var logoEl=document.querySelector(".logo img, .hdr img");var logo=logoEl?logoEl.getAttribute("src"):"";
 function a(h,t,x){return '<a href="'+h+'"'+(x||"")+'>'+t+'</a>'}
 var design='<a href="'+M+'my-templates">My Templates<small>Your saved designs</small></a><a href="'+M+'custom-template">Design a New Mail Piece<small>Letters, postcards, handwritten</small></a><a href="'+M+'design-with-ai">Design it with AI<small>Use our prompts with Grok, ChatGPT or Claude</small></a><a href="'+M+'handwriting-font">Make your handwriting font<small>Your own handwriting for handwritten mail</small></a>';
@@ -9702,14 +9722,14 @@ function mount(){
   kids.forEach(function(k){if(k.matches&&!k.classList.contains("ylhq-api")&&k.tagName==="DIV"&&/Yellow Letter HQ mockup/.test(k.innerText||"")&&k.children.length<8)k.style.display="none"});
   document.body.insertAdjacentHTML("afterbegin",h);
   var cur=/api-builder/.test(location.pathname)?"B":"A";
-  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r70 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r70#/home">Main site</a><a href="../api/?v=r70#/home">API Version A (no builder)</a><a href="../api-builder/?v=r70#/home">API Version B (with builder)</a><a href="../pages/?v=r70">Pages index</a></div></div>');
+  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r71 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r71#/home">Main site</a><a href="../api/?v=r71#/home">API Version A (no builder)</a><a href="../api-builder/?v=r71#/home">API Version B (with builder)</a><a href="../pages/?v=r71">Pages index</a></div></div>');
   document.querySelector("#nhtag > button").onclick=function(){document.getElementById("nhtag").classList.toggle("open")};
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
-  var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup r70</b>";
-  var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r70#/home">API Version A: no builder</a><a href="api-builder/?v=r70#/home">API Version B: with builder</a><h5 id="r44rh">Viewing as</h5><a href="#" id="r44role">API Customer</a>');
+  var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup r71</b>";
+  var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r71#/home">API Version A: no builder</a><a href="api-builder/?v=r71#/home">API Version B: with builder</a><h5 id="r44rh">Viewing as</h5><a href="#" id="r44role">API Customer</a>');
  }
- if(API){var sb=document.getElementById("side");if(sb){var addSide=function(){if(sb.querySelector(".nhside")||!sb.children.length)return;var d=document.createElement("div");d.className="nhside";d.innerHTML='<a href="../?v=r70#/integrations" class="nhs"><span class="ic">&#9881;</span>Integrations</a>';var anchor=sb.querySelector('a[href*="my-templates"]');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(d,anchor);else sb.appendChild(d)};new MutationObserver(addSide).observe(sb,{childList:true,subtree:true});addSide()}}
+ if(API){var sb=document.getElementById("side");if(sb){var addSide=function(){if(sb.querySelector(".nhside")||!sb.children.length)return;var d=document.createElement("div");d.className="nhside";d.innerHTML='<a href="../?v=r71#/integrations" class="nhs"><span class="ic">&#9881;</span>Integrations</a>';var anchor=sb.querySelector('a[href*="my-templates"]');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(d,anchor);else sb.appendChild(d)};new MutationObserver(addSide).observe(sb,{childList:true,subtree:true});addSide()}}
  var nh=document.getElementById("nh");
  nh.addEventListener("click",function(e){var b=e.target.closest(".nhd>.nhb");var all=nh.querySelectorAll(".nhd");
   if(b){var d=b.parentNode,o=d.classList.contains("open");all.forEach(function(x){x.classList.remove("open")});if(!o)d.classList.add("open");b.setAttribute("aria-expanded",!o);return}
@@ -9791,7 +9811,7 @@ setInterval(tick,400);window.addEventListener("hashchange",function(){setTimeout
  st.textContent="script#r44tagjs,script#r44api,script#r44head,script#r44pick{display:none!important}.r44hwt{opacity:.75;border-style:dashed!important;cursor:default!important}.r44hwt .r44pend{display:inline-block;background:#FEF0C7;color:#B54708;border-radius:99px;padding:2px 10px;font:700 12px Montserrat,sans-serif;margin-top:2px}.r44hwt a{font:700 12px Montserrat,sans-serif;color:#262626}";
  document.head.appendChild(st);
  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#r44role");if(!t)return;e.preventDefault();try{localStorage.setItem("ylhq_role",role==="reg"?"api":"reg")}catch(x){}if(API&&/^#\/(overview|home)/.test(location.hash))location.hash="#/overview/3";location.reload()},true);
- var HWHREF=API?"../?v=r70#/handwriting-font":"#/handwriting-font";
+ var HWHREF=API?"../?v=r71#/handwriting-font":"#/handwriting-font";
  function tick(){
   var rb=document.getElementById("r44role");if(rb){var lab=(role==="reg"?"Regular customer":"API Customer")+" \u21C6";rb.textContent=API?"Viewing as: "+lab:lab}
   [].forEach.call(document.querySelectorAll(".nhm small"),function(s){if(s.textContent==="All templates and IDs")s.textContent="Your saved designs"});
