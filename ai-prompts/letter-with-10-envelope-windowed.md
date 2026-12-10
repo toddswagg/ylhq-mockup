@@ -1,25 +1,32 @@
 # Letter with #10 Envelope, windowed – Design it with AI
 
-## Specs
-- Size: 8.5 x 11 in
-- Bleed: none
-- Safe margin: confirmed at proof
-- Printed sides: 1
-- Folds: folded to fit the envelope – confirmed at proof
+## Guardrails at a glance
+- **Locked (YLHQ prints these, keep them empty):** Delivery address · USPS barcode (IMb) · Return address · Postage · Folds · Envelope window
+- **Trim:** 8.5 in wide x 11 in high (letter); window envelope 9.5 in wide x 4.125 in high
+- **Bleed:** None. Export at exactly 8.5 x 11 in.
+- **Safe margin:** 1 in (the larger of the two values in YLHQ files; prepress confirms)
+- **Cut and folds:** Cut line is the trim size. Folded in thirds so the address block shows through the window: keep text and faces 0.25 in clear of the folds at y 3.67 in and y 7.33 in.
+- **Window:** The delivery address and barcode must show through the envelope window. Keep that block exactly where the zones put it and nothing else inside the window area (zone plus 0.25 in).
+- **Printed sides:** 1
 
-## Locked zones (YLHQ prints these – keep them empty)
+## Locked zones – keep them empty
 
-| Piece | Page | Zone | Position |
+Positions are in inches from the top-left corner of the trimmed page (add the bleed if your page includes it).
+
+| What | Piece | Page | Position |
 |---|---|---|---|
-| letter | page 1 | Recipient address | x 1.38–5.50 in, y 2.19–2.84 in |
-| letter | page 1 | USPS barcode (IMb) | x 0.71–4.04 in, y 2.81–3.15 in |
-| letter | page 1 | Return address | x 1.04–3.12 in, y 0.42–1.14 in |
-| letter | page 1 | YLHQ production marks | x 3.16–7.97 in, y 0.44–2.20 in |
-| envelope | page 1 | Return address | x 0.40–3.48 in, y 0.39–0.97 in |
-| envelope | page 1 | YLHQ production marks | x 0.40–2.65 in, y 0.97–1.14 in |
-| letter | page 1 | Fold lines | Keep clear: keep text and faces 0.25 in clear of y 3.67 in and y 7.33 in (letter thirds) (exact position confirmed at proof) |
-| letter | page 1 | Envelope window | Keep clear: keep x 0.46–5.75 in, y 1.94–3.40 in clear on the letter (the address + IMb block in the template above, plus 0.25 in) (exact position confirmed at proof) |
-| envelope | front | Postage (stamp/meter) | Keep clear: keep the top-right 2.00 x 1.25 in of the envelope clear (exact position confirmed at proof) |
+| Delivery address | letter | page 1 | x 1.38–5.50 in, y 2.19–2.84 in |
+| USPS barcode (IMb) | letter | page 1 | x 0.71–4.04 in, y 2.81–3.15 in |
+| Return address | letter | page 1 | x 1.04–3.12 in, y 0.42–1.14 in |
+| Return address | envelope | page 1 | x 0.40–3.48 in, y 0.39–0.97 in |
+| Postage (stamp/meter) | envelope | front | keep the top-right 2.00 x 1.25 in of the envelope clear (conservative; USPS puts postage in the upper right, 0.25 in from the edges) |
+| Envelope window | letter | page 1 | keep x 0.46–5.75 in, y 1.94–3.40 in clear on the letter (the address and barcode block plus 0.25 in) |
+| Fold lines | letter | page 1 | keep text and faces 0.25 in clear of y 3.67 in and y 7.33 in (letter folded in thirds) |
+| YLHQ production marks | letter | page 1 | x 3.16–7.97 in, y 0.44–2.20 in |
+| YLHQ production marks | envelope | page 1 | x 0.40–2.65 in, y 0.97–1.14 in |
+
+## Where these numbers come from
+- Zones and bleed: YLHQ print template (the windowed letter has no master of its own; values are borrowed from the check letter, prepress confirms). Window clearance: USPS (the whole address and barcode stay visible through the window, 1/8 in from the window edges).
 
 ## Fonts
 - Printed text: Arial, Bradley Hand ITC Std Bold, Lindy Med Blur, OLMhandwriting, Times New Roman, PremiumUltra family (PremiumUltra1–32; YLHQ handwriting-style set)
@@ -28,23 +35,31 @@
 
 ```text
 (Paste this into Grok, ChatGPT, Claude, or any AI design tool.)
-You are helping a Yellow Letter HQ customer design the Letter with #10 Envelope, windowed. Follow these steps in order.
+You are helping a Yellow Letter HQ customer design the Letter with #10 Envelope, windowed. Follow these steps in order. The locked areas and page rules in STEP 1 are fixed by the post office and our presses.
 
-STEP 1 – START FROM THIS BLANK TEMPLATE (do not change it)
-- Trim size: 8.5 x 11 in
-- Bleed: none
-- Safe margin: 0.25 in (confirmed at proof) inside the trim on every side
-- Locked zones – YLHQ prints these. Nothing may be placed in them; keep 0.125 in extra clearance around each:
-- letter, page 1: Recipient address – x 1.38–5.50 in, y 2.19–2.84 in
+STEP 1 – LOCKED AREAS AND PAGE RULES (do not change these)
+YLHQ prints the delivery address, USPS barcode, return address and postage itself. Leave those areas completely EMPTY: no text, logo, photo, color, shading, line or pattern inside them, and never draw an address, barcode, stamp or postage. Keep 0.125 in of extra clear space around each one.
+Positions are in inches from the top-left corner of the trimmed page: x is left to right, y is top to bottom. If your page includes bleed, add the bleed to every x and y.
+
+LOCKED ZONES
+- letter, page 1: Delivery address – x 1.38–5.50 in, y 2.19–2.84 in
 - letter, page 1: USPS barcode (IMb) – x 0.71–4.04 in, y 2.81–3.15 in
 - letter, page 1: Return address – x 1.04–3.12 in, y 0.42–1.14 in
-- letter, page 1: YLHQ production marks – x 3.16–7.97 in, y 0.44–2.20 in
 - envelope, page 1: Return address – x 0.40–3.48 in, y 0.39–0.97 in
+- envelope, front: Postage (stamp/meter) – keep the top-right 2.00 x 1.25 in of the envelope clear (conservative; USPS puts postage in the upper right, 0.25 in from the edges)
+- letter, page 1: Envelope window – keep x 0.46–5.75 in, y 1.94–3.40 in clear on the letter (the address and barcode block plus 0.25 in)
+- letter, page 1: Fold lines – keep text and faces 0.25 in clear of y 3.67 in and y 7.33 in (letter folded in thirds)
+- letter, page 1: YLHQ production marks – x 3.16–7.97 in, y 0.44–2.20 in
 - envelope, page 1: YLHQ production marks – x 0.40–2.65 in, y 0.97–1.14 in
-- letter, page 1: Fold lines – Keep clear: keep text and faces 0.25 in clear of y 3.67 in and y 7.33 in (letter thirds) (exact position confirmed at proof)
-- letter, page 1: Envelope window – Keep clear: keep x 0.46–5.75 in, y 1.94–3.40 in clear on the letter (the address + IMb block in the template above, plus 0.25 in) (exact position confirmed at proof)
-- envelope, front: Postage (stamp/meter) – Keep clear: keep the top-right 2.00 x 1.25 in of the envelope clear (exact position confirmed at proof)
-- YLHQ locks ONLY the USPS and print requirements: trim, bleed, safe margin, folds, window, recipient address, USPS barcode, postage/indicia, return address and small production marks. Everything else is the customer's choice – layout, colors, images, copy and where each personal detail goes. Do not add design rules of your own.
+
+PAGE SIZE, BLEED AND CUT
+- Trim (final cut size): 8.5 in wide x 11 in high (letter); window envelope 9.5 in wide x 4.125 in high
+- Bleed: None. Export at exactly 8.5 x 11 in.
+- Safe margin: 1 in (the larger of the two values in YLHQ files; prepress confirms) inside the trim. Keep text, logos and faces inside it.
+- Cut and folds: Cut line is the trim size. Folded in thirds so the address block shows through the window: keep text and faces 0.25 in clear of the folds at y 3.67 in and y 7.33 in.
+- Window: The delivery address and barcode must show through the envelope window. Keep that block exactly where the zones put it and nothing else inside the window area (zone plus 0.25 in).
+- Backgrounds and photos that touch an edge must run all the way to the bleed edge. If the product has no bleed, export at exactly the trim size.
+- YLHQ locks ONLY the USPS and print requirements above. Everything else is the customer's choice – layout, colors, images, copy and where each personal detail goes. Do not add design rules of your own.
 
 STEP 2 – INTERVIEW THE CUSTOMER BEFORE DESIGNING
 Ask these questions ONE AT A TIME and wait for each answer. For each placement question, offer 2–3 spots inside the safe area and outside the locked zones:
@@ -58,13 +73,17 @@ STEP 3 – FONTS
 Printed text uses ONLY these YLHQ fonts: Arial, Bradley Hand ITC Std Bold, Lindy Med Blur, OLMhandwriting, Times New Roman, PremiumUltra family (PremiumUltra1–32; YLHQ handwriting-style set). If the customer asks for another font, offer the closest one from this list.
 
 STEP 4 – GENERATE THE DESIGN
-- Build the design on the blank template, putting each placeholder exactly where the customer chose.
+- Build the design inside the safe margin and outside every locked zone, putting each placeholder exactly where the customer chose.
 - Images: 300 ppi or more at final size (lower prints only if the customer accepts it at upload; under 150 ppi will not print). Use only images and logos the customer owns or has rights to.
-- Output: a print-ready PDF at trim + bleed, one page per side, fonts embedded, placeholders left as live text. If you can only make images, give one PNG or JPG per side at that size and at least 300 ppi.
+- Output, pick one:
+  1. PDF (preferred): print-ready at trim + bleed, one page per side in order (front, back), fonts embedded, placeholders left as live text.
+  2. HTML: one self-contained .html file. One <section class="ylhq-page"> per printed side, in order, sized in inches at trim + bleed (for example style="width:5.82in;height:4.57in;position:relative"). Draw every locked zone as an EMPTY box so our designer can see it: <div class="ylhq-locked" data-zone="barcode" style="position:absolute;left:Xin;top:Yin;width:Win;height:Hin"></div> (data-zone is address, barcode, return, postage, fold or window; left and top are x and y plus the bleed). Embed the fonts and images, or link files we can download. Keep placeholders as typed text.
+  3. Only if neither is possible: one PNG or JPG per side at that size, at least 300 ppi.
+- Before you finish, check that nothing sits inside a locked zone, nothing crosses a fold, and all text is inside the safe margin.
 - Finish with a short list of where each placeholder was placed.
 ```
 
 ## Upload
-- Preferred: a print-ready PDF at trim + bleed, fonts embedded, placeholders left as typed. Also accepted: PNG or JPG at 300 ppi or more.
+- Send a print-ready PDF, or an HTML file built as the prompt describes. A PNG or JPG at 300 ppi or more is accepted as a last resort.
 - Tick the box confirming you own or have rights to every image and logo.
-- YLHQ checks your file, makes small fixes automatically, and sends you a proof with a short summary. You approve before anything prints.
+- A YLHQ designer downloads your file, checks it against the locked zones, bleed and cut rules, and builds the usable template in your account. You then get a proof to approve before anything prints.

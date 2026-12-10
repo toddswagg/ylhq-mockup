@@ -1,21 +1,31 @@
 # 4.25 x 5.5 Postcard – Design it with AI
 
-## Specs
-- Size: 4.25 x 5.5 in (landscape: 5.5 W x 4.25 H)
-- Bleed: none or 0.16 in depending on design (confirmed at proof)
-- Safe margin: 0.25 in
-- Printed sides: 2 (front and back)
+## Guardrails at a glance
+- **Locked (YLHQ prints these, keep them empty):** Delivery address · USPS barcode (IMb) · Return address · Postage
+- **Trim:** 5.5 in wide x 4.25 in high (landscape, as read)
+- **Bleed:** 0.16 in on every side when art touches an edge (final page 5.82 x 4.57 in). If nothing touches an edge, export at exactly 5.5 x 4.25 in.
+- **Safe margin:** 0.25 in
+- **Cut and folds:** Cut line is the trim size. Backgrounds run to the bleed edge; text and faces stay 0.25 in inside the trim.
+- **Printed sides:** 2 (front and back)
 
-## Locked zones (YLHQ prints these – keep them empty)
+## Locked zones – keep them empty
 
-| Piece | Page | Zone | Position |
+Positions are in inches from the top-left corner of the trimmed page (add the bleed if your page includes it).
+
+| What | Piece | Page | Position |
 |---|---|---|---|
-| card | page 1 | Recipient address | x 1.39–5.25 in, y 2.12–4.00 in |
-| card | page 1 | USPS barcode (IMb) | x 1.32–5.25 in, y 1.79–4.11 in |
-| card | page 1 | Return address | x 0.21–4.47 in, y 0.18–1.23 in |
-| card | page 1 | Postage indicia | x 4.34–5.25 in, y 0.24–1.36 in |
-| card | page 1 | YLHQ production marks | x 0.25–3.33 in, y 0.59–1.42 in |
-| card | page 1 | Alternate design – exact zones | return x0.25 y0.25 (3.66x0.64); sequence x0.25 y0.90; indicia x4.42 y0.24 (0.83x0.54); address+IMb x1.32 y1.96 (3.72x1.84) |
+| Delivery address | card | page 1 | x 1.39–5.25 in, y 2.12–4.00 in |
+| Delivery address and USPS barcode (IMb) block (alternate layout, keep clear too) | card | page 1 | x 1.32–5.04 in, y 1.96–3.80 in |
+| USPS barcode (IMb) | card | page 1 | x 1.32–5.25 in, y 1.79–4.11 in |
+| Return address | card | page 1 | x 0.21–4.47 in, y 0.18–1.23 in |
+| Return address (alternate layout, keep clear too) | card | page 1 | x 0.25–3.91 in, y 0.25–0.89 in |
+| Postage (indicia) | card | page 1 | x 4.34–5.25 in, y 0.24–1.36 in |
+| Postage (alternate layout, keep clear too) | card | page 1 | x 4.42–5.25 in, y 0.24–0.78 in |
+| YLHQ production marks | card | page 1 | x 0.25–3.33 in, y 0.59–1.42 in |
+| YLHQ production marks (alternate layout, keep clear too) | card | page 1 | starts at x 0.25 in, y 0.90 in (top-left corner) |
+
+## Where these numbers come from
+- Trim, bleed and safe margin: YLHQ print templates (most 4.25 x 5.5 designs use 0.16 in bleed, some none; prepress confirms per design). Zones: YLHQ print template.
 
 ## Fonts
 - Printed text: Arial, Arial Black, Calibri, Century Gothic, COOPBL, Courier New, ctorres, Givens, Levy, Lindy Med Blur, Myriad Pro, Poppins-Black, Poppins-Bold, Poppins-Regular, PremiumUltra16, PremiumUltra21, PremiumUltra26, Segoe UI
@@ -24,20 +34,30 @@
 
 ```text
 (Paste this into Grok, ChatGPT, Claude, or any AI design tool.)
-You are helping a Yellow Letter HQ customer design the 4.25 x 5.5 Postcard. Follow these steps in order.
+You are helping a Yellow Letter HQ customer design the 4.25 x 5.5 Postcard. Follow these steps in order. The locked areas and page rules in STEP 1 are fixed by the post office and our presses.
 
-STEP 1 – START FROM THIS BLANK TEMPLATE (do not change it)
-- Trim size: 4.25 x 5.5 in (landscape: 5.5 W x 4.25 H)
-- Bleed: none or 0.16 in depending on design (confirmed at proof)
-- Safe margin: 0.25 in inside the trim on every side
-- Locked zones – YLHQ prints these. Nothing may be placed in them; keep 0.125 in extra clearance around each:
-- card, page 1: Recipient address – x 1.39–5.25 in, y 2.12–4.00 in
+STEP 1 – LOCKED AREAS AND PAGE RULES (do not change these)
+YLHQ prints the delivery address, USPS barcode, return address and postage itself. Leave those areas completely EMPTY: no text, logo, photo, color, shading, line or pattern inside them, and never draw an address, barcode, stamp or postage. Keep 0.125 in of extra clear space around each one.
+Positions are in inches from the top-left corner of the trimmed page: x is left to right, y is top to bottom. If your page includes bleed, add the bleed to every x and y.
+
+LOCKED ZONES
+- card, page 1: Delivery address – x 1.39–5.25 in, y 2.12–4.00 in
+- card, page 1: Delivery address and USPS barcode (IMb) block (alternate layout, keep clear too) – x 1.32–5.04 in, y 1.96–3.80 in
 - card, page 1: USPS barcode (IMb) – x 1.32–5.25 in, y 1.79–4.11 in
 - card, page 1: Return address – x 0.21–4.47 in, y 0.18–1.23 in
-- card, page 1: Postage indicia – x 4.34–5.25 in, y 0.24–1.36 in
+- card, page 1: Return address (alternate layout, keep clear too) – x 0.25–3.91 in, y 0.25–0.89 in
+- card, page 1: Postage (indicia) – x 4.34–5.25 in, y 0.24–1.36 in
+- card, page 1: Postage (alternate layout, keep clear too) – x 4.42–5.25 in, y 0.24–0.78 in
 - card, page 1: YLHQ production marks – x 0.25–3.33 in, y 0.59–1.42 in
-- card, page 1: Alternate design – exact zones – return x0.25 y0.25 (3.66x0.64); sequence x0.25 y0.90; indicia x4.42 y0.24 (0.83x0.54); address+IMb x1.32 y1.96 (3.72x1.84)
-- YLHQ locks ONLY the USPS and print requirements: trim, bleed, safe margin, folds, window, recipient address, USPS barcode, postage/indicia, return address and small production marks. Everything else is the customer's choice – layout, colors, images, copy and where each personal detail goes. Do not add design rules of your own.
+- card, page 1: YLHQ production marks (alternate layout, keep clear too) – starts at x 0.25 in, y 0.90 in (top-left corner)
+
+PAGE SIZE, BLEED AND CUT
+- Trim (final cut size): 5.5 in wide x 4.25 in high (landscape, as read)
+- Bleed: 0.16 in on every side when art touches an edge (final page 5.82 x 4.57 in). If nothing touches an edge, export at exactly 5.5 x 4.25 in.
+- Safe margin: 0.25 in inside the trim. Keep text, logos and faces inside it.
+- Cut and folds: Cut line is the trim size. Backgrounds run to the bleed edge; text and faces stay 0.25 in inside the trim.
+- Backgrounds and photos that touch an edge must run all the way to the bleed edge. If the product has no bleed, export at exactly the trim size.
+- YLHQ locks ONLY the USPS and print requirements above. Everything else is the customer's choice – layout, colors, images, copy and where each personal detail goes. Do not add design rules of your own.
 
 STEP 2 – INTERVIEW THE CUSTOMER BEFORE DESIGNING
 Ask these questions ONE AT A TIME and wait for each answer. For each placement question, offer 2–3 spots inside the safe area and outside the locked zones:
@@ -54,13 +74,17 @@ STEP 3 – FONTS
 Printed text uses ONLY these YLHQ fonts: Arial, Arial Black, Calibri, Century Gothic, COOPBL, Courier New, ctorres, Givens, Levy, Lindy Med Blur, Myriad Pro, Poppins-Black, Poppins-Bold, Poppins-Regular, PremiumUltra16, PremiumUltra21, PremiumUltra26, Segoe UI. If the customer asks for another font, offer the closest one from this list.
 
 STEP 4 – GENERATE THE DESIGN
-- Build the design on the blank template, putting each placeholder exactly where the customer chose.
+- Build the design inside the safe margin and outside every locked zone, putting each placeholder exactly where the customer chose.
 - Images: 300 ppi or more at final size (lower prints only if the customer accepts it at upload; under 150 ppi will not print). Use only images and logos the customer owns or has rights to.
-- Output: a print-ready PDF at trim + bleed, one page per side, fonts embedded, placeholders left as live text. If you can only make images, give one PNG or JPG per side at that size and at least 300 ppi.
+- Output, pick one:
+  1. PDF (preferred): print-ready at trim + bleed, one page per side in order (front, back), fonts embedded, placeholders left as live text.
+  2. HTML: one self-contained .html file. One <section class="ylhq-page"> per printed side, in order, sized in inches at trim + bleed (for example style="width:5.82in;height:4.57in;position:relative"). Draw every locked zone as an EMPTY box so our designer can see it: <div class="ylhq-locked" data-zone="barcode" style="position:absolute;left:Xin;top:Yin;width:Win;height:Hin"></div> (data-zone is address, barcode, return, postage, fold or window; left and top are x and y plus the bleed). Embed the fonts and images, or link files we can download. Keep placeholders as typed text.
+  3. Only if neither is possible: one PNG or JPG per side at that size, at least 300 ppi.
+- Before you finish, check that nothing sits inside a locked zone, nothing crosses a fold, and all text is inside the safe margin.
 - Finish with a short list of where each placeholder was placed.
 ```
 
 ## Upload
-- Preferred: a print-ready PDF at trim + bleed, fonts embedded, placeholders left as typed. Also accepted: PNG or JPG at 300 ppi or more.
+- Send a print-ready PDF, or an HTML file built as the prompt describes. A PNG or JPG at 300 ppi or more is accepted as a last resort.
 - Tick the box confirming you own or have rights to every image and logo.
-- YLHQ checks your file, makes small fixes automatically, and sends you a proof with a short summary. You approve before anything prints.
+- A YLHQ designer downloads your file, checks it against the locked zones, bleed and cut rules, and builds the usable template in your account. You then get a proof to approve before anything prints.
