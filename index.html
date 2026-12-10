@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><script>(function(){try{var u=new URL(location.href);if(u.searchParams.get("v")!=="r50"){u.searchParams.set("v","r50");location.replace(u.toString())}}catch(e){}})()</script><script id="r41-redir">(function(){var M={"subscriptions":"#/datahub","sub/list-source":"#/datahub?s=list-source","sub/skip-tracing":"#/datahub?s=skip-tracing","sub/list-organizer":"#/datahub","sub/returned-mail":"#/returned-mail"},API="api-builder/?v=r67#/overview/6";function fix(h){if(/^integrations\?tab=templates/.test((h||"").replace(/^#\/?/,"")))return"#/my-templates";var k=(h||"").replace(/^#\/?/,"").split("?")[0];if(k==="test-proof")return"API";return M[k]||null}function go(){var r=fix(location.hash);if(r==="API"){location.replace(new URL(API,location.href).href);return true}if(r){history.replaceState(null,"",location.pathname+location.search+r);return true}return false}go();window.addEventListener("hashchange",function(e){var r=fix(location.hash);if(r==="API"){e.stopImmediatePropagation();location.replace(new URL(API,location.href).href)}else if(r){e.stopImmediatePropagation();location.hash=r}},true)})()</script><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en"><head><script>(function(){try{var u=new URL(location.href);if(u.searchParams.get("v")!=="r50"){u.searchParams.set("v","r50");location.replace(u.toString())}}catch(e){}})()</script><script id="r41-redir">(function(){var M={"subscriptions":"#/datahub","sub/list-source":"#/datahub?s=list-source","sub/skip-tracing":"#/datahub?s=skip-tracing","sub/list-organizer":"#/datahub","sub/returned-mail":"#/returned-mail"},API="api-builder/?v=r68#/overview/6";function fix(h){if(/^integrations\?tab=templates/.test((h||"").replace(/^#\/?/,"")))return"#/my-templates";var k=(h||"").replace(/^#\/?/,"").split("?")[0];if(k==="test-proof")return"API";return M[k]||null}function go(){var r=fix(location.hash);if(r==="API"){location.replace(new URL(API,location.href).href);return true}if(r){history.replaceState(null,"",location.pathname+location.search+r);return true}return false}go();window.addEventListener("hashchange",function(e){var r=fix(location.hash);if(r==="API"){e.stopImmediatePropagation();location.replace(new URL(API,location.href).href)}else if(r){e.stopImmediatePropagation();location.hash=r}},true)})()</script><meta charset="utf-8"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yellow Letter HQ (MOCKUP, not the live site)</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -697,6 +697,16 @@ body.on-home .mocktag .hb-btn{display:block}
 .rp-form .fld,.ro3 .fld{display:flex;flex-direction:column}
 .rp-form .fld>label.f,.ro3 .fld>label.f{flex:1 0 auto}
 .rp-form .fld[hidden],.ro3 .fld[hidden]{display:none}
+/* r68: proof card fields on one row, labels on top, inputs on one line, help under its own field */
+.rp-form.r68-form{grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr) minmax(0,1.3fr);align-items:start;gap:0 14px}
+.rp-form.r68-form .fld{margin:0 0 12px;min-width:0}
+.rp-form.r68-form .fld>label.f{flex:none;min-height:20px;margin:0 0 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rp-form.r68-form .inp{width:100%;max-width:100%;box-sizing:border-box;height:44px}
+.rp-form.r68-form .r63-bhelp .help{margin:6px 0 0;font-size:12.5px;line-height:1.35}
+.rp-bd{padding:0 16px 12px}.rp-bd[hidden]{display:none}
+.rp-bd .lt-bdates{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.rp-sched{flex:1 1 260px;font-size:13px;color:#333}.rp-sched:empty{display:none}
+@media (max-width:700px){.rp-form.r68-form{grid-template-columns:1fr}.rp-bd .lt-bdates{grid-template-columns:1fr}}
 .dsteps button{flex:1 1 auto}
 #s-submit-ticket .two-col,.contact-grid{align-items:stretch}
 #s-submit-ticket .two-col>*,.contact-grid>*{height:100%;box-sizing:border-box}
@@ -2422,7 +2432,7 @@ body.embed .tpl-saved{max-width:900px;margin:0 auto}
  <a href="#/postcards" data-p="postcards"><i>3</i>Postcards + Half Page</a>
  <a href="#/letters" data-p="letters"><i>4</i>Letters</a>
  <a href="#/handwritten" data-p="real-handwritten"><i>5</i>Handwritten (Real Handwritten section)</a>
- <a href="#/custom-template" data-p="custom-template"><i>6</i>Design a New Mail Piece</a><a href="#/design-with-ai" data-p="design-with-ai"><i>6a</i>Design it with AI</a><a href="api-builder/?v=r67#/overview/6" data-p="test-proof"><i>6b</i>Test Order &amp; Proof (in the API)</a>
+ <a href="#/custom-template" data-p="custom-template"><i>6</i>Design a New Mail Piece</a><a href="#/design-with-ai" data-p="design-with-ai"><i>6a</i>Design it with AI</a><a href="api-builder/?v=r68#/overview/6" data-p="test-proof"><i>6b</i>Test Order &amp; Proof (in the API)</a>
  <a href="#/cart" data-p="cart"><i>8</i>Cart (demo)</a>
  <a href="#/checkout" data-p="checkout"><i>9</i>Checkout (demo)</a>
  <h5>HQ DataHub</h5>
@@ -5295,7 +5305,7 @@ function ylDrop(t,rule){var rapid=rule===true||(rule&&rule.rapid),thu=rapid||(ru
 var YL_THU="Thursday (order by Monday 3:30 PM Pacific)";
 function ylCut(kind){return kind==="hwl"?{1:11,3:9,4:9,5:9}:kind==="hwp"?{1:10,3:8,4:8,5:8}:{1:5,3:5,4:3,5:3}}
 function ylRapidMin(days,now){var c=ylAdd(ylD(now.y,now.m,now.d),1),n=0;for(var g=0;g<60;g++){var w=c.getUTCDay();if(w>=1&&w<=5&&!ylHol(c))n++;if(n>=days)break;c=ylAdd(c,1)}c=ylAdd(c,1);for(var i=0;i<30;i++){if(ylDrop(c,true))return c;c=ylAdd(c,1)}return c}
-function ylValid(t,rule,now){if(!t||!ylDrop(t,rule))return false;now=now||ylNowPT();
+function ylValid(t,rule,now){if(!t||!ylDrop(t,rule))return false;if(window.__ylAfter&&!(t>window.__ylAfter))return false;now=now||ylNowPT();
   if(rule&&rule.rapid)return t>=ylRapidMin(rule.days,now);
   var cut=ylCut((rule&&rule.kind)||"std")[t.getUTCDay()];if(cut==null)return false;
   var lim=ylAdd(t,-cut),today=ylD(now.y,now.m,now.d);
@@ -5306,6 +5316,7 @@ function ylRuleFor(pfx){
   if(pfx==="lt"){var p=null;try{p=ltActive(ltList()[LS.p])}catch(e){}return {kind:p&&p.hw?"hwl":"std",min:200,unit:"pieces",thu:true}}
   if(pfx==="pc"){var q=PC[PS.p]||{};return {kind:/^hw/.test(q.k||"")?"hwp":"std",min:q.std?0:100,unit:"cards",pc:true,std:!!q.std}}
   if(pfx==="pf")return PF.rule||{kind:"std"};
+  if(pfx==="rp")return (window.__ylRS&&window.__ylRS.rule)||{rapid:true,days:3,label:"Letters"};
   if(pfx==="ro"){var o=null;try{o=(typeof ROO!=="undefined"&&ROO)||null}catch(e){}var rd=ylRapidDays(window.RO_PROD||"");return {rapid:true,days:rd.days,label:rd.label}}
   return {kind:"std"}}
 function ylHelp(rule,df){var e='Earliest start for this order: <b>'+ylFmt(df.asap)+'</b>.';
@@ -5973,12 +5984,14 @@ function ltNextDrop(from,rule){
   while(i<60&&!ylValid(t,rule)){t=ylAdd(t,1);i++}
   return t;
 }
+/* r68: a batch calendar only offers dates after the batch before it (each batch must come after the previous one) */
+function ylCalB(pfx,S,i,st,pop,vy,vm){window.__ylRS=S;window.__ylAfter=i>0?ylParse(S.batchDates[i-1]):null;try{ylCal(pfx,st,pop,vy,vm)}finally{window.__ylAfter=null}}
 function ylBatchRender(pfx,S,boxSel,ackSel,upd){
   var box=$(boxSel);if(!box)return;
   var n=(S.drops==="multi")?(+S.batches||0):0;
   if(n<2){box.hidden=true;box.innerHTML="";upd();return}
   n=Math.min(12,Math.max(2,n));
-  var rule=ylRuleFor(pfx), df=ylDefaults(rule);
+  window.__ylRS=S;var rule=ylRuleFor(pfx), df=ylDefaults(rule);
   S.batchDates=S.batchDates||[];
   S._bdUser=S._bdUser||{};
   if(S._bdN!==n){S._bdN=n;S._bdAck=false}
@@ -5987,26 +6000,27 @@ function ylBatchRender(pfx,S,boxSel,ackSel,upd){
   S.batchDates[0]=ylISO(d0);
   for(var i=1;i<n;i++){
     var cur=S.batchDates[i]?ylParse(S.batchDates[i]):null;
-    if(S._bdUser[i]&&cur&&ylValid(cur,rule))continue;
-    var prev=ylParse(S.batchDates[i-1]),c=ylAdd(prev,7),g=0;
+    var prev=ylParse(S.batchDates[i-1]);
+    if(S._bdUser[i]&&cur&&ylValid(cur,rule)&&cur>prev)continue;
+    var c=ylAdd(prev,7),g=0;
     while(g<8&&!ylValid(c,rule)){c=ylAdd(c,7);g++}
     if(!ylValid(c,rule))c=ylNextDropAny(prev,rule);
     S.batchDates[i]=ylISO(c);
   }
   S.batchDates=S.batchDates.slice(0,n);
   box.hidden=false;
-  var pcs=typeof ylBatchSplit==="function"?ylBatchSplit(ylListQty("lt",S),n):[];
+  var pcs=typeof ylBatchSplit==="function"?ylBatchSplit(ylListQty(pfx,S),n):[];
   box.innerHTML='<div class="fld"><label class="f">Mail date for each batch <span class="req">*</span></label><p class="help">Mail goes to the post office on Mondays, Wednesdays, Thursdays and Fridays. '+YL_CAV+'</p><div class="lt-bdates">'+S.batchDates.map(function(iso,i){return '<div class="lt-bdate dp" data-bi="'+i+'"><span class="lt-bdate-k">Batch '+(i+1)+(pcs[i]?(" · "+pcs[i].toLocaleString("en-US")+" pieces"):"")+'</span><button type="button" class="inp dp-btn lt-bdate-btn" aria-haspopup="dialog" aria-expanded="false"><span class="dp-v">'+ylFmt(ylParse(iso))+'</span><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></button><div class="dp-pop" role="dialog" aria-label="Mail date for batch '+(i+1)+'" hidden></div></div>'}).join("")+'</div><p class="help bd-note"><b>Drop dates depend on proof approval.</b> Approve your proof the same day, or by 12:00 PM PT the next day, so each batch mails on the date you picked. Later batches default to the same weekday, a week apart.</p><label class="lo-cb bd-ack"><input type="checkbox" id="'+ackSel.slice(1)+'"'+(S._bdAck?' checked':'')+'><span>I understand my drop dates depend on proof approval, and these batch dates are final.</span></label></div></div>';
   $$(".lt-bdate",box).forEach(function(row){
     var i=+row.getAttribute("data-bi"), a=$(".lt-bdate-btn",row), pop=$(".dp-pop",row);
     var st={start:S.batchDates[i]};
-    var open=function(){var t=ylParse(st.start)||df.asap;ylCal(pfx,st,pop,t.getUTCFullYear(),t.getUTCMonth()+1);pop.hidden=false;a.setAttribute("aria-expanded","true")};
+    var open=function(){var t=ylParse(st.start)||df.asap;ylCalB(pfx,S,i,st,pop,t.getUTCFullYear(),t.getUTCMonth()+1);pop.hidden=false;a.setAttribute("aria-expanded","true")};
     var close=function(){pop.hidden=true;a.setAttribute("aria-expanded","false")};
     a.onclick=function(e){e.stopPropagation();pop.hidden?open():close()};
     pop.onclick=function(e){
       e.stopPropagation();
       var nbtn=e.target.closest("[data-dpm]");
-      if(nbtn&&!nbtn.disabled){var vy=+pop.getAttribute("data-vy"),vm=+pop.getAttribute("data-vm")+(+nbtn.getAttribute("data-dpm"));if(vm<1){vm=12;vy--}if(vm>12){vm=1;vy++}ylCal(pfx,st,pop,vy,vm);return}
+      if(nbtn&&!nbtn.disabled){var vy=+pop.getAttribute("data-vy"),vm=+pop.getAttribute("data-vm")+(+nbtn.getAttribute("data-dpm"));if(vm<1){vm=12;vy--}if(vm>12){vm=1;vy++}ylCalB(pfx,S,i,st,pop,vy,vm);return}
       var d=e.target.closest("[data-dpd]");if(!d||d.disabled)return;
       st.start=d.getAttribute("data-dpd");S.batchDates[i]=st.start;S._bdUser=S._bdUser||{};if(i===0){S._bdUser={0:1}}else S._bdUser[i]=1;S._bdAck=false;
       $(".dp-v",a).textContent=ylFmt(ylParse(st.start));
@@ -6294,6 +6308,16 @@ function resetRO(){RO={id:null,step:1,files:[],useOld:false,name:"",day:"",start
 
 /* ---------- RAPID ORDER PROOFS ---------- */
 var rpq="";
+/* r68 (Josh, Dec 10): proof card mail drops. Multiple Mail Drops + a number of batches shows one row per batch with its
+   piece count and a mail date. Rules are the Rapid Order rules already used by the builders (ylRapidDays / ylRapidMin / ylDrop / YL_HOL):
+   production days by product (php8 functions.php ylhq_ro_production_profile_for_order), approval day and mail day not counted,
+   weekdays only, holidays skipped (ylhq_ro_minimum_mail_date_for_order), mail days Mon, Wed, Thu, Fri (Josh), each batch after the one before. */
+function rpS(p){if(!p)return {};if(!p.rs)p.rs={drops:"",batches:"",qty:+p.qty||0,batchDates:[],_bdUser:{},rule:(function(){var d=ylRapidDays(p.rec?p.rec.prod:p.prod);return {rapid:true,days:d.days,label:d.label}})()};return p.rs}
+function rpSchedTxt(p){var S=rpS(p),n=+S.batches||0;if(S.drops!=="multi"||n<2||!S.batchDates||S.batchDates.length<n)return "";var pcs=ylBatchSplit(S.qty,n);return S.batchDates.slice(0,n).map(function(iso,i){return "Batch "+(i+1)+": "+ylFmt(ylParse(iso),false)+" ("+pcs[i].toLocaleString("en-US")+")"}).join(" · ")}
+function rpSched(r,id){var p=PROOFS.filter(function(x){return x.id===id})[0],el=$("[data-rpsched='"+id+"']",r);if(!p||!el)return;var S=rpS(p),t=rpSchedTxt(p);
+  el.innerHTML=S.drops==="multi"?(t?'<b>Mail schedule:</b> '+esc(t):''):(S.drops==="all"?'<b>Mail schedule:</b> all at once, '+esc(p.day||"ASAP"):'')}
+function rpBatchDates(r,id){var p=PROOFS.filter(function(x){return x.id===id})[0];if(!p)return;var S=rpS(p),box=$("[data-rpbd='"+id+"']",r);if(!box)return;
+  ylBatchRender("rp",S,"[data-rpbd='"+id+"']","#rpBdAck-"+id,function(){rpSched(r,id)});rpSched(r,id)}
 function renderRP(){
   var r=$("#rp-root"),q=rpq.toLowerCase().trim(),rv=(/[?&]v=([a-z]+)/.exec(location.hash)||[])[1]||"";
   var pend=PROOFS.filter(function(p){return !p.ready}),ready=PROOFS.filter(function(p){return p.ready&&(!q||(p.id+" "+p.nick+" "+p.src+" "+p.prod).toLowerCase().indexOf(q)>-1)});
@@ -6306,25 +6330,31 @@ function renderRP(){
   if(!PROOFS.filter(function(p){return p.ready}).length)h+='<div class="empty"><b style="color:var(--ink)">No proof PDFs found for your user yet.</b></div>';
   else if(!ready.length)h+='<div class="empty">No proofs match your search.</div>';
   h+=ready.map(function(p){return '<div class="rp-card" data-pid="'+p.id+'"><div class="rp-top"><div class="kv">'+(p.rec?'<b>Source:</b><span>Saved template '+esc(p.rec.id)+'</span>':'<b>Order ID:</b><span>#'+p.src+'</span>')+'<b>Nickname:</b><span>'+esc(p.nick)+'</span><b>Created:</b><span>'+p.created+'</span><b>Product:</b><span>'+esc(p.prod)+'</span></div><div class="rp-acts"><button class="btn sm sec" data-rpv="'+p.id+'">View PDF</button><button class="btn sm sec rp-del" data-rpd="'+p.id+'">Delete</button></div></div>'+
-   '<div class="rp-form"><div class="fld"><label class="f">Qty <span class="muted">(min '+p.min+')</span></label><input class="inp" type="number" min="'+p.min+'" value="'+p.qty+'" data-rpqty="'+p.id+'"></div>'+
-   '<div class="fld"><label class="f">Send as <span class="req">*</span></label><select class="inp" data-rpdrop="'+p.id+'"><option value="">Please make a selection</option><option value="all">Mail All At Once</option><option value="multi">Multiple Mail Drops</option></select></div>'+
-   '<div class="fld" data-rpbw="'+p.id+'" hidden><label class="f">Number of batches <span class="req">*</span></label><select class="inp" data-rpb="'+p.id+'"'+(ylBatchMax(p.qty)<2?" disabled":"")+'>'+ylBatchOptions(ylBatchMax(p.qty),"")+'</select><div class="r63-bhelp">'+ylBatchHelp(p.qty,0,ylBatchMax(p.qty))+'</div></div>'+
-   '<div class="fld"><label class="f">Drop day:</label><select class="inp" data-rpday="'+p.id+'">'+["ASAP","Monday","Wednesday","Thursday","Friday"].map(function(d){return '<option'+(p.day===d?" selected":"")+'>'+d+'</option>'}).join("")+'</select></div></div>'+
-   '<div class="rp-foot"><span class="muted" data-rpppc="'+p.id+'">'+money(p.rec?tplPrice(p.rec,p.qty):p.ppc,3)+' per piece'+(p.rec?' (normal '+esc(p.rec.prod)+' tiers, '+esc(p.rec.postLabel)+')':' (sample)')+'</span><div class="err" data-rperr="'+p.id+'"></div><button class="btn" data-rpadd="'+p.id+'">Approve &amp; Checkout</button></div></div>'}).join("");
+   (function(){var S=rpS(p),multi=S.drops==="multi",bmax=ylBatchMax(S.qty);return '<div class="rp-form r68-form'+(multi?' is-multi':'')+'" data-rpform="'+p.id+'"><div class="fld"><label class="f" for="rpQty-'+p.id+'">Qty <span class="muted">(min '+p.min+')</span></label><input class="inp" id="rpQty-'+p.id+'" type="number" min="'+p.min+'" value="'+S.qty+'" data-rpqty="'+p.id+'"></div>'+
+   '<div class="fld"><label class="f" for="rpDrop-'+p.id+'">Send as <span class="req">*</span></label><select class="inp" id="rpDrop-'+p.id+'" data-rpdrop="'+p.id+'"><option value="">Please make a selection</option><option value="all"'+(S.drops==="all"?" selected":"")+'>Mail All At Once</option><option value="multi"'+(multi?" selected":"")+'>Multiple Mail Drops</option></select></div>'+
+   '<div class="fld" data-rpbw="'+p.id+'"'+(multi?'':' hidden')+'><label class="f" for="rpBatch-'+p.id+'">Number of batches <span class="req">*</span></label><select class="inp" id="rpBatch-'+p.id+'" data-rpb="'+p.id+'"'+(bmax<2?" disabled":"")+'>'+ylBatchOptions(bmax,S.batches)+'</select><div class="r63-bhelp">'+ylBatchHelp(S.qty,+S.batches||0,bmax)+'</div></div>'+
+   '<div class="fld" data-rpdw="'+p.id+'"'+(multi?' hidden':'')+'><label class="f" for="rpDay-'+p.id+'">Drop day:</label><select class="inp" id="rpDay-'+p.id+'" data-rpday="'+p.id+'">'+["ASAP","Monday","Wednesday","Thursday","Friday"].map(function(d){return '<option'+(p.day===d?" selected":"")+'>'+d+'</option>'}).join("")+'</select></div></div>'+
+   '<div class="rp-bd" data-rpbd="'+p.id+'" hidden></div>'})()+
+   '<div class="rp-foot"><span class="muted" data-rpppc="'+p.id+'">'+money(p.rec?tplPrice(p.rec,p.qty):p.ppc,3)+' per piece'+(p.rec?' (normal '+esc(p.rec.prod)+' tiers, '+esc(p.rec.postLabel)+')':' (sample)')+'</span><div class="rp-sched" data-rpsched="'+p.id+'"></div><div class="err" data-rperr="'+p.id+'"></div><button class="btn" data-rpadd="'+p.id+'">Approve &amp; Checkout</button></div></div>'}).join("");
   r.innerHTML=h;
   $("#rpq").oninput=function(){rpq=this.value;var pos=this.selectionStart;renderRP();var n=$("#rpq");n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}};
   var get=function(id){return PROOFS.filter(function(p){return p.id===id})[0]};
   $$("[data-rpv]",r).forEach(function(b){b.onclick=function(){demo("View PDF","On the live site this opens the proof PDF for order #"+get(b.getAttribute("data-rpv")).src+" in a new tab. There is no proof viewer in the mockup.")}});
   $$("[data-rpd]",r).forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-rpd");modal("Delete Proof?","<p>This action cannot be undone.</p>",[{label:"Cancel",cls:"btn sec"},{label:"Yes, Delete",cls:"btn",fn:function(){PROOFS=PROOFS.filter(function(p){return p.id!==id});setTimeout(renderRP,10)}}])}});
-  $$("[data-rpdrop]",r).forEach(function(s){s.onchange=function(){var id=s.getAttribute("data-rpdrop");$("[data-rpbw='"+id+"']",r).hidden=s.value!=="multi";var sel=$("[data-rpb='"+id+"']",r),inp=$("[data-rpqty='"+id+"']",r);if(sel)ylBatchFill(sel,parseInt(inp&&inp.value,10)||0,null)}});
-  $$("[data-rpqty]",r).forEach(function(inp){function go(){var id=inp.getAttribute("data-rpqty"),q=parseInt(inp.value,10)||0,sel=$("[data-rpb='"+id+"']",r);if(sel)ylBatchFill(sel,q,null)}inp.addEventListener("input",go);inp.addEventListener("change",go)});
+  $$("[data-rpdrop]",r).forEach(function(s){s.onchange=function(){var id=s.getAttribute("data-rpdrop"),S=rpS(get(id));S.drops=s.value;if(s.value!=="multi"){S.batches="";S.batchDates=[];S._bdUser={}}
+    var multi=s.value==="multi";$("[data-rpbw='"+id+"']",r).hidden=!multi;$("[data-rpdw='"+id+"']",r).hidden=multi;$("[data-rpform='"+id+"']",r).classList.toggle("is-multi",multi);
+    var sel=$("[data-rpb='"+id+"']",r);if(sel)ylBatchFill(sel,S.qty,S);rpBatchDates(r,id)}});
+  $$("[data-rpb]",r).forEach(function(sel){sel.onchange=function(){var id=sel.getAttribute("data-rpb"),S=rpS(get(id));S.batches=sel.value;ylBatchFill(sel,S.qty,S);rpBatchDates(r,id)}});
+  $$("[data-rpday]",r).forEach(function(sel){sel.addEventListener("change",function(){var p=get(sel.getAttribute("data-rpday"));if(p)p.day=sel.value;rpSched(r,p.id)})});
+  $$("[data-rpqty]",r).forEach(function(inp){function go(){var id=inp.getAttribute("data-rpqty"),q=parseInt(inp.value,10)||0,S=rpS(get(id)),sel=$("[data-rpb='"+id+"']",r);S.qty=q;if(sel)ylBatchFill(sel,q,S);rpBatchDates(r,id)}inp.addEventListener("input",go);inp.addEventListener("change",go)});
+  ready.forEach(function(p){rpBatchDates(r,p.id)});
   $$("[data-rpadd]",r).forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-rpadd"),p=get(id),q=parseInt($("[data-rpqty='"+id+"']",r).value,10)||0,dr=$("[data-rpdrop='"+id+"']",r).value,bt=$("[data-rpb='"+id+"']",r).value,e=$("[data-rperr='"+id+"']",r);
-    if(q<p.min){e.textContent="Minimum is "+p.min+" pieces.";return}if(!dr||(dr==="multi"&&!bt)){e.textContent="Please make a selection.";return}if(dr==="multi"&&(+bt>ylBatchMax(q))){e.textContent="Each batch needs at least 200 pieces.";return}e.textContent="";
+    if(q<p.min){e.textContent="Minimum is "+p.min+" pieces.";return}if(!dr||(dr==="multi"&&!bt)){e.textContent="Please make a selection.";return}if(dr==="multi"&&(+bt>ylBatchMax(q))){e.textContent="Each batch needs at least 200 pieces.";return}var RS=rpS(p);if(dr==="multi"&&!RS._bdAck){e.textContent="Please confirm the batch dates (tick the box under the dates).";return}e.textContent="";var dayTxt=dr==="multi"?rpSchedTxt(p):$("[data-rpday='"+id+"']",r).value;
     if(p.rec){var rc=p.rec,ex=[rc.size,rc.paper+" paper",rc.ink+" ink",rc.env,dr==="multi"?bt:"Mail All At Once"].filter(Boolean);
-      var ci={name:rc.prod,img:rc.img,post:rc.postLabel,tpl:"Saved template "+rc.name+" ("+rc.id+")",day:$("[data-rpday='"+id+"']",r).value,list:"New list for this mailing",qty:q,ppc:tplPrice(rc,q),flat:0,oname:p.nick,src:rc.id,extra:ex.join(" · ")};
+      var ci={name:rc.prod,img:rc.img,post:rc.postLabel,tpl:"Saved template "+rc.name+" ("+rc.id+")",day:dayTxt,list:"New list for this mailing",qty:q,ppc:tplPrice(rc,q),flat:0,oname:p.nick,src:rc.id,extra:ex.join(" · ")};
       if(rc.rapid){ci.addons=ex.concat(rtOpts(rc,true));ci.flat=(rc.undel?19:0)+(rc.retList?49:0);ci.lead=(rc.leads||[]).join(", ");ci.qr=rc.qr||"no";ci.qrUrl=rc.qrUrl||"";ci.fonts={fs:rc.font,fc:rc.ink,paper:rc.paper,ef:rc.ef}}
       CART.push(ci)}else
-    CART.push({name:p.prod,img:oget(p.src).img,post:oget(p.src).post+" Postage",tpl:"Rapid Order proof "+p.id,day:$("[data-rpday='"+id+"']",r).value,list:"New list for this mailing",qty:q,ppc:p.ppc,flat:0,oname:p.nick,extra:dr==="multi"?bt:"Mail All At Once"});cartBadge();
+    CART.push({name:p.prod,img:oget(p.src).img,post:oget(p.src).post+" Postage",tpl:"Rapid Order proof "+p.id,day:dayTxt,list:"New list for this mailing",qty:q,ppc:p.ppc,flat:0,oname:p.nick,extra:dr==="multi"?bt:"Mail All At Once"});cartBadge();
     setTimeout(function(){location.hash="#/checkout"},10)}});
 }
 
@@ -6944,7 +6974,7 @@ bp("integrations","Integrations",function(root,arg,Q){var v=Q.v||"",t=Q.tab||"";
   var tb='<div class="bp-mock" style="background:#fff"><span>Section:</span>'+tabs.map(function(x){return '<a class="chip'+(x[0]===t?" on":"")+'" href="#/integrations'+(x[0]?"?tab="+x[0]:"")+'">'+x[1]+'</a>'}).join("")+'<a class="chip" href="#/api-orders">API order history</a></div>';
   var body;
   if(t==="templates")body='<div class="panel" style="padding:26px"><div data-ylib data-ctx="main" data-new="#/custom-template"></div></div>';
-  else if(t==="wallet")body='<div class="panel" style="max-width:860px;padding:0;border:0;background:none;box-shadow:none"><iframe id="wlf" title="Account balance" src="api-builder/?v=r67&embed=proof#/overview/4" style="width:100%;height:1100px;border:0;display:block" scrolling="no"></iframe></div>';
+  else if(t==="wallet")body='<div class="panel" style="max-width:860px;padding:0;border:0;background:none;box-shadow:none"><iframe id="wlf" title="Account balance" src="api-builder/?v=r68&embed=proof#/overview/4" style="width:100%;height:1100px;border:0;display:block" scrolling="no"></iframe></div>';
   else body='<div class="panel" style="max-width:860px"><h3 style="font-size:18px;margin-bottom:4px">API key</h3><p class="muted" style="margin:0 0 12px">Send it in the <code>X-API-Key</code> header on every call. Keep it private, like a password.</p>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="apiK" value="'+KEYM+'" readonly aria-label="API key" style="flex:1;min-width:240px;font-family:ui-monospace,Menlo,monospace"><button class="btn sec" id="apiShow">Show</button><button class="btn" id="apiCopy">Copy</button></div>'+
     '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Mockup, example only. No key is shown. Lost it? <a href="'+lnk("lost-api-key","Lost API Key")+'">Get a new key</a>.</p>'+
@@ -9339,7 +9369,7 @@ var IC={s:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#
 function init(root){
  if(root.getAttribute("data-ready"))return;root.setAttribute("data-ready","1");
  var ctx=root.getAttribute("data-ctx")||"main",bld=root.getAttribute("data-builder")==="1";
- var base=ctx==="main"?"#/":"../?v=r67#/",proof=ctx==="main"?"#/proof/204518":"#/overview/6";
+ var base=ctx==="main"?"#/":"../?v=r68#/",proof=ctx==="main"?"#/proof/204518":"#/overview/6";
  var S={q:"",cat:"All",priv:true,glob:true,sort:"new",view:"grid",sel:""};
  root.innerHTML='<section class="yl-lib"><header class="yll-h"><div><h2>Template Library</h2><p class="yll-sub"><b data-n></b> templates. Copy an ID and send it as <code>template_on_file</code>.</p></div><div class="yll-ctl"><label class="yll-s">'+IC.s+'<input type="search" placeholder="Search name, product or ID" aria-label="Search templates"></label>'+(root.getAttribute("data-new")?'<a class="yll-btn pri" href="'+root.getAttribute("data-new")+'" style="flex:none">+ New template</a>':'')+'<div class="yll-vw" role="group" aria-label="View"><button type="button" data-v="grid" class="on" aria-label="Grid view" title="Grid view">'+IC.g+'</button><button type="button" data-v="list" aria-label="List view" title="List view">'+IC.l+'</button></div></div></header><div class="yll-bar"><div class="yll-pills" role="group" aria-label="Category"></div><div class="yll-tg"><button type="button" class="yll-chip p on" data-t="priv" aria-pressed="true"><i></i>Private</button><button type="button" class="yll-chip g on" data-t="glob" aria-pressed="true"><i></i>Global</button></div><label class="yll-sort">Sort<select aria-label="Sort"><option value="new">Newest</option><option value="name">Name</option><option value="prod">Product</option></select></label></div><div class="yll-detail" hidden></div><div class="yll-body"></div><p class="yll-foot">Sample templates. Your own Unique IDs show up here as you save them.</p></section>';
  var q=function(s){return root.querySelector(s)};
@@ -9510,10 +9540,10 @@ function render(root,arg,q,raw){
    var cz=window.ylCanon?window.ylCanon(p.canon):{k:p.k,p:p.name};
    var n=+(sessionStorage.getItem("ylTplN")||5600)+1;sessionStorage.setItem("ylTplN",n);var id="CT"+n;
    try{var A=JSON.parse(sessionStorage.getItem("ylSavedTpls")||"[]");A.unshift({id:id,n:nm,p:cz.p,s:"Private",img:tplImg(p.tpl),d:new Date().toLocaleDateString("en-US",{month:"short",day:"2-digit",year:"numeric"}),k:cz.k});sessionStorage.setItem("ylSavedTpls",JSON.stringify(A))}catch(e){}
-   var href=emb()?"../api-builder/?v=r67#/my-templates":"#/integrations?tab=templates";
+   var href=emb()?"../api-builder/?v=r68#/my-templates":"#/integrations?tab=templates";
    var sv=root.querySelector("#yai-saved");if(sv)sv.remove();
    sv=document.createElement("div");sv.id="yai-saved";sv.className="yai-ban";sv.style.margin="16px 0 0";
-   sv.innerHTML='<span>Saved. &ldquo;'+esc(nm)+'&rdquo; ('+esc(cz.p)+') was saved to My Templates.</span><a class="yai-btn sm" href="'+(emb()?'../?v=r67#/my-templates':'#/my-templates')+'"'+(emb()?' target="_top"':'')+'>View in My Templates</a>';
+   sv.innerHTML='<span>Saved. &ldquo;'+esc(nm)+'&rdquo; ('+esc(cz.p)+') was saved to My Templates.</span><a class="yai-btn sm" href="'+(emb()?'../?v=r68#/my-templates':'#/my-templates')+'"'+(emb()?' target="_top"':'')+'>View in My Templates</a>';
    root.querySelector(".yai-up").appendChild(sv);sv.style.gridColumn="1/-1";
    btn.disabled=false;btn.textContent="Upload and check";sv.scrollIntoView({block:"center"});
    })();
@@ -9608,8 +9638,8 @@ document.addEventListener("click",function(ev){var b=ev.target.closest&&ev.targe
 if(window.__nh40)return;window.__nh40=1;
 var API=!!document.querySelector(".ylhq-api"),EMB=/[?&]embed=/.test(location.search);
 if(EMB)return;
-var M=API?"../?v=r67#/":"#/";
-var apiHref=API?"#/home":"api-builder/?v=r67#/home";
+var M=API?"../?v=r68#/":"#/";
+var apiHref=API?"#/home":"api-builder/?v=r68#/home";
 var logoEl=document.querySelector(".logo img, .hdr img");var logo=logoEl?logoEl.getAttribute("src"):"";
 function a(h,t,x){return '<a href="'+h+'"'+(x||"")+'>'+t+'</a>'}
 var design='<a href="'+M+'my-templates">My Templates<small>Your saved designs</small></a><a href="'+M+'custom-template">Design a New Mail Piece<small>Letters, postcards, handwritten</small></a><a href="'+M+'design-with-ai">Design it with AI<small>Use our prompts with Grok, ChatGPT or Claude</small></a><a href="'+M+'handwriting-font">Make your handwriting font<small>Your own handwriting for handwritten mail</small></a>';
@@ -9630,14 +9660,14 @@ function mount(){
   kids.forEach(function(k){if(k.matches&&!k.classList.contains("ylhq-api")&&k.tagName==="DIV"&&/Yellow Letter HQ mockup/.test(k.innerText||"")&&k.children.length<8)k.style.display="none"});
   document.body.insertAdjacentHTML("afterbegin",h);
   var cur=/api-builder/.test(location.pathname)?"B":"A";
-  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r67 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r67#/home">Main site</a><a href="../api/?v=r67#/home">API Version A (no builder)</a><a href="../api-builder/?v=r67#/home">API Version B (with builder)</a><a href="../pages/?v=r67">Pages index</a></div></div>');
+  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r68 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r68#/home">Main site</a><a href="../api/?v=r68#/home">API Version A (no builder)</a><a href="../api-builder/?v=r68#/home">API Version B (with builder)</a><a href="../pages/?v=r68">Pages index</a></div></div>');
   document.querySelector("#nhtag > button").onclick=function(){document.getElementById("nhtag").classList.toggle("open")};
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
-  var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup r67</b>";
-  var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r67#/home">API Version A: no builder</a><a href="api-builder/?v=r67#/home">API Version B: with builder</a><h5 id="r44rh">Viewing as</h5><a href="#" id="r44role">API Customer</a>');
+  var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup r68</b>";
+  var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r68#/home">API Version A: no builder</a><a href="api-builder/?v=r68#/home">API Version B: with builder</a><h5 id="r44rh">Viewing as</h5><a href="#" id="r44role">API Customer</a>');
  }
- if(API){var sb=document.getElementById("side");if(sb){var addSide=function(){if(sb.querySelector(".nhside")||!sb.children.length)return;var d=document.createElement("div");d.className="nhside";d.innerHTML='<a href="../?v=r67#/integrations" class="nhs"><span class="ic">&#9881;</span>Integrations</a>';var anchor=sb.querySelector('a[href*="my-templates"]');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(d,anchor);else sb.appendChild(d)};new MutationObserver(addSide).observe(sb,{childList:true,subtree:true});addSide()}}
+ if(API){var sb=document.getElementById("side");if(sb){var addSide=function(){if(sb.querySelector(".nhside")||!sb.children.length)return;var d=document.createElement("div");d.className="nhside";d.innerHTML='<a href="../?v=r68#/integrations" class="nhs"><span class="ic">&#9881;</span>Integrations</a>';var anchor=sb.querySelector('a[href*="my-templates"]');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(d,anchor);else sb.appendChild(d)};new MutationObserver(addSide).observe(sb,{childList:true,subtree:true});addSide()}}
  var nh=document.getElementById("nh");
  nh.addEventListener("click",function(e){var b=e.target.closest(".nhd>.nhb");var all=nh.querySelectorAll(".nhd");
   if(b){var d=b.parentNode,o=d.classList.contains("open");all.forEach(function(x){x.classList.remove("open")});if(!o)d.classList.add("open");b.setAttribute("aria-expanded",!o);return}
@@ -9719,7 +9749,7 @@ setInterval(tick,400);window.addEventListener("hashchange",function(){setTimeout
  st.textContent="script#r44tagjs,script#r44api,script#r44head,script#r44pick{display:none!important}.r44hwt{opacity:.75;border-style:dashed!important;cursor:default!important}.r44hwt .r44pend{display:inline-block;background:#FEF0C7;color:#B54708;border-radius:99px;padding:2px 10px;font:700 12px Montserrat,sans-serif;margin-top:2px}.r44hwt a{font:700 12px Montserrat,sans-serif;color:#262626}";
  document.head.appendChild(st);
  document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#r44role");if(!t)return;e.preventDefault();try{localStorage.setItem("ylhq_role",role==="reg"?"api":"reg")}catch(x){}if(API&&/^#\/(overview|home)/.test(location.hash))location.hash="#/overview/3";location.reload()},true);
- var HWHREF=API?"../?v=r67#/handwriting-font":"#/handwriting-font";
+ var HWHREF=API?"../?v=r68#/handwriting-font":"#/handwriting-font";
  function tick(){
   var rb=document.getElementById("r44role");if(rb){var lab=(role==="reg"?"Regular customer":"API Customer")+" \u21C6";rb.textContent=API?"Viewing as: "+lab:lab}
   [].forEach.call(document.querySelectorAll(".nhm small"),function(s){if(s.textContent==="All templates and IDs")s.textContent="Your saved designs"});
