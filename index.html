@@ -4616,7 +4616,7 @@ function roTileHTML(src){
   var dash="\u2014";
   var size=roSizeOf(src.prod,{size:src.size});
   var paperInk="";
-  if(src.paper||src.ink)paperInk=(src.paper?src.paper+" paper":dash)+(src.ink?" \u00b7 "+src.ink+" ink":"");
+  if(src.paper||src.ink)paperInk=(src.paper?src.paper+" paper"+(src.ink?" \u00b7 ":""):"")+(src.ink?src.ink+" ink":"");
   var piece=esc(src.prod||dash)+'<br><small class="muted">'+esc(size||dash)+'</small>';
   var im=roProofThumb(src);
   var env=src.env&&/^none$/i.test(String(src.env))?"No envelope":src.env;
@@ -4717,7 +4717,7 @@ function rtTile(r){
 }
 /* ---------- Create New Rapid Order Template ---------- */
 var RN=null;
-function rnReset(){RN={branch:"",pk:"",ti:-1,tn:"",cust:"",post:"",fcol:"",fs:"",paper:"",ef:"",name:"",done:{},open:"src",gloss:false,qr:"no",qrUrl:"",eos:false,undel:false,ret:false,leads:[],q:"",err:{}}}
+function rnReset(){RN={branch:"",pk:"",ti:-1,tn:"",cust:"",post:"",fcol:"",fs:"",paper:"",ef:"",name:"",done:{},open:"src",gloss:false,qr:"no",qrUrl:"",eos:false,undel:false,ret:false,leads:[],q:"",ptype:"",pf:"",err:{}}}
 function rnCid(p){return p.scr==="postcards"?"pc:"+p.k:(p.k==="hwnotes"||p.k==="hwcards")?"hw:"+p.k:"lt:"+p.k}
 var RN_PRODS=null;
 function rnProds(){
@@ -4813,11 +4813,20 @@ function rnRow(k,label,L,hex,note,cur,name){
   var P=rnProd(),pl=(P&&OPTFSPLUS[P.cid])||{},col=P?rnCols(P):{plus:[]};
   return '<div class="op-row"><span class="op-l">'+label+note+'</span><div class="opt-sws'+(hex?'':' ft-grid')+'" role="radiogroup" aria-label="'+label+'">'+L.map(function(v){var on=cur===v,plus=k==="paper"&&col.plus.indexOf(v)>-1;
     return '<label class="opt-sw'+(hex?"":" opt-fs opt-ft")+(on?" on":"")+'"><input type="radio" name="'+name+'" data-rnf="'+k+'" value="'+esc(v)+'"'+(on?" checked":"")+'>'+(hex?'<i style="background:'+hex[v]+'"></i><span>'+optFN(v)+(plus?' <small>+1 cent</small>':'')+'</span>':optFTile(v,(k==="fs"&&pl[v])?'<small>+'+Math.round(pl[v]*100)+' cents</small>':(k==="ef"&&OPTEFPRINT[P.cid]&&v==="Print"?'<small>+25 cents</small>':'')))+'</label>'}).join("")+'</div></div>'}
-function rnGridHTML(){var P=rnProd();if(!P)return '<p class="muted rn-empty">Pick a product to see its global templates.</p>';
-  var q=(RN.q||"").toLowerCase().trim(),n=0;
-  var h=P.t.map(function(t,i){if(q&&t.n.toLowerCase().indexOf(q)<0)return "";n++;var on=RN.ti===t.ti&&RN.tn===t.n;
-    return '<button type="button" class="rn-tc'+(on?" on":"")+'" data-rnt="'+i+'" aria-pressed="'+on+'">'+tImg(t.ti,"rn-timg",t.n,' loading="lazy" decoding="async"')+'<span class="rn-tn">'+esc(t.n)+'</span><b class="rn-ck" aria-hidden="true">&#10003;</b></button>'}).join("");
-  return (n?'<div class="rn-tg">'+h+'</div>':'<p class="muted rn-empty">No templates match your search.</p>')+'<p class="muted rn-cnt" style="margin:8px 0 0;font-size:12.5px">'+n+' global template'+(n===1?"":"s")+' for '+esc(P.name)+'</p>'}
+/* r67 (Josh, Dec 10): Step 1 picks a product type first (Postcards, Letters, Handwritten). Handwritten = the real handwritten notes, cards,
+   letters with an actual handwritten envelope, and the actual handwritten postcards. Picking a template sets the exact product (size). */
+var RN_TYPES=[["postcards","Postcards"],["letters","Letters"],["handwritten","Handwritten"]];
+function rnType(p){return (p.g==="handwritten"||/^pc:hw/.test(p.cid))?"handwritten":p.g}
+function rnTypeName(k){var r="";RN_TYPES.forEach(function(x){if(x[0]===k)r=x[1]});return r}
+function rnTypeProds(){return rnProds().filter(function(p){return rnType(p)===RN.ptype})}
+function rnGridHTML(){if(!RN.ptype)return '<p class="muted rn-empty">Pick a product type to see its global templates.</p>';
+  var q=(RN.q||"").toLowerCase().trim(),n=0,h="";
+  rnTypeProds().forEach(function(P){if(RN.pf&&P.cid!==RN.pf)return;
+    var hh=P.t.map(function(t,i){if(q&&t.n.toLowerCase().indexOf(q)<0)return "";n++;var on=RN.pk===P.cid&&RN.ti===t.ti&&RN.tn===t.n;
+      return '<button type="button" class="rn-tc'+(on?" on":"")+'" data-rnt="'+P.cid+'|'+i+'" aria-pressed="'+on+'">'+tImg(t.ti,"rn-timg",t.n,' loading="lazy" decoding="async"')+'<span class="rn-tn">'+esc(t.n)+'</span><b class="rn-ck" aria-hidden="true">&#10003;</b></button>'}).join("");
+    if(hh)h+='<h4 class="rn-pg">'+esc(P.name)+'</h4><div class="rn-tg">'+hh+'</div>'});
+  var what=RN.pf?((rnProds().filter(function(p){return p.cid===RN.pf})[0]||{}).name||""):rnTypeName(RN.ptype).toLowerCase();
+  return (n?'<div class="rn-tgw">'+h+'</div>':'<p class="muted rn-empty">No templates match your search.</p>')+'<p class="muted rn-cnt" style="margin:8px 0 0;font-size:12.5px">'+n+' global template'+(n===1?"":"s")+' for '+esc(what)+'</p>'}
 function rnBody(id){
   var P=rnProd(),h="";
   if(id==="src"){
@@ -4825,9 +4834,10 @@ function rnBody(id){
      +'<button type="button" role="radio" aria-checked="'+(RN.branch==="global")+'" class="rn-b'+(RN.branch==="global"?" on":"")+'" data-rnb="global"><b>Global template</b><small>Available to everyone. You choose the postage, font, colors and options.</small></button>'
      +'<button type="button" role="radio" aria-checked="'+(RN.branch==="custom")+'" class="rn-b'+(RN.branch==="custom"?" on":"")+'" data-rnb="custom"><b>One of my approved custom templates</b><small>Used as it is. Only designs with an approved proof can be picked.</small></button></div>';
     if(RN.branch==="global"){
-      var grp={letters:"Letters",handwritten:"Real handwritten",postcards:"Postcards"},seen={},opts='<option value="">Choose a product</option>';
-      rnProds().forEach(function(p){if(!seen[p.g]){seen[p.g]=1;opts+=(opts.indexOf("<optgroup")>-1?'</optgroup>':'')+'<optgroup label="'+grp[p.g]+'">'}opts+='<option value="'+p.cid+'"'+(RN.pk===p.cid?" selected":"")+'>'+esc(p.name)+'</option>'});opts+='</optgroup>';
-      h+='<div class="rn-pick"><div class="fld"><label class="f" for="rnProd">Product</label><select class="inp" id="rnProd">'+opts+'</select></div>'
+      var opts='<option value="">Choose a product type</option>'+RN_TYPES.map(function(x){return '<option value="'+x[0]+'"'+(RN.ptype===x[0]?" selected":"")+'>'+x[1]+'</option>'}).join("");
+      var sz=RN.ptype?'<option value="">All '+rnTypeName(RN.ptype).toLowerCase()+'</option>'+rnTypeProds().map(function(p){return '<option value="'+p.cid+'"'+(RN.pf===p.cid?" selected":"")+'>'+esc((window.__ylRenMap||{})[p.name]||p.name)+'</option>'}).join(""):'<option value="">Pick a product type first</option>';
+      h+='<div class="rn-pick rn-pick3"><div class="fld"><label class="f" for="rnType">Product type</label><select class="inp" id="rnType">'+opts+'</select></div>'
+       +'<div class="fld"><label class="f" for="rnPf">Size / product <span class="muted" style="font-weight:600">optional</span></label><select class="inp" id="rnPf"'+(RN.ptype?"":" disabled")+'>'+sz+'</select></div>'
        +'<div class="fld"><label class="f" for="rnQ">Search templates</label><input class="inp" id="rnQ" type="search" placeholder="Search by template name" value="'+esc(RN.q)+'" autocomplete="off"></div></div>'
        +'<div id="rnGrid">'+rnGridHTML()+'</div>';
     }else if(RN.branch==="custom"){
@@ -4882,7 +4892,9 @@ function rnWireBodies(){
   if(q){r48QrWire("rn",RN,null,null);if(typeof listOptsWire==="function")listOptsWire($("#rnS-more"),"rn",RN);try{if(window.__r45lead)window.__r45lead()}catch(e){}}
 }
 function rnRefreshBody(id){var b=$("#rnB-"+id);if(b){b.innerHTML=rnBody(id);rnWireBodies()}}
-function rnPickTemplate(i){var P=rnProd();if(!P)return;var t=P.t[i];RN.ti=t.ti;RN.tn=t.n;if(!RN.name||RN.name===RN._auto)RN.name=RN._auto=t.n;
+function rnPickTemplate(key){var a=String(key).split("|"),cid=a[0],i=+a[1];
+  if(cid!==RN.pk){var q=RN.q;rnSetProduct(cid);RN.q=q}
+  var P=rnProd();if(!P)return;var t=P.t[i];if(!t)return;RN.ti=t.ti;RN.tn=t.n;if(!RN.name||RN.name===RN._auto)RN.name=RN._auto=t.n;
   var g=$("#rnGrid");if(g)g.innerHTML=rnGridHTML();rnAdvance("src");rnRefreshBody("save");rnSum()}
 function rnSetProduct(cid){
   RN.pk=cid;RN.ti=-1;RN.tn="";RN.q="";RN.done={};var P=rnProd();if(P)rnDefaults(P);
@@ -4922,7 +4934,7 @@ function rnSync(){
       else rnShowStep(id2);
       return}
     var b=t.closest("[data-rnb]");if(b){var br=b.getAttribute("data-rnb");if(RN.branch!==br){RN.branch=br;RN.done={};RN.cust="";RN.ti=-1;RN.tn="";RN.pk="";RN.open="src";rnRender()}return}
-    var tc=t.closest("[data-rnt]");if(tc){rnPickTemplate(+tc.getAttribute("data-rnt"));return}
+    var tc=t.closest("[data-rnt]");if(tc){rnPickTemplate(tc.getAttribute("data-rnt"));return}
     var cc=t.closest("[data-rnc]");if(cc){RN.cust=cc.getAttribute("data-rnc");var oc=TPLREC[RN.cust];if(oc&&(!RN.name||RN.name===RN._auto))RN.name=RN._auto=oc.name+" (Rapid Order)";rnRefreshBody("src");rnRefreshBody("review");rnAdvance("src");rnRefreshBody("save");rnSum();return}
     var ps=t.closest("[data-rnps]");if(ps){RN.post=ps.getAttribute("data-rnps");rnRefreshBody("post");rnAdvance("post");return}
     var nx=t.closest("[data-rnnext]");if(nx){var s=nx.getAttribute("data-rnnext");
@@ -4938,7 +4950,8 @@ function rnSync(){
   });
   document.addEventListener("change",function(e){
     var t=e.target;if(!t||!RN||!t.closest||!t.closest("#rCreate"))return;
-    if(t.id==="rnProd"){rnSetProduct(t.value);var g=$("#rnGrid");if(g)g.innerHTML=rnGridHTML();return}
+    if(t.id==="rnType"){RN.ptype=t.value;RN.pf="";var cur=rnProd();if(RN.pk&&!(cur&&rnType(cur)===RN.ptype)){rnSetProduct("");RN.pk=""}rnRefreshBody("src");rnSum();var ty=$("#rnType");if(ty)ty.focus();return}
+    if(t.id==="rnPf"){RN.pf=t.value;var g=$("#rnGrid");if(g)g.innerHTML=rnGridHTML();return}
     if(t.id==="rnGlossOn"){RN.gloss=t.checked;rnSum();return}
     if(t.id==="rnEosOn"){RN.eos=t.checked;var b=$("#eosx-rn");if(b)b.hidden=!t.checked;rnSum();return}
     if(t.id==="rnUndelOn"){RN.undel=t.checked;rnSum();return}
@@ -8968,7 +8981,7 @@ a.snlk{display:block;margin:2px 0 4px!important}
 }
 </style>
 <script>(function(){function f(){document.querySelectorAll(".lt-colsub").forEach(function(e){var h=/^Pick (a|an|your) /i.test(e.textContent.trim());if(e.hidden!==h)e.hidden=h})}setInterval(f,700);document.addEventListener("click",function(){setTimeout(f,50)})})()</script>
-<script>(function(){var MAP={"Letter with A6 Envelope (Invitation)":"Letter with Invitation Envelope","Digital Greeting Cards & Folded Notes":"Printed Greeting Cards & Folded Notes","Digital Greeting Cards":"Printed Greeting Cards","Real Handwritten Cards":"Real Handwritten Cards","Handwritten A6 Envelope":"Handwritten Invitation Envelope","Actual Handwritten #6 Envelope":"Actual Handwritten Invitation Envelope"};
+<script>(function(){var MAP=window.__ylRenMap={"Letter with A6 Envelope (Invitation)":"Letter with Invitation Envelope","Digital Greeting Cards & Folded Notes":"Printed Greeting Cards & Folded Notes","Digital Greeting Cards":"Printed Greeting Cards","Real Handwritten Cards":"Real Handwritten Cards","Handwritten A6 Envelope":"Handwritten Invitation Envelope","Actual Handwritten #6 Envelope":"Actual Handwritten Invitation Envelope"};
 function ren(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode&&n.parentNode.nodeName;return /^(SCRIPT|STYLE|OPTION|TEXTAREA)$/.test(p)?3:1}}),n,L=[];while(n=w.nextNode()){var t=n.nodeValue.trim();if(MAP[t]&&MAP[t]!==t)L.push([n,t])}L.forEach(function(x){x[0].nodeValue=x[0].nodeValue.replace(x[1],MAP[x[1]])});(function(){var SUB=[["Please choose Greeting Card or Folded Note to see templates and continue.","Choose Greeting Card or Folded Note to see cards and continue."],["Templates change with the style you pick.","Cards change with the style you pick."]];var w3=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),z;while(z=w3.nextNode()){SUB.forEach(function(t){if(z.nodeValue.indexOf(t[0])>-1)z.nodeValue=z.nodeValue.replace(t[0],t[1])})}})();(function(){var w2=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),q;while(q=w2.nextNode()){if(q.nodeValue.indexOf("Past Templates")>-1&&!/^(SCRIPT|STYLE|OPTION)$/.test(q.parentNode.nodeName))q.nodeValue=q.nodeValue.replace(/Past Templates/g,(q.parentNode.closest&&q.parentNode.closest("#pcCfg,#pcDesign,#tplField"))&&/^#\/postcards/.test(location.hash)?"Past Designs":"Past Letters")}})()
  var pdg=document.querySelector("#pcDesign .tg-grid");if(pdg&&!pdg.classList.contains("lt-rail-track")&&window.ltWrapRail){window.ltWrapRail(pdg,"designs")}
  var pl=document.querySelector("#pcDesign label.f");if(pl){pl.childNodes.forEach(function(c){if(c.nodeType===3&&/^\s*Templates/.test(c.nodeValue))c.nodeValue=c.nodeValue.replace("Templates","Postcard designs")})}
@@ -9959,6 +9972,11 @@ select.inp,select.sp-sel,select.dd-sel{
 .r50-sw input:checked ~ .r50-sw-track{background:#111}
 .r50-sw input:checked ~ .r50-sw-track::after{transform:translateX(20px)}
 #rCreate .err:empty{display:none}
+.rn-tgw{max-height:520px;overflow:auto;padding:0 8px 8px;border:1px solid var(--line,#eee6c9);border-radius:12px;background:#faf9f4}
+.rn-tgw .rn-tg{max-height:none;overflow:visible;border:0;border-radius:0;background:none;padding:4px 0}
+.rn-pg{position:sticky;top:0;z-index:2;margin:0;padding:10px 2px 6px;background:#faf9f4;font:700 13px/1.3 Montserrat,sans-serif;color:#222}
+.rn-pick3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media (max-width:700px){.rn-pick3{grid-template-columns:1fr!important}}
 @media (max-width:900px){.rn-tg{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:640px){
   .rn-bs,.rn-pick{grid-template-columns:1fr}
