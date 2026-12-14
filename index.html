@@ -8048,12 +8048,13 @@ var ylsO=ffBar;ffBar=function(k){ylsO.apply(this,arguments);try{ylStepLabels(k)}
 
 
 /* round 33: Design a New Mail Piece = the shop order flow in design mode (body.dm). */
-var YLDM=0;
+/* r76 Josh: design mode survives a page reload (and the login detour), so Create a Mail Piece never falls back to the order flow with Postage, Your list and Mail dates */
+var YLDM=(function(){try{return sessionStorage.getItem("ylDM")==="1"&&/^#\/?(letters|postcards)(\/|\?|$)/.test(location.hash)?1:0}catch(e){return 0}})();
 (function(){
   var _r0=route;
-  route=function(){var h=location.hash;if(/^#\/?custom-template/.test(h))YLDM=1;else if(!/^#\/?(letters|postcards)(\/|\?|$)/.test(h))YLDM=0;document.body.classList.toggle("dm",!!YLDM);var _tm=/\/hw[a-z0-9]*\?/.test(h)?null:/[?&]tpl=([^&]*)/.exec(h);var _rv=_r0.apply(this,arguments);if(_tm){var _tn=decodeURIComponent(_tm[1]).toLowerCase();var _tries=0,_ti=setInterval(function(){_tries++;var bx=[].slice.call(document.querySelectorAll(".scr.on #tplField .image-box,.scr.on #pcDesign .image-box")).filter(function(x){return !/Custom|Library|Past/i.test(x.innerText)});if(bx.length){clearInterval(_ti);var w=_tn.replace(/[^a-z0-9 ]/g," ").split(" ").filter(function(x){return x.length>3&&x!=="letter"&&x!=="postcard"&&x!=="copy"});var hit=bx.filter(function(x){var t=x.innerText.toLowerCase();return w.length&&w.every(function(y){return t.indexOf(y)>-1})})[0]||null;if(hit){var sl=hit.querySelector(".tg-sel")||hit;sl.click();var ff=document.getElementById("tplField")||document.getElementById("pcDesign");if(ff)ff.scrollIntoView({block:"center"})}}else if(_tries>25)clearInterval(_ti)},250)}return _rv};
+  route=function(){var h=location.hash;if(/^#\/?custom-template/.test(h))YLDM=1;else if(!/^#\/?(letters|postcards|login|register)(\/|\?|$)/.test(h))YLDM=0;try{sessionStorage.setItem("ylDM",YLDM?"1":"0")}catch(e){}document.body.classList.toggle("dm",!!YLDM);var _tm=/\/hw[a-z0-9]*\?/.test(h)?null:/[?&]tpl=([^&]*)/.exec(h);var _rv=_r0.apply(this,arguments);if(_tm){var _tn=decodeURIComponent(_tm[1]).toLowerCase();var _tries=0,_ti=setInterval(function(){_tries++;var bx=[].slice.call(document.querySelectorAll(".scr.on #tplField .image-box,.scr.on #pcDesign .image-box")).filter(function(x){return !/Custom|Library|Past/i.test(x.innerText)});if(bx.length){clearInterval(_ti);var w=_tn.replace(/[^a-z0-9 ]/g," ").split(" ").filter(function(x){return x.length>3&&x!=="letter"&&x!=="postcard"&&x!=="copy"});var hit=bx.filter(function(x){var t=x.innerText.toLowerCase();return w.length&&w.every(function(y){return t.indexOf(y)>-1})})[0]||null;if(hit){var sl=hit.querySelector(".tg-sel")||hit;sl.click();var ff=document.getElementById("tplField")||document.getElementById("pcDesign");if(ff)ff.scrollIntoView({block:"center"})}}else if(_tries>25)clearInterval(_ti)},250)}return _rv};
   window.removeEventListener("hashchange",_r0);window.addEventListener("hashchange",route);
-  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("#nav a,#drawer a,.hdr a,footer a");if(a&&!/custom-template/.test(a.getAttribute("href")||""))YLDM=0},true);
+  document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("#nav a,#drawer a,.hdr a,footer a");if(a&&!/custom-template/.test(a.getAttribute("href")||"")){YLDM=0;try{sessionStorage.setItem("ylDM","0")}catch(e){}}},true);
 })();
 var renderCTold=renderCT;
 renderCT=function(){
@@ -9774,7 +9775,7 @@ function mount(){
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   /* r71: the revision shows on the Pages pill and as the first line of its menu, from one constant (the "Mockup rNN" text below is bumped each round) */
-  window.YL_REV=window.YL_REV||"Mockup r75".replace("Mockup ","");
+  window.YL_REV=window.YL_REV||"Mockup r76".replace("Mockup ","");
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup "+YL_REV+"</b>";
   var pb=document.getElementById("pmBtn");if(pb)pb.innerHTML='Pages <span class="pm-revtag">· '+YL_REV+'</span> &#9662;';
   var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r74#/home">API Version A: no builder</a><a href="api-builder/?v=r74#/home">API Version B: with builder</a><h5 id="r44rh">Viewing as</h5><a href="#" id="r44role">API Customer</a>');
