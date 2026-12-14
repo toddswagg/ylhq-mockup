@@ -708,6 +708,8 @@ body.on-home .mocktag .hb-btn{display:block}
 .rp-mode{grid-column:1/-1;margin-bottom:8px}.rp-foot [data-rpppc]{flex:0 1 auto}.rp-foot .rp-sched{flex:1 1 300px;min-width:0}.rp-mode[hidden]{display:none}.rp-mode .yl-bmode{margin-top:0;grid-template-columns:1fr 1fr}.rp-mode .yl-bmode-h{grid-column:1/-1}
 @media(max-width:700px){.rp-mode .yl-bmode{grid-template-columns:1fr}}
 .yl-bmode-h{font-weight:700;font-size:14px;color:var(--ink)}
+.r63-bmodeslot{margin-bottom:12px}.r63-bmodeslot .yl-bmode{margin-top:0}
+.help.r63-bnote{background:#fff7e0;border:1px solid #f0d27a;border-radius:8px;padding:8px 10px;color:#262626}
 .yl-bm{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border:1.5px solid #d9d9d9;border-radius:10px;background:#fff;cursor:pointer;line-height:1.3}
 .yl-bm input{margin:3px 0 0;flex:none;accent-color:#111;width:16px;height:16px}
 .yl-bm b{display:block;font-size:14px;color:var(--ink)}
@@ -5386,7 +5388,11 @@ function ylListQty(pfx,st){
 var YL_DROP_CAP=12;
 function ylFull(st){return !!(st&&st.drops==="multi"&&st.bmode==="full")}
 function ylDropMult(st){return ylFull(st)&&+st.batches>=2?+st.batches:1}
-function ylBatchMax(qty,st){if(ylFull(st))return (+qty||0)>0?YL_DROP_CAP:0;var m=Math.floor((+qty||0)/YL_BATCH_MIN);if(m<0)m=0;return Math.min(YL_DROP_CAP,m)}
+/* r77 (Josh, Dec 14): Full list every drop allows 2..cap whenever the list has 200+ pieces (every drop mails all of it); Split only counts with 200+ per batch.
+   "1 batch (mail all at once)" is always in the list and switches Mail batches to Mail All At Once. The mode is chosen first, then the count. */
+function ylBatchMax(qty,st){qty=+qty||0;if(ylFull(st))return qty>0&&qty<YL_BATCH_MIN?1:YL_DROP_CAP;return Math.max(1,Math.min(YL_DROP_CAP,Math.floor(qty/YL_BATCH_MIN)))}
+function ylHasMode(key){return !!key&&key!=="pf"}
+function ylBatchUIMax(qty,st,key){return (ylHasMode(key)&&st&&st.drops==="multi"&&!st.bmode)?1:ylBatchMax(qty,st)}
 function ylBatchPcs(qty,n,st){qty=+qty||0;n=Math.max(1,+n||1);if(ylFull(st)){var o=[];for(var i=0;i<n;i++)o.push(qty);return o}return ylBatchSplit(qty,n)}
 function ylQtyLbl(st,qty,unit){qty=+qty||0;var m=ylDropMult(st),f=function(x){return x.toLocaleString("en-US")};return m>1?f(qty*m)+" "+unit+" ("+f(qty)+" × "+m+" drops)":f(qty)+" "+unit}
 function ylMailPlan(st,qty){if(!st||st.drops!=="multi"||!(+st.batches>=2))return "";var n=+st.batches,f=function(x){return (+x||0).toLocaleString("en-US")};if(ylFull(st))return "Full list on every drop: "+f(qty)+" × "+n+" drops = "+f(qty*n)+" pieces";var p=ylBatchSplit(qty,n);return "List split across "+n+" drops: "+f(p[0])+(p[0]!==p[n-1]?"–"+f(p[n-1]):"")+" pieces each, "+f(qty)+" in total"}
@@ -5394,7 +5400,7 @@ function ylModeHTML(key,st,qty){
   if(!key||key==="pf")return "";
   qty=+qty||0;var n=+st.batches||0,f=function(x){return x.toLocaleString("en-US")},q=f(qty);
   var sp=ylBatchSplit(qty,n>=2?n:2);
-  var sSub=qty>0?(n>=2?"Each drop mails part of the list ("+f(sp[0])+(sp[0]!==sp[sp.length-1]?"–"+f(sp[sp.length-1]):"")+" each, "+q+" in total)":"Each drop mails part of the list"):"Each drop mails part of the list";
+  var sSub=qty>0?(n>=2&&sp[0]>=YL_BATCH_MIN?"Each drop mails part of the list ("+f(sp[0])+(sp[0]!==sp[sp.length-1]?"–"+f(sp[sp.length-1]):"")+" each, "+q+" in total)":"Each drop mails part of the list"):"Each drop mails part of the list";
   var fSub=qty>0?(n>=2?"Each drop mails all "+q+" ("+f(qty*n)+" pieces in total)":"Each drop mails all "+q+" pieces"):"Each drop mails your whole list";
   var nm="ylbm-"+key.replace(/[^a-zA-Z0-9_-]/g,"_");
   var o=function(v,t,sub){return '<label class="yl-bm'+(st.bmode===v?' on':'')+'"><input type="radio" name="'+nm+'" value="'+v+'" data-ylmode="'+key+'"'+(st.bmode===v?' checked':'')+'><span><b>'+t+'</b><small>'+sub+'</small></span></label>'};
@@ -5402,42 +5408,50 @@ function ylModeHTML(key,st,qty){
 }
 function ylBatchSplit(qty,n){n=Math.max(1,+n||1);qty=+qty||0;var b=Math.floor(qty/n),e=qty%n,o=[],i=0;for(;i<n;i++)o.push(b+(i<e?1:0));return o}
 function ylBatchOptions(max,selected){
-  var h='<option value="">Please make a selection</option>',n;
+  var h='<option value="">Please make a selection</option><option value="1">1 batch (mail all at once)</option>',n;
   if(max>=2){for(n=2;n<=max;n++)h+='<option value="'+n+'"'+(+selected===n?" selected":"")+'>'+n+' Batches</option>'}
   return h;
 }
-function ylBatchHelp(qty,n,max,st){
-  var t='<p class="help r63-bmin">Minimum 200 pieces per batch.</p>';
-  qty=+qty||0;n=+n||0;max=+max||0;
-  if(ylFull(st)){if(!(qty>0))return '<p class="help">Upload your list to see your total.</p>';var fq=qty.toLocaleString("en-US");return '<p class="help">Up to '+max+' drops. Each drop mails your full list of '+fq+' pieces.'+(n>=2?' '+n+' drops = <b>'+(qty*n).toLocaleString("en-US")+' pieces in total</b>.':'')+'</p>'}
+function ylBatchHelp(qty,n,max,st,key){
+  var t='<p class="help r63-bmin">Minimum 200 pieces per batch.</p>',nt=function(x){return '<p class="help r63-bnote">'+x+'</p>'};
+  qty=+qty||0;n=+n||0;max=+max||0;var q=qty.toLocaleString("en-US");
+  if(ylHasMode(key)&&st&&!st.bmode)return '<p class="help">Choose what each drop mails first. Then pick the number of batches, or 1 batch to mail everything on one date.</p>';
+  if(ylFull(st)){if(!(qty>0))return '<p class="help">Upload your list to see your total.</p>';if(max<2)return nt('Each drop needs at least 200 pieces. With '+q+' pieces, choose 1 batch (mail all at once).');return '<p class="help">Up to '+max+' drops. Each drop mails your full list of '+q+' pieces.'+(n>=2?' '+n+' drops = <b>'+(qty*n).toLocaleString("en-US")+' pieces in total</b>.':'')+'</p>'}
   if(!(qty>0))return t+'<p class="help">Upload your list to see how many batches you can have.</p>';
-  var q=qty.toLocaleString("en-US");
-  if(max<2)return t+'<p class="help">With '+q+' pieces, you need at least 400 pieces for 2 batches.</p>';
+  if(max<2)return nt(q+' pieces is too few to split. '+(ylHasMode(key)&&qty>=YL_BATCH_MIN?'Choose Full list every drop, or Mail All At Once.':'Choose 1 batch (mail all at once).'));
   var extra="With "+q+" pieces, you can have up to "+max+" batches.";
   if(n>=2){var p=ylBatchSplit(qty,n);extra+=" Each batch will be "+p[0].toLocaleString("en-US")+(p[0]!==p[p.length-1]?("–"+p[p.length-1].toLocaleString("en-US")):"")+" pieces."}
   return t+'<p class="help">'+extra+"</p>";
 }
 function ylBatchFill(sel,qty,st){
   if(!sel)return;
-  var max=ylBatchMax(qty,st);
-  if(st&&+st.batches>max)st.batches=max>=2?max:"";
+  var _mk=sel.getAttribute("data-ylkey")||sel.id.replace(/Batch$/,"");
+  var max=ylBatchUIMax(qty,st,_mk);
+  if(st&&+st.batches>max)st.batches="";
   var cur=st?st.batches:sel.value;
   sel.innerHTML=ylBatchOptions(max,cur);
-  sel.disabled=max<2;
+  sel.disabled=false;
   var box=sel.parentNode,slot=box?box.querySelector(".r63-bhelp"):null;
-  if(box){if(!slot){slot=document.createElement("div");slot.className="r63-bhelp";box.appendChild(slot)}var _mk=sel.getAttribute("data-ylkey")||sel.id.replace(/Batch$/,""),_mb=sel.getAttribute("data-ylmodebox"),_mbe=_mb?document.querySelector(_mb):null;slot.innerHTML=ylBatchHelp(qty,+sel.value||0,max,st)+(st&&!_mbe?ylModeHTML(_mk,st,qty):"");if(_mbe&&st)_mbe.innerHTML=ylModeHTML(_mk,st,qty)}
+  if(box){if(!slot){slot=document.createElement("div");slot.className="r63-bhelp";box.appendChild(slot)}var _mb=sel.getAttribute("data-ylmodebox"),_mbe=_mb?document.querySelector(_mb):null;slot.innerHTML=ylBatchHelp(qty,+sel.value||0,max,st,_mk);
+    if(st&&_mbe)_mbe.innerHTML=ylModeHTML(_mk,st,qty);
+    else if(st){var mh=ylModeHTML(_mk,st,qty),ms=box.querySelector(".r63-bmodeslot");if(!ms&&mh){ms=document.createElement("div");ms.className="r63-bmodeslot";box.insertBefore(ms,box.querySelector("label.f")||box.firstChild)}if(ms)ms.innerHTML=mh}}
 }
+/* r78: "1 batch (mail all at once)" in any Number of batches list = Mail All At Once (same dates, price and cart data). */
+document.addEventListener("change",function(e){var s=e.target;if(!s||s.tagName!=="SELECT"||s.value!=="1")return;var d=null,st=null;
+  if(s.id==="ltBatch"){d=document.getElementById("ldrops");st=typeof LS!=="undefined"?LS:null}else if(s.id==="pcBatch"){d=document.getElementById("drops");st=typeof PS!=="undefined"?PS:null}else if(s.id==="pfBatch"){d=document.getElementById("pfDrops");st=typeof PF!=="undefined"?PF:null}else if(s.hasAttribute("data-rpb"))d=document.querySelector("[data-rpdrop='"+s.getAttribute("data-rpb")+"']");
+  if(!d)return;e.stopImmediatePropagation();e.stopPropagation();s.value="";if(st){st.batches="";st.bmode=""}d.value="all";d.dispatchEvent(new Event("change",{bubbles:true}))},true);
 function ylBatchSync(st){
   if(!st)return;
   var pfx=st===LS?"lt":(typeof PS!=="undefined"&&st===PS)?"pc":(typeof PF!=="undefined"&&st===PF)?"pf":(typeof RO!=="undefined"&&st===RO)?"ro":"";
   if(!pfx)return;
-  if(+st.batches>ylBatchMax(st.qty,st))st.batches=ylBatchMax(st.qty,st)>=2?ylBatchMax(st.qty,st):"";
+  if(+st.batches>ylBatchUIMax(st.qty,st,pfx))st.batches="";
   ylBatchFill(document.getElementById(pfx+"Batch"),st.qty,st);
 }
 function schedBatchHTML(pfx,st){
-  var qty=ylListQty(pfx,st),max=ylBatchMax(qty,st);
-  if(st&&+st.batches>max)st.batches=max>=2?max:"";
-  return '<div class="fld" id="'+pfx+'BatchF"'+(st.drops==="multi"?'':' hidden')+'><label class="f" for="'+pfx+'Batch">Number of batches <span class="req req-pill">Required*</span></label><select class="inp" id="'+pfx+'Batch"'+(max<2?" disabled":"")+'>'+ylBatchOptions(max,st.batches)+'</select><div class="r63-bhelp">'+ylBatchHelp(qty,+st.batches||0,max,st)+ylModeHTML(pfx,st,qty)+'</div></div>';
+  var qty=ylListQty(pfx,st),max=ylBatchUIMax(qty,st,pfx);
+  if(st&&+st.batches>max)st.batches="";
+  var mh=ylModeHTML(pfx,st,qty);
+  return '<div class="fld" id="'+pfx+'BatchF"'+(st.drops==="multi"?'':' hidden')+'>'+(mh?'<div class="r63-bmodeslot">'+mh+'</div>':'')+'<label class="f" for="'+pfx+'Batch">Number of batches <span class="req req-pill">Required*</span></label><select class="inp" id="'+pfx+'Batch">'+ylBatchOptions(max,st.batches)+'</select><div class="r63-bhelp">'+ylBatchHelp(qty,+st.batches||0,max,st,pfx)+'</div></div>';
 }
 function ylDaySel(pfx){return $(pfx==="pc"?"#day":pfx==="lt"?"#lday":pfx==="ro"?"#roDay":pfx==="pf"?"#pfDay":"#none")}
 function ylCal(pfx,st,box,vy,vm){var rule=ylRuleFor(pfx),now=ylNowPT(),df=ylDefaults(rule),sel=st.start,first=ylD(vy,vm,1),startW=first.getUTCDay(),dim=new Date(Date.UTC(vy,vm,0)).getUTCDate(),minM=df.asap?df.asap.getUTCFullYear()*12+df.asap.getUTCMonth():0,curM=vy*12+vm-1;
@@ -6412,9 +6426,9 @@ function renderRP(){
   if(!PROOFS.filter(function(p){return p.ready}).length)h+='<div class="empty"><b style="color:var(--ink)">No proof PDFs found for your user yet.</b></div>';
   else if(!ready.length)h+='<div class="empty">No proofs match your search.</div>';
   h+=ready.map(function(p){return '<div class="rp-card" data-pid="'+p.id+'"><div class="rp-top"><div class="kv">'+(p.rec?'<b>Source:</b><span>Saved template '+esc(p.rec.id)+'</span>':'<b>Order ID:</b><span>#'+p.src+'</span>')+'<b>Nickname:</b><span>'+esc(p.nick)+'</span><b>Created:</b><span>'+p.created+'</span><b>Product:</b><span>'+esc(p.prod)+'</span></div><div class="rp-acts"><button class="btn sm sec" data-rpv="'+p.id+'">View PDF</button><button class="btn sm sec rp-del" data-rpd="'+p.id+'">Delete</button></div></div>'+
-   (function(){var S=rpS(p),multi=S.drops==="multi",bmax=ylBatchMax(S.qty,S);return '<div class="rp-form r68-form'+(multi?' is-multi':'')+'" data-rpform="'+p.id+'"><div class="fld"><label class="f" for="rpQty-'+p.id+'">Qty <span class="muted">(min '+p.min+')</span></label><input class="inp" id="rpQty-'+p.id+'" type="number" min="'+p.min+'" value="'+S.qty+'" data-rpqty="'+p.id+'"></div>'+
+   (function(){var S=rpS(p),multi=S.drops==="multi",bmax=ylBatchUIMax(S.qty,S,"rp:"+p.id);return '<div class="rp-form r68-form'+(multi?' is-multi':'')+'" data-rpform="'+p.id+'"><div class="fld"><label class="f" for="rpQty-'+p.id+'">Qty <span class="muted">(min '+p.min+')</span></label><input class="inp" id="rpQty-'+p.id+'" type="number" min="'+p.min+'" value="'+S.qty+'" data-rpqty="'+p.id+'"></div>'+
    '<div class="fld"><label class="f" for="rpDrop-'+p.id+'">Send as <span class="req">*</span></label><select class="inp" id="rpDrop-'+p.id+'" data-rpdrop="'+p.id+'"><option value="">Please make a selection</option><option value="all"'+(S.drops==="all"?" selected":"")+'>Mail All At Once</option><option value="multi"'+(multi?" selected":"")+'>Multiple Mail Drops</option></select></div>'+
-   '<div class="fld" data-rpbw="'+p.id+'"'+(multi?'':' hidden')+'><label class="f" for="rpBatch-'+p.id+'">Number of batches <span class="req">*</span></label><select class="inp" id="rpBatch-'+p.id+'" data-rpb="'+p.id+'" data-ylkey="rp:'+p.id+'" data-ylmodebox="[data-rpmode=\''+p.id+'\']"'+(bmax<2?" disabled":"")+'>'+ylBatchOptions(bmax,S.batches)+'</select><div class="r63-bhelp">'+ylBatchHelp(S.qty,+S.batches||0,bmax,S)+'</div></div>'+
+   '<div class="fld" data-rpbw="'+p.id+'"'+(multi?'':' hidden')+'><label class="f" for="rpBatch-'+p.id+'">Number of batches <span class="req">*</span></label><select class="inp" id="rpBatch-'+p.id+'" data-rpb="'+p.id+'" data-ylkey="rp:'+p.id+'" data-ylmodebox="[data-rpmode=\''+p.id+'\']">'+ylBatchOptions(bmax,S.batches)+'</select><div class="r63-bhelp">'+ylBatchHelp(S.qty,+S.batches||0,bmax,S,"rp:"+p.id)+'</div></div>'+
    '<div class="fld" data-rpdw="'+p.id+'"'+(multi?' hidden':'')+'><label class="f" for="rpDay-'+p.id+'">Drop day:</label><select class="inp" id="rpDay-'+p.id+'" data-rpday="'+p.id+'">'+["ASAP","Monday","Wednesday","Thursday","Friday"].map(function(d){return '<option'+(p.day===d?" selected":"")+'>'+d+'</option>'}).join("")+'</select></div><div class="rp-mode" data-rpmode="'+p.id+'"'+(multi?'':' hidden')+'>'+(multi?ylModeHTML("rp:"+p.id,S,S.qty):'')+'</div></div>'+
    '<div class="rp-bd" data-rpbd="'+p.id+'" hidden></div>'})()+
    '<div class="rp-foot"><span class="muted" data-rpppc="'+p.id+'">'+money(p.rec?tplPrice(p.rec,p.qty):p.ppc,3)+' per piece'+(p.rec?' (normal '+esc(p.rec.prod)+' tiers, '+esc(p.rec.postLabel)+')':' (sample)')+'</span><div class="rp-sched" data-rpsched="'+p.id+'"></div><div class="err" data-rperr="'+p.id+'"></div><button class="btn" data-rpadd="'+p.id+'">Approve &amp; Checkout</button></div></div>'}).join("");
@@ -9775,7 +9789,7 @@ function mount(){
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   /* r71: the revision shows on the Pages pill and as the first line of its menu, from one constant (the "Mockup rNN" text below is bumped each round) */
-  window.YL_REV=window.YL_REV||"Mockup r77".replace("Mockup ","");
+  window.YL_REV=window.YL_REV||"Mockup r78".replace("Mockup ","");
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup "+YL_REV+"</b>";
   var pb=document.getElementById("pmBtn");if(pb)pb.innerHTML='Pages <span class="pm-revtag">· '+YL_REV+'</span> &#9662;';
   var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r74#/home">API Version A: no builder</a><a href="api-builder/?v=r74#/home">API Version B: with builder</a><h5 id="r44rh">Viewing as</h5><a href="#" id="r44role">API Customer</a>');
