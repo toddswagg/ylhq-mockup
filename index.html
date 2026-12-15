@@ -3143,8 +3143,12 @@ function route(){
   document.title=(isBP?bpTitle(r,arg):{home:"Home",shop:"Shop",postcards:"Postcards",letters:"Letters",cart:"Cart",account:"My Account",orders:"My Orders",detail:"Order detail",proof:"Proof",rapid:"Rapid Orders","rapid-proofs":"Rapid Order Proofs",datahub:"HQ DataHub","datahub-signup":"HQ DataHub Signup",subscriptions:"Subscriptions",sub:(SUBP[arg]||SUBP["list-source"]).n,checkout:"Checkout",contact:"Contact Us",faq:"FAQ",resources:"Resources",
   "returned-mail":"Returned Mail","submit-ticket":"Submit Ticket",holiday:"Holiday Mailing Guide",affiliate:"Affiliate Area","custom-template":"Design a New Mail Piece",terms:"Terms and Conditions Policy",privacy:"Privacy Policy","budget-maximizer":"YLHQ Upload Tool"}[r]+(r==="letters"&&arg==="handwritten"?" (Real Handwritten Cards)":""))+" | Yellow Letter HQ (MOCKUP)";
   document.body.classList.toggle("on-home",r==="home");
-  window.scrollTo(0,0);
+  /* r94: a product tile pick (e.g. Handwritten product tiles are links) keeps the page where it was and glides to the next step, instead of jumping to the top */
+  var ks=window.__ylKeep;window.__ylKeep=null;
+  if(ks&&Date.now()-ks.t<4000){if(window.ylHwFix)ylHwFix();window.scrollTo(0,ks.y);var tg=document.querySelector(".scr.on #ltCfg, .scr.on #pcCfg");if(tg)setTimeout(function(){if(window.r59ScrollTo)r59ScrollTo(tg);else tg.scrollIntoView({behavior:"smooth",block:"start"})},40)}
+  else window.scrollTo(0,0);
 }
+document.addEventListener("click",function(e){var a=e.target.closest("#products-button-container a.ptile[href^='#/']");if(a)window.__ylKeep={y:window.scrollY,t:Date.now()}},true);
 /* ---------- hero background switcher (mock only) ---------- */
 var HERO="";
 function heroPlayLbl(){var v=$("#heroVid"),b=$("#heroPlay");if(!v||!b)return;b.innerHTML=v.paused?"&#9654; Play the 6-second loop":"&#10074;&#10074; Pause loop"}
@@ -9596,7 +9600,7 @@ var w=document.createTreeWalker(sc,4),n,L=[];while(n=w.nextNode())L.push(n);
 L.forEach(function(n){var t=n.textContent,o=t;t=t.replace(/Real Handwritten/g,"Actual Handwritten").replace(/Actual Handwritten #6 Envelope/g,"Actual Handwritten Invitation Envelope").replace(/Handwritten A6 Envelope/g,"Handwritten Invitation Envelope");if(t!==o)n.textContent=t;
 })}
 
-setInterval(run,600);window.addEventListener("hashchange",function(){setTimeout(run,50)})})();</script>
+window.ylHwFix=run;var busy=0;new MutationObserver(function(){if(busy)return;busy=1;try{run()}finally{busy=0}}).observe(document.body,{childList:true,subtree:true});setInterval(run,1500);window.addEventListener("hashchange",function(){run();setTimeout(run,50)})})();</script>
 <style id="ylib-css">.ylib-prod{display:inline-block!important;background:#111;color:#FFC72C!important;border-radius:99px;padding:2px 9px;font:700 11px var(--body);margin:3px 0;align-self:flex-start}</style>
 <style id="size-css">
 @media(min-width:901px){
@@ -10220,7 +10224,7 @@ function mount(){
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   /* r71: the revision shows on the Pages pill and as the first line of its menu, from one constant (the "Mockup rNN" text below is bumped each round) */
-  window.YL_REV=window.YL_REV||"Mockup r93".replace("Mockup ","");
+  window.YL_REV=window.YL_REV||"Mockup r94".replace("Mockup ","");
   /* r79 (Dec 14): the mockup is one page with # routes, so an open tab keeps an old revision until reloaded. Check for a newer one and offer a reload. */
   (function(){var cur=parseInt(String(window.YL_REV||"").replace(/\D/g,""),10)||0;function chk(){if(document.hidden||!window.fetch)return;fetch(location.pathname+"?ylrev="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/YL_REV\|\|"Mockup r(\d+)"/.exec(t||""),n=m?+m[1]:0;if(n>cur&&!document.getElementById("ylNewRev")){var d=document.createElement("div");d.id="ylNewRev";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:99999;background:#FFC523;color:#262626;border-radius:99px;padding:10px 16px;font:700 14px Montserrat,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:92vw";d.innerHTML='A newer mockup (r'+n+') is ready. <button type="button" style="margin-left:8px;border:0;background:#262626;color:#fff;border-radius:99px;padding:6px 12px;font:inherit;cursor:pointer">Reload</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}}).catch(function(){})}setInterval(chk,120000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setTimeout(chk,20000)})();
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup "+YL_REV+"</b>";
@@ -10333,10 +10337,9 @@ setInterval(tick,400);window.addEventListener("hashchange",function(){setTimeout
 var css=document.createElement("style");css.id="r45css";css.textContent=[
 "script#r45js{display:none}",
 ".r45off{opacity:.55;filter:grayscale(.35)}",
-".r45miss{margin:10px 0 0;padding:10px 12px;border:1.5px solid #c62828;background:#fff5f5;border-radius:10px;color:#7a1010;font-size:14px;line-height:1.45;text-align:left}",
-".r45miss b{display:block;margin-bottom:4px;color:#c62828}.r45miss ul{margin:0;padding-left:18px}.r45miss a{color:#7a1010;font-weight:700}",
-".form-next-err{color:#c62828!important;font-weight:700!important;background:#fff5f5;border:1px solid #f3b4b4;border-radius:8px;padding:6px 10px}",
-".form-next-err:before{content:'\\26A0  '}",
+".r45miss{margin:10px 0 0;padding:10px 12px;border:1.5px solid #f5c400;background:#fffbe6;border-radius:10px;color:#1f2430;font-size:14px;line-height:1.45;text-align:left}",
+".r45miss b{display:block;margin-bottom:4px;color:#111}.r45miss ul{margin:0;padding-left:18px}.r45miss a{color:#111;font-weight:700}",
+".form-next-err{color:#1f2430!important;font-weight:700!important;background:#fffbe6;border:1px solid #f5c400;border-left:4px solid #f5c400;border-radius:8px;padding:6px 10px}",
 ".ptable tr.faded td{opacity:1!important}.ptable tr td{color:#1f2430}",
 ".r45from{margin:6px 0 10px;font-size:15px}.r45from b{font-size:17px}",
 ".r45bar{height:6px;border-radius:6px;background:#e8e8ef;overflow:hidden;margin:4px 0 0}.r45bar i{display:block;height:100%;background:#2e7d32;border-radius:6px;transition:width .3s}",
