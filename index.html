@@ -3859,7 +3859,7 @@ function renderPC(arg){
   if(!PS.all)renderCfg();
 }
 function priceNow(){
-  var p=PC[PS.p],q=PS.qty,i=tierIdx(q),base=p.fc[i],std=PS.post==="std";
+  var p=PC[PS.p],q=PS.qty,i=tierIdx(q*ylDropMult(PS)),base=p.fc[i],std=PS.post==="std";
   if(std)base=r3(base-STD_OFF);
   var add=(PS.gloss?.02:0)+(PS.eos?.03:0),flat=(PS.undel?19:0)+(PS.ret?49:0);
   var err="";if(!(q>0))err="Upload your list to set the piece count.";else if(!(q>=(PMIN[p.k]||100)))err="Minimum order is "+(PMIN[p.k]||100)+" cards.";else if(std&&q<STD_MIN)err="Standard Postage needs at least 200 cards. Upload a list of at least 200, or pick First Class.";
@@ -3999,7 +3999,7 @@ function wire(){
   var plh=$("#pcLeadHelp");if(plh)plh.onclick=function(){modal("Lead type","<p>This tells us who your sellers are, so we can match the wording. Your reports show which lists bring calls. You can add more than one.</p>",[{label:"Got it",cls:"btn"}])};
   $("#day").onchange=function(){PS.day=this.value;if(typeof pcSyncAcc==="function")pcSyncAcc();if(typeof pcUpdateBuy==="function")pcUpdateBuy();if(typeof formSync==="function")formSync()};
   $("#drops").onchange=function(){PS.drops=this.value;var f=$("#pcBatchF");if(f)f.hidden=this.value!=="multi";if(this.value!=="multi")PS.batches="";if(typeof ylBatchSync==="function")ylBatchSync(PS);if(typeof pcRenderBatchDates==="function")pcRenderBatchDates();if(typeof pcSyncAcc==="function")pcSyncAcc();if(typeof pcUpdateBuy==="function")pcUpdateBuy()};schedWire(document,"pc",PS);
-  (function(){var b=$("#pcBatch");if(b){var prev=b.onchange;b.onchange=function(){if(prev)prev.apply(this,arguments);PS.batches=this.value;if(typeof ylBatchSync==="function")ylBatchSync(PS);if(typeof pcRenderBatchDates==="function")pcRenderBatchDates();if(typeof pcUpdateBuy==="function")pcUpdateBuy()}}})();
+  (function(){var b=$("#pcBatch");if(b){var prev=b.onchange;b.onchange=function(){if(prev)prev.apply(this,arguments);PS.batches=this.value;if(typeof ylBatchSync==="function")ylBatchSync(PS);if(typeof pcRenderBatchDates==="function")pcRenderBatchDates();if(typeof updatePrice==="function")try{updatePrice()}catch(e){}if(typeof pcUpdateBuy==="function")pcUpdateBuy()}}})();
   $("#oname").oninput=function(){PS.oname=this.value};
   var q=$("#qty");if(q){if(typeof formLockQty==="function")formLockQty(q,PS);q.oninput=function(){if(typeof formLockQty==="function")formLockQty(q,PS);else q.value=PS.qty||0};}
   $("#eosHelp").onclick=function(){modal("Easy Offer System (EOS)","<p>Increase response rates and seller engagement with a customized cash offer range for each real estate prospect using the Easy Offer System.</p>",[{label:"Close",cls:"btn"}])};
@@ -5427,7 +5427,7 @@ function ylBatchFill(sel,qty,st){
   if(!sel)return;
   var _mk=sel.getAttribute("data-ylkey")||sel.id.replace(/Batch$/,"");
   var max=ylBatchUIMax(qty,st,_mk);
-  if(st&&+st.batches>max)st.batches="";
+  if(st&&+st.batches>max){st.batches="";ylReprice(st)}
   var cur=st?st.batches:sel.value;
   sel.innerHTML=ylBatchOptions(max,cur);
   sel.disabled=false;
@@ -5440,6 +5440,9 @@ function ylBatchFill(sel,qty,st){
 document.addEventListener("change",function(e){var s=e.target;if(!s||s.tagName!=="SELECT"||s.value!=="1")return;var d=null,st=null;
   if(s.id==="ltBatch"){d=document.getElementById("ldrops");st=typeof LS!=="undefined"?LS:null}else if(s.id==="pcBatch"){d=document.getElementById("drops");st=typeof PS!=="undefined"?PS:null}else if(s.id==="pfBatch"){d=document.getElementById("pfDrops");st=typeof PF!=="undefined"?PF:null}else if(s.hasAttribute("data-rpb"))d=document.querySelector("[data-rpdrop='"+s.getAttribute("data-rpb")+"']");
   if(!d)return;e.stopImmediatePropagation();e.stopPropagation();s.value="";if(st){st.batches="";st.bmode=""}d.value="all";d.dispatchEvent(new Event("change",{bubbles:true}))},true);
+/* r79: the price follows list x drops for Full list every drop, so any change to Mail batches, the mode or a cleared count reprices. */
+function ylReprice(st){setTimeout(function(){try{if(typeof LS!=="undefined"&&st===LS&&window.lUpdate)window.lUpdate();else if(typeof PS!=="undefined"&&st===PS&&typeof updatePrice==="function")updatePrice()}catch(e){}},0)}
+document.addEventListener("change",function(e){var t=e.target;if(!t||!t.id)return;if(t.id==="ldrops"&&typeof LS!=="undefined")ylReprice(LS);else if(t.id==="drops"&&typeof PS!=="undefined")ylReprice(PS)});
 function ylBatchSync(st){
   if(!st)return;
   var pfx=st===LS?"lt":(typeof PS!=="undefined"&&st===PS)?"pc":(typeof PF!=="undefined"&&st===PF)?"pf":(typeof RO!=="undefined"&&st===RO)?"ro":"";
@@ -5789,7 +5792,7 @@ function renderLT(arg){
 function lTier(p,q){var T=p.t===5?T5:T6,i=0;for(var j=0;j<T.length;j++)if(q>=T[j])i=j;return i}
 function centsOf(s){var m=/\+\s*(\d+)\s*cents/i.exec(s||"");return m?(+m[1])/100:0}
 function lPrice(){
-  var raw=ltList()[LS.p],p=ltActive(raw),q=LS.qty,i=lTier(p,q),base=p.std[i];
+  var raw=ltList()[LS.p],p=ltActive(raw),q=LS.qty,i=lTier(p,q*ylDropMult(LS)),base=p.std[i];
   if(LS.post==="fc")base=p.hw?p.fcT[i]:r3(base+.241);
   else if(LS.post==="np")base=npOf(base);
   var opid=(LS.set==="hw"?"hw:":"lt:")+p.k,add=(LS.sticky?.06:0)+(LS.second===2?.15:LS.second?.10:0)+(LS.eos?.03:0)+centsOf(LS.env)+(typeof OPS!=="undefined"&&OPS[opid]&&OPS[opid].ef==="Print"&&OPTEFPRINT[opid]?OPTEFPRINT[opid]:0),flat=(LS.undel?19:0)+(LS.ret?49:0),envd=/^Custom envelope design/.test(LS.env||"")?65:0;flat+=envd;
@@ -6247,7 +6250,7 @@ function renderLCfg(){
   var nTog=$("#ltNotesTog",c)||$("#ltNotesTog");if(nTog)nTog.onclick=function(){r53NotesToggle(nTog)};
   var lh=$("#ltLeadHelp",c)||$("#ltLeadHelp");if(lh)lh.onclick=function(){modal("Lead type","<p>This tells us who your sellers are, so we can match the wording. Your reports show which lists bring calls. You can add more than one.</p>",[{label:"Got it",cls:"btn"}])};bindR("leos","eos");bindR("lundel","undel");bindR("lret","ret");
   wireField(c,gp,function(i){LS.tpl=gp.t[i][0];$("#lqerr").textContent="";ltApplyTpl(LS.tpl,pid);fa14Tpl("lt");if(typeof ltCollapseSide==="function")ltCollapseSide("tpl");if(typeof ltAfterTplPick==="function")ltAfterTplPick();if(typeof ltUpdateBuy==="function")ltUpdateBuy()});
-  var _ltEnv=$("#ltEnv");if(_ltEnv)_ltEnv.onchange=function(){LS.env=this.value;lUpdate();if(typeof ltCollapseSide==="function")ltCollapseSide("env");if(typeof formAdvance==="function")formAdvance("env");if(typeof ltUpdateBuy==="function")ltUpdateBuy()};$("#lday").onchange=function(){LS.day=this.value;if(typeof ltUpdateBuy==="function")ltUpdateBuy();if(typeof formSync==="function")formSync()};$("#ldrops").onchange=function(){LS.drops=this.value;var bf=$("#ltBatchF");if(bf)bf.hidden=this.value!=="multi";if(this.value!=="multi")LS.batches="";if(typeof ylBatchSync==="function")ylBatchSync(LS);if(typeof ltRenderBatchDates==="function")ltRenderBatchDates();if(typeof ltUpdateBuy==="function")ltUpdateBuy()};schedWire(c,"lt",LS);(function(){var b=$("#ltBatch");if(b){var prev=b.onchange;b.onchange=function(){if(prev)prev.apply(this,arguments);LS.batches=this.value;if(typeof ylBatchSync==="function")ylBatchSync(LS);if(typeof ltRenderBatchDates==="function")ltRenderBatchDates();if(typeof ltUpdateBuy==="function")ltUpdateBuy()}}})();listOptsWire(c,"lt",LS);if(typeof listToolWire==="function")listToolWire(c,"lt",LS);$("#lnotes").oninput=function(){LS.notes=this.value;if(typeof formSync==="function")formSync()};if(!stickyOK(p.k))LS.sticky=false;if(!secondOK(p.k)||p.hw)LS.second=false;$("#loname").oninput=function(){LS.oname=this.value;if(typeof formSync==="function")formSync()};
+  var _ltEnv=$("#ltEnv");if(_ltEnv)_ltEnv.onchange=function(){LS.env=this.value;lUpdate();if(typeof ltCollapseSide==="function")ltCollapseSide("env");if(typeof formAdvance==="function")formAdvance("env");if(typeof ltUpdateBuy==="function")ltUpdateBuy()};$("#lday").onchange=function(){LS.day=this.value;if(typeof ltUpdateBuy==="function")ltUpdateBuy();if(typeof formSync==="function")formSync()};$("#ldrops").onchange=function(){LS.drops=this.value;var bf=$("#ltBatchF");if(bf)bf.hidden=this.value!=="multi";if(this.value!=="multi")LS.batches="";if(typeof ylBatchSync==="function")ylBatchSync(LS);if(typeof ltRenderBatchDates==="function")ltRenderBatchDates();if(typeof ltUpdateBuy==="function")ltUpdateBuy()};schedWire(c,"lt",LS);(function(){var b=$("#ltBatch");if(b){var prev=b.onchange;b.onchange=function(){if(prev)prev.apply(this,arguments);LS.batches=this.value;if(typeof ylBatchSync==="function")ylBatchSync(LS);if(typeof ltRenderBatchDates==="function")ltRenderBatchDates();if(typeof lUpdate==="function")lUpdate();if(typeof ltUpdateBuy==="function")ltUpdateBuy()}}})();listOptsWire(c,"lt",LS);if(typeof listToolWire==="function")listToolWire(c,"lt",LS);$("#lnotes").oninput=function(){LS.notes=this.value;if(typeof formSync==="function")formSync()};if(!stickyOK(p.k))LS.sticky=false;if(!secondOK(p.k)||p.hw)LS.second=false;$("#loname").oninput=function(){LS.oname=this.value;if(typeof formSync==="function")formSync()};
   if(typeof formLockQty==="function")formLockQty($("#lqty"),LS);
   $$("input[name=cardStyle]",c).forEach(function(r){r.onchange=function(){LS.cardStyle=r.value;LS.tpl="";LS.env="";renderLCfg()}});
   var np=$("#npHow");if(np)np.onclick=function(e){e.preventDefault();modal("How to apply for nonprofit postage authorization",FAQ[0][1],[{label:"Close",cls:"btn"}])};
@@ -8002,7 +8005,7 @@ function stepVal(host,s,i){
   if(lab==="Your list"){var q=el.querySelector("summary small");return q?txt(q):""}
   return "";
 }
-function pieces(k){var sum=document.getElementById(k==="pc"?"sum":"lsum");if(!sum)return "0";var r=sum.querySelectorAll(".sumrow");for(var i=0;i<r.length;i++){var s=r[i].querySelector("span");if(s&&/piece|quantity|qty|letters|postcards/i.test(txt(s))&&!/price/i.test(txt(s)))return txt(r[i].querySelector("b"))}
+function pieces(k){var sum=document.getElementById(k==="pc"?"sum":"lsum");if(!sum)return "0";var r=sum.querySelectorAll(".sumrow");for(var i=0;i<r.length;i++){var s=r[i].querySelector("span");if(s&&/piece|quantity|qty|letters|postcards|cards/i.test(txt(s))&&!/price/i.test(txt(s))){var _pm=/^([\d,]+)\s+[a-z]+(\s*\([^)]*\))?/i.exec(txt(s));return _pm?_pm[1]+(_pm[2]||""):txt(r[i].querySelector("b"))}}
   var st=k==="pc"?window.PS:window.LS;return st&&st.qty?String(st.qty):"0"}
 function ylpActFor(l){return /^(Letters|Templates|Postcard designs|Envelopes|Postage|Font|Select your font|Envelope font|Finish|QR code|Options|Your list|Notes|Mail dates)$/.test(l)?"jump":""}
 function ylpModal(title,html){var m=document.getElementById("ylpop");if(m)m.remove();m=document.createElement("div");m.id="ylpop";m.className="ylpop";m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");m.innerHTML='<div class="ylpop-c"><h3></h3><div class="ylpop-b"></div><button type="button" class="btn sec ylpop-x">Close</button></div>';m.querySelector("h3").textContent=title;m.querySelector(".ylpop-b").innerHTML=html;document.body.appendChild(m);function cl(){m.remove();document.removeEventListener("keydown",kd)}function kd(e){if(e.key==="Escape")cl()}document.addEventListener("keydown",kd);m.addEventListener("click",function(e){if(e.target===m||e.target.closest(".ylpop-x"))cl()});m.querySelector(".ylpop-x").focus()}
@@ -9789,7 +9792,9 @@ function mount(){
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   /* r71: the revision shows on the Pages pill and as the first line of its menu, from one constant (the "Mockup rNN" text below is bumped each round) */
-  window.YL_REV=window.YL_REV||"Mockup r78".replace("Mockup ","");
+  window.YL_REV=window.YL_REV||"Mockup r79".replace("Mockup ","");
+  /* r79 (Dec 14): the mockup is one page with # routes, so an open tab keeps an old revision until reloaded. Check for a newer one and offer a reload. */
+  (function(){var cur=parseInt(String(window.YL_REV||"").replace(/\D/g,""),10)||0;function chk(){if(document.hidden||!window.fetch)return;fetch(location.pathname+"?ylrev="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/YL_REV\|\|"Mockup r(\d+)"/.exec(t||""),n=m?+m[1]:0;if(n>cur&&!document.getElementById("ylNewRev")){var d=document.createElement("div");d.id="ylNewRev";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:99999;background:#FFC523;color:#262626;border-radius:99px;padding:10px 16px;font:700 14px Montserrat,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:92vw";d.innerHTML='A newer mockup (r'+n+') is ready. <button type="button" style="margin-left:8px;border:0;background:#262626;color:#fff;border-radius:99px;padding:6px 12px;font:inherit;cursor:pointer">Reload</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}}).catch(function(){})}setInterval(chk,120000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setTimeout(chk,20000)})();
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup "+YL_REV+"</b>";
   var pb=document.getElementById("pmBtn");if(pb)pb.innerHTML='Pages <span class="pm-revtag">· '+YL_REV+'</span> &#9662;';
   var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r74#/home">API Version A: no builder</a><a href="api-builder/?v=r74#/home">API Version B: with builder</a><h5 id="r44rh">Viewing as</h5><a href="#" id="r44role">API Customer</a>');
