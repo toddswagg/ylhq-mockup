@@ -3736,7 +3736,6 @@ function ltOpenAcc(id){
 
 function ylIsDm(){return !!(document.body&&document.body.classList.contains("dm"))}window.ylIsDm=ylIsDm;
 function ltMoreComplete(){
-  if(ylIsDm())return true;
   if(typeof leadText==="function"? !leadText(LS): !(LS&&LS.leads&&LS.leads.length))return false;
   if(LS&&LS.lo&&LS.lo.mail&&!((LS.lo.email||"").trim()))return false;
   return true;
@@ -3785,7 +3784,6 @@ function pcOpenAcc(id){
   if(el&&typeof ffScrollTo==="function")try{ffScrollTo(el)}catch(e){}
 }
 function pcMoreComplete(){
-  if(ylIsDm())return true;
   if(typeof leadText==="function"? !leadText(PS): !(PS&&PS.leads&&PS.leads.length))return false;
   if(PS&&PS.lo&&PS.lo.mail&&!((PS.lo.email||"").trim()))return false;
   return true;
@@ -8379,7 +8377,7 @@ function ffStepsFor(k){
       ["Postage","#pcPostAcc",function(){try{return !!PS.post&&!!(PS._done||{}).post&&!priceNow().err}catch(e){return !!PS.post&&!!(PS._done||{}).post}}],
       ["Select your font","#pcFontAcc",function(){return fd("font")}]];
     s.push(
-      ["Options","#pcMoreAcc",function(){return !!(PS._done||{}).more&&(ylIsDm()||(typeof leadText==="function"?!!leadText(PS):!!(PS.leads&&PS.leads.length)))}],
+      ["Options","#pcMoreAcc",function(){return !!(PS._done||{}).more&&((typeof leadText==="function"?!!leadText(PS):!!(PS.leads&&PS.leads.length)))}],
       ["Your list","#pcUpbar",function(){return window.ylListReady?ylListReady(PS):!!(PS.files&&PS.files.length)}],
       ["Mail dates","#pcMailAcc",function(){return fd("mail")&&(typeof formMailFinished==="function"?formMailFinished(PS):!!(PS.day&&PS.drops))}]
     );
@@ -8394,7 +8392,7 @@ function ffStepsFor(k){
   );
   if(document.getElementById("ltEnvFontAcc"))s.push(["Envelope font","#ltEnvFontAcc",function(){return fd("envfont")||!!(document.getElementById("ltEnvFontAcc")&&!document.getElementById("ltEnvFontAcc").querySelector("input,select")&&LS.tpl)}]);
   s.push(
-    ["Options","#ltMoreAcc",function(){return !!(LS._done||{}).more&&(ylIsDm()||(typeof leadText==="function"?!!leadText(LS):!!(LS.leads&&LS.leads.length)))}],
+    ["Options","#ltMoreAcc",function(){return !!(LS._done||{}).more&&((typeof leadText==="function"?!!leadText(LS):!!(LS.leads&&LS.leads.length)))}],
     ["Your list","#ltUpbar",function(){return window.ylListReady?ylListReady(LS):!!(LS.files&&LS.files.length)}],
     ["Mail dates","#ltMailAcc",function(){return fd("mail")&&(typeof formMailFinished==="function"?formMailFinished(LS):!!(LS.day&&LS.drops))}]
   );
@@ -8597,11 +8595,8 @@ function ylDmNeedName(host,k,msg){
     var sc=document.querySelector(".scr.on");if(!sc)return;
     ["lt","pc"].forEach(function(k){
       var more=document.getElementById(k==="pc"?"pcMoreAcc":"ltMoreAcc");if(!more)return;
-      /* hide what only a mailing needs: QR, Easy Offer System, Bad address list, Return Mail List, lead type, the 200-piece line */
-      [k==="pc"?"#pcQrFld":"#ltQrFld",k==="pc"?"#eosx-pc":"#eosx-lt",k==="pc"?"#pcLeadWrap":"#ltLeadWrap"].forEach(function(q){var e=more.querySelector(q);if(e)e.classList.add("dm-hide")});
-      [k==="pc"?"#pcEosOn":"#ltEosOn",k==="pc"?"#pcUndelOn":"#ltUndelOn",k==="pc"?"#pcRetOn":"",k==="lt"?"#ltRetOn":""].forEach(function(q){if(!q)return;var e=more.querySelector(q);if(e)hideRow(e)});
+      /* r98: Josh wants QR, Easy Offer, Bad address list, Return Mail List and Lead type kept in design mode; only the 200-piece order line stays hidden */
       [].forEach.call(more.querySelectorAll(".opt-help"),function(p){if(/200-piece minimum/.test(p.textContent))p.classList.add("dm-hide")});
-      var sm=more.querySelector("summary small");if(sm){var _b=[];if(more.querySelector("#ltStickyOn"))_b.push("Sticky note");if(more.querySelector("#pcGlossOn"))_b.push("Glossy");if(more.querySelector("#"+k+"SpFld"))_b.push("Second page");_b.push("notes");var _t=_b.length>1?_b.slice(0,-1).join(", ")+" and notes":"Notes";if(sm.textContent!==_t)sm.textContent=_t}
       var lbl=more.querySelector("summary .lt-acc-k");
       /* name step */
       var id=k==="pc"?"pcNameAcc":"ltNameAcc";
@@ -10293,7 +10288,7 @@ function mount(){
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   /* r71: the revision shows on the Pages pill and as the first line of its menu, from one constant (the "Mockup rNN" text below is bumped each round) */
-  window.YL_REV=window.YL_REV||"Mockup r97".replace("Mockup ","");
+  window.YL_REV=window.YL_REV||"Mockup r98".replace("Mockup ","");
   /* r79 (Dec 14): the mockup is one page with # routes, so an open tab keeps an old revision until reloaded. Check for a newer one and offer a reload. */
   (function(){var cur=parseInt(String(window.YL_REV||"").replace(/\D/g,""),10)||0;function chk(){if(document.hidden||!window.fetch)return;fetch(location.pathname+"?ylrev="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/YL_REV\|\|"Mockup r(\d+)"/.exec(t||""),n=m?+m[1]:0;if(n>cur&&!document.getElementById("ylNewRev")){var d=document.createElement("div");d.id="ylNewRev";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:99999;background:#FFC523;color:#262626;border-radius:99px;padding:10px 16px;font:700 14px Montserrat,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:92vw";d.innerHTML='A newer mockup (r'+n+') is ready. <button type="button" style="margin-left:8px;border:0;background:#262626;color:#fff;border-radius:99px;padding:6px 12px;font:inherit;cursor:pointer">Reload</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}}).catch(function(){})}setInterval(chk,120000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setTimeout(chk,20000)})();
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup "+YL_REV+"</b>";
@@ -10537,7 +10532,7 @@ setInterval(tick,500);window.addEventListener("hashchange",function(){setTimeout
 </script>
 <script id="r46js">(function(){if(window.__r46)return;window.__r46=1;
 var c=document.createElement("style");c.textContent="script#r46js{display:none}[id$=MoreAcc] .lt-acc-body>.fld.lo-lead{order:2!important;grid-column:1/-1}[id$=MoreAcc] .lt-acc-body>.form-next{order:4!important;grid-column:1/-1;justify-self:stretch;min-height:48px;font-size:16px;margin-top:6px}[id$=MoreAcc] .lt-acc-body>.r46hint{order:3;grid-column:1/-1;margin:4px 0 0;font-size:13.5px;color:#555}@media(min-width:700px){[id$=MoreAcc] .lt-acc-body>.form-next{justify-self:start;min-width:260px}}";document.head.appendChild(c);
-function t(){[].forEach.call(document.querySelectorAll(".scr.on [id$=MoreAcc] .lt-acc-body"),function(b){var n=b.querySelector(":scope>.form-next");if(!n)return;if(n.classList.contains("sec")){n.classList.remove("sec");n.classList.remove("sm")}var _dm=ylIsDm(),_ct=_dm?"Continue":"Continue to your list";if(n.textContent!==_ct)n.textContent=_ct;var _ht=_dm?"Choose any extras for this design. This step stays open until you press Continue.":"Set the extras you want and your lead type. This step stays open until you press Continue.";var _h=b.querySelector(":scope>.r46hint");if(!_h){var p=document.createElement("p");p.className="help r46hint";p.textContent=_ht;b.insertBefore(p,n)}else if(_h.textContent!==_ht)_h.textContent=_ht})}
+function t(){[].forEach.call(document.querySelectorAll(".scr.on [id$=MoreAcc] .lt-acc-body"),function(b){var n=b.querySelector(":scope>.form-next");if(!n)return;if(n.classList.contains("sec")){n.classList.remove("sec");n.classList.remove("sm")}var _dm=ylIsDm(),_ct=_dm?"Continue":"Continue to your list";if(n.textContent!==_ct)n.textContent=_ct;var _ht="Set the extras you want and your lead type. This step stays open until you press Continue.";var _h=b.querySelector(":scope>.r46hint");if(!_h){var p=document.createElement("p");p.className="help r46hint";p.textContent=_ht;b.insertBefore(p,n)}else if(_h.textContent!==_ht)_h.textContent=_ht})}
 setInterval(t,400);document.addEventListener("click",function(){setTimeout(t,20)},true);setTimeout(t,50);})();</script>
 <script id="r47js">(function(){if(window.__r47)return;window.__r47=1;
 var c=document.createElement("style");c.textContent="script#r47js{display:none}.r47ban{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 14px;padding:10px 14px;border:2px solid #ffc523;background:#fff8e1;border-radius:12px;font-size:14.5px}.r47ban b{font-weight:800}";
