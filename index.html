@@ -2976,14 +2976,16 @@ function r59Reduce(){return !!(window.matchMedia&&window.matchMedia("(prefers-re
    A newer call cancels an older one, so competing scrolls never fight. */
 function r59ScrollTo(el){
   if(!el)return;
+  /* r95: never scroll toward a hidden element (its position reads as 0, which walked the page to the top) */
+  if(typeof ylVis==="function"&&!ylVis(el)){var nx=null;[].some.call(document.querySelectorAll(".scr.on details.lt-acc, .scr.on .lt-split-col"),function(c){if(ylVis(c)&&(el.compareDocumentPosition(c)&4)){nx=c;return true}});if(!nx)return;el=nx}
   var tok=window.__ylScrollTok=(window.__ylScrollTok||0)+1;
   function off(){return (typeof ffOff==="function")?ffOff():72}
   function want(){return Math.max(0,Math.min(el.getBoundingClientRect().top+window.pageYOffset-off(),document.documentElement.scrollHeight-window.innerHeight))}
-  function fix(n){if(tok!==window.__ylScrollTok||!el.isConnected)return;var d=el.getBoundingClientRect().top-off();if(Math.abs(d)>3)window.scrollTo(0,want());if(n>0)setTimeout(function(){fix(n-1)},180)}
+  function fix(n){if(tok!==window.__ylScrollTok||!el.isConnected||!el.getClientRects().length)return;var d=el.getBoundingClientRect().top-off();if(Math.abs(d)>3)window.scrollTo(0,want());if(n>0)setTimeout(function(){fix(n-1)},180)}
   if(r59Reduce()){window.scrollTo(0,want());setTimeout(function(){fix(3)},120);return}
   var start=window.pageYOffset,t0=null,dur=650;
   function tick(now){
-    if(tok!==window.__ylScrollTok)return;
+    if(tok!==window.__ylScrollTok||!el.getClientRects().length)return;
     if(t0==null)t0=now;
     var t=Math.min(1,(now-t0)/dur);
     var e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
@@ -3413,7 +3415,10 @@ function formKind(){
   return "";
 }
 window.formKind=formKind;window.formOnScreen=formOnScreen;
-function formSteps(kind){kind=kind||formKind();var arr=formStepsRaw(kind);arr.forEach(function(s){if(!s.skip&&(s.id==="font"||s.id==="envfont")){var e=formEl(s);if(e&&!e.querySelector("input,select"))s.skip=true}});return arr}
+function formSteps(kind){kind=kind||formKind();var arr=formStepsRaw(kind);arr.forEach(function(s){if(!s.skip&&(s.id==="font"||s.id==="envfont")){var e=formEl(s);if(e&&!e.querySelector("input,select"))s.skip=true}
+  /* r95: a step that is hidden in this flow (e.g. Postage, list and dates when designing a mail piece) is skipped, so "next step" never targets something off-screen */
+  if(!s.skip&&s.id!=="buy"){var h=formEl(s);if(h&&!ylVis(h))s.skip=true}});return arr}
+function ylVis(e){return !!(e&&e.isConnected&&e.getClientRects().length)}
 function r50Sw(id,on,name,val){
   return '<label class="r50-sw"><input type="checkbox" id="'+id+'"'+(name?' name="'+name+'"':'')+(val!=null&&String(val)!==""?' value="'+String(val)+'"':'')+(on?" checked":"")+'>'
     +'<span class="r50-sw-n off">No</span>'
@@ -3722,6 +3727,7 @@ if(!window.__formNextClick){window.__formNextClick=1;
   });
 }
 
+document.addEventListener("toggle",function(e){var d=e.target;if(d&&d.tagName==="DETAILS"&&d.open&&d.classList.contains("lt-acc"))window.__ylLastStep=d},true);
 function ltOpenAcc(id){
   var el=document.getElementById(id);if(el)el.open=true;
   if(typeof ltSyncAcc==="function")ltSyncAcc();
@@ -6221,6 +6227,7 @@ function ltExpandSide(kind){
   var c=$("#ltCfg");if(!c)return;
   var col=c.querySelector(kind==="tpl"?".lt-tpl":".lt-envcol");
   if(!col)return;
+  window.__ylLastStep=col;
   if(kind==="tpl")LS._tplHold=true;else LS._envHold=true;
   col.classList.remove("lt-collapsed");
   var rail=col.querySelector(".lt-rail-track");
@@ -8474,6 +8481,8 @@ function ylpUpdate(k){
   var cur=-1,done=[];steps.forEach(function(s,i){var d=false;try{d=!!s[2]()}catch(e){}done.push(d);if(!d&&cur<0&&i<steps.length-1)cur=i});
   if(cur<0)cur=steps.length-1;
   var _oi=-1;steps.forEach(function(s,i){var e=null;try{e=s[1]&&host.querySelector(s[1])}catch(x){}if(_oi<0&&e&&e.tagName==="DETAILS"&&e.open)_oi=i});if(_oi>=0)cur=_oi;
+  /* r95: the step opened most recently (Open, Change, side panel, Continue) is the current step */
+  (function(){var L=window.__ylLastStep;if(!L||!L.isConnected||!L.getClientRects().length)return;if(L.tagName==="DETAILS"?!L.open:L.classList.contains("lt-collapsed"))return;steps.forEach(function(s,i){var e=null;try{e=s[1]&&host.querySelector(s[1])}catch(x){}if(e===L)cur=i})})();
   pn.querySelectorAll(".ylp-l>li").forEach(function(li,i){var c=i===cur,cls=c?"cur":done[i]?"done":"next";if(li.className!==cls)li.className=cls;
     var ic=li.querySelector(".ylp-i"),t=done[i]?"\u2713":String(i+1);if(ic.textContent!==t)ic.textContent=t;
     var v=stepVal(host,steps[i],i),sm=li.querySelector("small"),vv=done[i]||v?(v||(done[i]?"Done":"")):(i===cur?"Choose now":"");var act=(v&&(done[i]||/^(Postage|Font|Envelope font|Finish|QR code|Options|Your list|Notes)$/.test(steps[i][0])))?ylpActFor(steps[i][0]):"";var key=(act?"A:"+act+":":"T:")+vv+(done[i]?":D":"");if(sm.getAttribute("data-v")!==key){sm.setAttribute("data-v",key);if(steps[i][0]==="Mail dates"&&v&&ylMailDates(host).length){sm.innerHTML='<span></span> <a href="#" class="ylp-lk" data-act="dates">See dates</a> <a href="#" class="ylp-lk ylp-chg" data-act="jump">Change</a>';sm.firstChild.textContent=vv}else if(act){sm.innerHTML='<a href="#" class="ylp-lk" data-act="'+act+'"></a>'+(done[i]?' <a href="#" class="ylp-lk ylp-chg" data-act="jump">Change</a>':'');sm.firstChild.textContent=vv}else if(done[i]){sm.innerHTML='<span></span> <a href="#" class="ylp-lk ylp-chg" data-act="jump">Change</a>';sm.firstChild.textContent=vv}else sm.textContent=vv}});
@@ -10224,7 +10233,7 @@ function mount(){
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   /* r71: the revision shows on the Pages pill and as the first line of its menu, from one constant (the "Mockup rNN" text below is bumped each round) */
-  window.YL_REV=window.YL_REV||"Mockup r94".replace("Mockup ","");
+  window.YL_REV=window.YL_REV||"Mockup r95".replace("Mockup ","");
   /* r79 (Dec 14): the mockup is one page with # routes, so an open tab keeps an old revision until reloaded. Check for a newer one and offer a reload. */
   (function(){var cur=parseInt(String(window.YL_REV||"").replace(/\D/g,""),10)||0;function chk(){if(document.hidden||!window.fetch)return;fetch(location.pathname+"?ylrev="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/YL_REV\|\|"Mockup r(\d+)"/.exec(t||""),n=m?+m[1]:0;if(n>cur&&!document.getElementById("ylNewRev")){var d=document.createElement("div");d.id="ylNewRev";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:99999;background:#FFC523;color:#262626;border-radius:99px;padding:10px 16px;font:700 14px Montserrat,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:92vw";d.innerHTML='A newer mockup (r'+n+') is ready. <button type="button" style="margin-left:8px;border:0;background:#262626;color:#fff;border-radius:99px;padding:6px 12px;font:inherit;cursor:pointer">Reload</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}}).catch(function(){})}setInterval(chk,120000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setTimeout(chk,20000)})();
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup "+YL_REV+"</b>";
@@ -10282,8 +10291,10 @@ function tick(){
   if(cfg&&dts.length){
    var pills=[].map.call(sc.querySelectorAll(".ylstep-k"),function(e){return +(/\d+/.exec(e.textContent)||[0])[0]}),total=Math.max.apply(null,pills.concat([1]));
    var cur=0,nums=[];
-   [].forEach.call(dts,function(d){var k=d.querySelector(".ylstep-k"),n=k?+(/\d+/.exec(k.textContent)||[0])[0]:0;nums.push([d,n]);if(!cur&&d.open)cur=n});
+   [].forEach.call(dts,function(d){if(!d.getClientRects().length)return;var k=d.querySelector(".ylstep-k"),n=k?+(/\d+/.exec(k.textContent)||[0])[0]:0;if(!n)return;nums.push([d,n]);if(!cur&&d.open)cur=n});
    if(!cur){var tp=sc.querySelector(".lt-tpl"),ev=sc.querySelector(".lt-envcol");if(tp&&!tp.classList.contains("lt-collapsed"))cur=1;else if(ev&&!ev.classList.contains("lt-collapsed"))cur=2;else cur=Math.min.apply(null,nums.map(function(x){return x[1]}).concat([total]))}
+   /* r95: match the side panel's current step, and never show Step 0 */
+   (function(){var yh=sc.querySelector(".ylp .ylp-hs small"),ym=yh&&/Step (\d+)/.exec(yh.textContent);if(ym&&+ym[1]>=1&&+ym[1]<=total)cur=+ym[1]})();if(!cur)cur=1;
    var _sid=function(d){var id=d.id||"";return /EnvFont/.test(id)?"envfont":/Post/.test(id)?"post":/Gloss/.test(id)?"gloss":/Font/.test(id)?"font":/More/.test(id)?"more":/Up/.test(id)?"list":/Mail/.test(id)?"mail":/Notes/.test(id)?"notes":""};
    var _fd=function(id){try{return !!(window.formDone&&window.formDone({id:id}))}catch(e){return false}};
    var _dn=0;if(_fd("tpl"))_dn++;if(sc.querySelector(".lt-envcol")&&_fd("env"))_dn++;
