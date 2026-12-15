@@ -2318,7 +2318,7 @@ body.embed .tpl-saved{max-width:900px;margin:0 auto}
     <div><span class="ci"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></span><div><b>Address</b><span>45 Broadway, Chula Vista, CA 91910</span></div></div>
     <div><span class="ci"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm.5 5H11v6l5.2 3.2.8-1.3-4.5-2.7z"/></svg></span><div><b>Office hours</b><span>Monday to Friday, 6:00 AM to 2:30 PM Pacific</span></div></div>
    </div>
-   <div class="map-ph" role="img" aria-label="Map of 45 Broadway, Chula Vista, CA 91910"><div class="pin"></div><b>45 Broadway, Chula Vista, CA 91910</b><small>Google Map shows here on the live site</small></div>
+   <div class="map-embed" style="border-radius:12px;overflow:hidden;line-height:0"><iframe title="Yellow Letter HQ on Google Maps" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3359.4752612756893!2d-117.09759278825831!3d32.64679477360879!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80deab26d9e5644b%3A0x2a2522912fe4b873!2sYellow%20Letter%20HQ!5e0!3m2!1sen!2sus!4v1797300709387!5m2!1sen!2sus" width="100%" height="300" style="border:0;display:block;width:100%" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
   </div>
   <div class="panel">
    <h2 class="h2s">Send a Message</h2>
@@ -10032,7 +10032,7 @@ function mount(){
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   /* r71: the revision shows on the Pages pill and as the first line of its menu, from one constant (the "Mockup rNN" text below is bumped each round) */
-  window.YL_REV=window.YL_REV||"Mockup r86".replace("Mockup ","");
+  window.YL_REV=window.YL_REV||"Mockup r87".replace("Mockup ","");
   /* r79 (Dec 14): the mockup is one page with # routes, so an open tab keeps an old revision until reloaded. Check for a newer one and offer a reload. */
   (function(){var cur=parseInt(String(window.YL_REV||"").replace(/\D/g,""),10)||0;function chk(){if(document.hidden||!window.fetch)return;fetch(location.pathname+"?ylrev="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/YL_REV\|\|"Mockup r(\d+)"/.exec(t||""),n=m?+m[1]:0;if(n>cur&&!document.getElementById("ylNewRev")){var d=document.createElement("div");d.id="ylNewRev";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:99999;background:#FFC523;color:#262626;border-radius:99px;padding:10px 16px;font:700 14px Montserrat,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:92vw";d.innerHTML='A newer mockup (r'+n+') is ready. <button type="button" style="margin-left:8px;border:0;background:#262626;color:#fff;border-radius:99px;padding:6px 12px;font:inherit;cursor:pointer">Reload</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}}).catch(function(){})}setInterval(chk,120000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setTimeout(chk,20000)})();
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup "+YL_REV+"</b>";
