@@ -488,6 +488,29 @@ ul.sp-inc{padding:0;margin:0}
 .sp-table{width:100%;border-collapse:collapse;font-size:14.5px}.sp-table th,.sp-table td{border-bottom:1px solid var(--line);padding:10px 12px;text-align:left}.sp-table th{background:var(--soft);color:var(--ink);font-weight:800}
 .sp-faq details{border:1px solid var(--line);border-radius:var(--r);padding:0 16px;margin-bottom:10px;background:#fff}
 .sp-faq summary{cursor:pointer;font-weight:700;padding:14px 0;list-style-position:outside}.sp-faq details p{margin:0 0 14px;font-size:14.5px}
+/* r80 List Organizer page (Tools > Organizer, #/app/organizer): signed-in subscriber, signed-in without a plan, signed out. Facts from the live product page and the Organizer app (read Dec 14, 2026). */
+.lo-note{font-size:12.5px;color:var(--mu)}
+.lo-banner{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--yt);border:1px solid var(--ys);border-radius:var(--r);padding:14px 18px;margin:0 0 22px}
+.lo-banner b{display:block;font-size:15px}.lo-banner span{font-size:14px;color:var(--tx)}
+.lo-cta{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lo-pairs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lo-pair{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-sm);padding:16px 18px}
+.lo-pair small{display:block;font:800 11.5px/1 var(--head);letter-spacing:.1em;text-transform:uppercase;color:var(--mu);margin:0 0 6px}
+.lo-pair b{display:block;font-size:15.5px;margin:0 0 4px}.lo-pair p{margin:0;font-size:14px}
+.lo-ba{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.lo-ba .panel{padding:16px}.lo-ba h3{font-size:17px;margin:0 0 4px}.lo-ba .lo-note{margin:0 0 10px}
+.lo-t{width:100%;border-collapse:collapse;font-size:13.5px}.lo-t th,.lo-t td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}.lo-t th{background:var(--soft);color:var(--ink);font-weight:800}
+.lo-t tr.bad td{background:var(--soft);color:var(--tx)}.lo-t .tg{display:inline-block;border-radius:99px;padding:1px 8px;font-size:11.5px;font-weight:700;background:var(--ys);color:var(--ink);margin-left:4px;white-space:nowrap}
+.lo-t .tg.ok{background:var(--okt);color:var(--ok)}.lo-t .tg.gr{background:#E4E4E7;color:var(--tx)}
+.lo-rev{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.lo-q{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-sm);padding:16px 18px;margin:0}
+.lo-q p{margin:0 0 10px;font-size:14.5px}.lo-q cite{font-style:normal;font-size:13px;color:var(--mu);font-weight:700}
+.lo-score{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;margin:0 0 14px}.lo-score b{font:800 34px/1 var(--head)}.lo-score span{color:var(--tx);font-size:14.5px}
+.lo-ph{border:2px dashed var(--line2);border-radius:var(--r);background:var(--soft);padding:16px 18px;margin-top:14px}.lo-ph b{display:block;margin-bottom:4px}.lo-ph p{margin:0;font-size:14px;color:var(--tx)}
+.lo-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+.lo-prev{margin:34px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mu)}.lo-prev a{margin-left:10px;font-weight:700}.lo-prev a.on{color:var(--ink);text-decoration:none;cursor:default}
+@media (max-width:767px){.lo-pairs,.lo-ba,.lo-rev{grid-template-columns:1fr}.lo-banner{padding:14px}}
+
 .sp-tc{display:inline-block;background:#FFF4D6;border:1px dashed #C9A227;color:#6b5200;border-radius:6px;padding:1px 7px;font-size:12.5px;font-weight:700;white-space:nowrap}
 .sp-back{display:inline-block;font-weight:700;margin-bottom:12px}
 @media (max-width:767px){.sp-hero,.sp-inc,.sp-steps,.sp-plans{grid-template-columns:1fr}.sp-hero{gap:18px}.sp-price{font-size:34px}}
@@ -2536,7 +2559,9 @@ body.embed .tpl-saved{max-width:900px;margin:0 auto}
  <h5>Back pages: apps, API and account balance</h5>
  <a href="#/app/datahub" data-p="app/datahub"><i>78</i>App: HQ DataHub</a>
  <a href="#/app/listsource" data-p="app/listsource"><i>79</i>App: List Source</a>
- <a href="#/app/organizer" data-p="app/organizer"><i>80</i>App: List Organizer</a>
+ <a href="#/app/organizer?v=app" data-p="app/organizer"><i>80</i>App: List Organizer (member)</a>
+ <a href="#/app/organizer?v=new" data-p="app/organizer"><i>80</i>List Organizer (signed in, no plan)</a>
+ <a href="#/app/organizer?v=out" data-p="app/organizer"><i>80</i>List Organizer (signed out)</a>
  <a href="#/app/scanner" data-p="app/scanner"><i>81</i>App: Returned Mail Scanner</a>
  <a href="#/datahub-status" data-p="datahub-status"><i>82</i>Data Hub sign-up status</a>
  <a href="#/template-on-file" data-p="template-on-file"><i>83</i>Template On File</a>
@@ -7314,9 +7339,74 @@ bp("returned-home","Returned Mail",function(root,arg,Q){var t=Q.tab||"";
   var m=$("#rlMerge");if(m)m.onclick=function(){var p=$$(".rlck:checked").map(function(c){return RL[+c.value]});if(p.length<2){modal("Merge lists","<p>Pick 2 or more lists to merge.</p>");return}
     modal("Merge files.",'<p>We combine your '+p.length+' lists into one list and remove duplicates.</p><div class="fld"><label class="f" for="rlN">Type the name of the merged file below:</label><input class="inp" id="rlN" value="Merged returns"></div>',[{label:"Cancel",cls:"btn sec"},{label:"Merge",cls:"btn",fn:function(){var n=$("#rlN").value.trim()||"Merged returns",c=p.reduce(function(a,x){return a+x[1]},0);RL.unshift([n,c,"Today"]);setTimeout(function(){route()},20);toast("Merged into "+n+" (mock)")}}])};
 },"account");
+
+/* ---------- r80: List Organizer page. Live: the site's Organizer menu link opens lists.yellowletterhq.com; a visitor not signed in is sent to My Account login and comes back signed in (single sign-on). A signed-in account without an Organizer plan gets a plain message there. The mockup shows all three states. Product facts: live /product/ylhq-list-organizer/ (read Dec 14, 2026). ---------- */
+var LO_URL="https://lists.yellowletterhq.com/";
+function loState(Q){var v=Q.v;if(v==="app"||v==="new"||v==="out")return v;if(!LOGGED)return "out";return "new"}
+function renderOrganizer(root,Q){
+  var st=loState(Q),d=SUBP["list-organizer"],pic=(SUBS_PIC.art||[])[2];
+  var jump=function(id,l,cls){return '<a class="btn '+(cls||"")+'" href="#'+id+'" data-lojump="'+id+'">'+l+'</a>'};
+  var signin='<a class="btn" href="#/login?next='+encodeURIComponent("app/organizer")+'">Sign in to List Organizer</a>';
+  var sub='<a class="btn'+(st==="app"?" sec":"")+'" href="#/sub/list-organizer">Sign up for $97 / mo</a>';
+  var open='<a class="btn lg" href="'+LO_URL+'" target="_blank" rel="noopener">Open List Organizer</a>';
+  var feats=d.inc;
+  var h=bpTop("#/account","My Account");
+  if(st==="app"){
+    h+='<section class="sp-hero"><div class="sp-pic">'+(pic?'<img src="'+pic+'" alt="YLHQ List Organizer">':'')+'</div><div><div class="sp-eyebrow">YLHQ List Organizer</div><h1>Welcome back</h1><p class="lead">You are signed in with your YLHQ login, so you go straight into your lists. No second sign-in.</p><div class="lo-cta">'+open+'<a class="btn sec" href="#/subscriptions-my">Manage subscription</a></div><p class="lo-note" style="margin:12px 0 0">Opens lists.yellowletterhq.com in a new tab.</p></div></section>'+
+     '<section class="sp-sec"><h2>What you can do in it</h2><ul class="sp-inc">'+feats.map(function(x){return '<li><i>&#10003;</i><span>'+x+'</span></li>'}).join("")+'</ul></section>'+
+     '<section class="sp-sec"><h2>Works with</h2><div class="lo-pairs"><div class="lo-pair"><b>YLHQ Returned Mail</b><p>Scanned returned mail ties directly into the Organizer, so returned addresses come off your list fast. <a href="#/sub/returned-mail">See YLHQ Returned Mail</a>.</p></div><div class="lo-pair"><b>Your orders</b><p>Place your next mailing with the cleaned list. <a href="#/shop">Go to Shop</a>.</p></div></div></section>'+
+     '<section class="sp-sec sp-faq"><h2>Help</h2>'+d.faq.slice(0,2).map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join("")+'</section>';
+  }else{
+    if(st==="new")h+='<div class="lo-banner" role="status"><div><b>You are signed in as jane@example.com</b><span>This account does not include List Organizer yet. Sign up below, or sign in with the email you use for it.</span></div><div class="lo-cta"><a class="btn sec sm" href="'+LO_URL+'" target="_blank" rel="noopener">Sign in to List Organizer</a></div></div>';
+    h+='<section class="sp-hero"><div class="sp-pic">'+(pic?'<img src="'+pic+'" alt="YLHQ List Organizer">':'')+'</div><div><div class="sp-eyebrow">Subscription</div><h1>YLHQ List Organizer</h1><p class="lead">'+d.lead+'</p><p class="sp-price">$97 <em>/ mo</em></p><p class="sp-price-note">Cancel any time. Or $147 / mo with List Source and YLHQ Returned Mail.</p><div class="lo-cta">'+
+     (st==="out"?signin+' '+jump("lo-signup","See plans","sec"):jump("lo-signup","Sign up now"))+'</div>'+(st==="out"?'<p class="lo-note" style="margin:12px 0 0">Already a member? Sign in with your YLHQ login and you go straight in.</p>':'')+'</div></section>'+
+     '<section class="sp-sec"><h2>What it is</h2><p style="font-size:16px;max-width:760px;margin:0">YLHQ List Organizer is your marketing assistant for lists. It does exactly what you tell it to do: combine your lists, find the properties that show up on more than one, take off the people who asked to be removed and the mail that came back, and keep a record of what you sent and when.</p></section>'+
+     '<section class="sp-sec"><h2>Problems it solves</h2><div class="lo-pairs">'+[
+      ["The same owner is on several lead lists","Find hot stacked properties: the ones on more than one lead source."],
+      ["\u201CTake me off your list\u201D requests keep coming back","Remove those requests, with good search accuracy."],
+      ["Returned mail keeps costing you","Remove your returned mail from the list. It ties directly into YLHQ Returned Mail."],
+      ["Lists come from many places","Combine lists, and add your own columns to your database."],
+      ["Names that read like a form letter","Trust names change to family names, for example \u201COntiveros Trust 1997\u201D becomes \u201COntiveros Family\u201D."],
+      ["Names you do not want to mail","Remove names with words like \u201CCounty\u201D, \u201CLLC\u201D or \u201CCORP\u201D."],
+      ["You lose track of what went out","Track which leads you send, when, and through which marketing channel."],
+      ["Getting leads out when you need them","Export a few leads or tens of thousands at once, and assign marketing phone numbers to all of your lists."]
+     ].map(function(x){return '<div class="lo-pair"><small>Problem</small><b>'+x[0]+'</b><p>'+x[1]+'</p></div>'}).join("")+'</div></section>'+
+     '<section class="sp-sec"><h2>Before and after</h2><p class="lo-note" style="margin:-6px 0 12px">Example only. These names and addresses are made up. The changes are the ones the Organizer really makes.</p><div class="lo-ba">'+
+      '<div class="panel"><h3>Before</h3><p class="lo-note">Two lists, pasted together</p><div class="tw"><table class="lo-t"><thead><tr><th>Address</th><th>Owner</th><th>List</th></tr></thead><tbody>'+
+       '<tr><td>123 Sample St</td><td>Pat Example</td><td>A</td></tr><tr><td>123 Sample St</td><td>Pat Example</td><td>B</td></tr><tr><td>45 Demo Ave</td><td>Ontiveros Trust 1997</td><td>A</td></tr><tr><td>88 Test Rd</td><td>Lakeside Holdings LLC</td><td>B</td></tr><tr><td>9 Mock Ct</td><td>Lee Sample</td><td>A</td></tr><tr><td>31 Example Ln</td><td>Sam Placeholder</td><td>B</td></tr></tbody></table></div><p class="lo-note" style="margin:10px 0 0">9 Mock Ct came back as returned mail. Sam Placeholder asked to be taken off.</p></div>'+
+      '<div class="panel"><h3>After</h3><p class="lo-note">One clean list, ready to mail</p><div class="tw"><table class="lo-t"><thead><tr><th>Address</th><th>Owner</th><th>Note</th></tr></thead><tbody>'+
+       '<tr><td>123 Sample St</td><td>Pat Example</td><td><span class="tg">Hot stack</span> on lists A and B</td></tr><tr><td>45 Demo Ave</td><td>Ontiveros Family</td><td><span class="tg ok">Name changed</span></td></tr>'+
+       '<tr class="bad"><td>88 Test Rd</td><td>Lakeside Holdings LLC</td><td><span class="tg gr">Removed</span> name filter</td></tr><tr class="bad"><td>9 Mock Ct</td><td>Lee Sample</td><td><span class="tg gr">Removed</span> returned mail</td></tr><tr class="bad"><td>31 Example Ln</td><td>Sam Placeholder</td><td><span class="tg gr">Removed</span> take me off</td></tr></tbody></table></div><p class="lo-note" style="margin:10px 0 0">6 rows in, 2 to mail. Every row taken off is a piece you do not print and mail.</p></div></div></section>'+
+     '<section class="sp-sec"><h2>How it saves time and money</h2><ul class="sp-inc">'+[
+      "No more matching lists by hand. Combine them, and the Organizer shows you what is on more than one.",
+      "No printing and mailing to people who asked to be removed, or whose mail already came back.",
+      "Export a few leads or tens of thousands at once, instead of cutting files up yourself.",
+      "A record of what you sent, when, and through which channel, so you know what has already gone out.",
+      "One flat price: $97 a month, cancel any time. List Source, YLHQ Returned Mail and List Organizer together are $147 a month, instead of $243 bought separately ($97 + $49 + $97)."
+     ].map(function(x){return '<li><i>&#10003;</i><span>'+x+'</span></li>'}).join("")+'</ul><p class="lo-note" style="margin:10px 0 0">We do not quote savings in dollars or hours here, because they depend on your lists.</p></section>'+
+     '<section class="sp-sec"><h2>What customers say</h2><div class="lo-score"><b>5.0 &#9733;</b><span>from 266 Google reviews of Yellow Letter HQ, as shown on <a href="https://www.yellowletterhq.com/" target="_blank" rel="noopener">yellowletterhq.com</a> (read Dec 14, 2026)</span></div>'+
+      '<div class="lo-rev">'+[
+       ["Huge shoutout to Josh for helping me correct my mailing list and giving me some pro tips! Thank you again and I look forward to working with you guys!","Markus G., Google review, Sep 2025"],
+       ["Been using them for years, always do a great job. Customer service is top notch!","Colin E., Google review, Nov 2025"],
+       ["I\u2019ve had a great experience working with Yellow Letter HQ over the past year. They are always responsive, helpful, and quick to accommodate letter customizations tailored to the results we\u2019re aiming for. Highly recommend!","Melanie P., Google review, Jan 2026"]
+      ].map(function(q){return '<blockquote class="lo-q"><p>\u201C'+q[0]+'\u201D</p><cite>'+q[1]+'</cite></blockquote>'}).join("")+'</div>'+
+      '<p class="lo-note" style="margin:10px 0 0">These reviews are about Yellow Letter HQ as a whole, not the List Organizer by itself.</p>'+
+      '<div class="lo-ph"><b>Placeholder: List Organizer customer reviews</b><p>No reviews written about the List Organizer itself were found. Add real customer quotes here once we have permission to use them.</p></div>'+
+      '<div class="lo-links"><span class="lo-note" style="margin:0">Independent write-ups that describe the Organizer:</span><a href="https://www.realestateskills.com/blog/yellow-letter-hq" target="_blank" rel="noopener">Real Estate Skills (Apr 2022)</a><a href="https://www.propertyleads.com/yellow-letter-hq-reviews/" target="_blank" rel="noopener">PropertyLeads (Apr 2023)</a></div></section>'+
+     '<section class="sp-sec" id="lo-signup"><h2>Sign up</h2><div class="sp-plans">'+d.plans.map(function(pl,k){return '<div class="sp-plan'+(k?'':' on')+'" style="cursor:default"><span><b>'+esc(pl[0])+'</b><strong>$'+pl[1]+' <em style="font-size:15px;font-style:normal;color:var(--mu)">'+pl[2]+'</em></strong><small>'+esc(pl[3])+'</small></span></div>'}).join("")+'</div>'+
+      '<div class="sp-steps" style="margin-bottom:16px">'+d.steps.map(function(t,k){return '<div class="sp-step"><b class="n">'+(k+1)+'</b><h3>'+t[0]+'</h3><p>'+t[1]+'</p></div>'}).join("")+'</div>'+
+      '<div class="lo-cta"><a class="btn lg" href="#/sub/list-organizer">Sign up now</a>'+(st==="out"?signin:'')+'</div>'+
+      '<p class="muted" style="margin:12px 0 0">Cancel any time by creating a ticket on the website, up to 24 business hours before the end of the billing period. You keep full access until it ends. No refunds or prorations. <a href="#/terms">Terms and Conditions</a></p></section>'+
+     '<section class="sp-sec sp-faq"><h2>Questions</h2>'+d.faq.map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join("")+'</section>';
+  }
+  var L=function(v,t){return '<a href="#/app/organizer?v='+v+'"'+(st===v?' class="on"':'')+'>'+t+'</a>'};
+  h+='<p class="lo-prev">Mockup preview, see this page as:'+L("app","Member")+L("new","Signed in, no plan")+L("out","Signed out")+'</p>';
+  root.innerHTML=h;
+  $$("[data-lojump]",root).forEach(function(a){a.onclick=function(e){e.preventDefault();var t=document.getElementById(a.getAttribute("data-lojump"));if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}});
+}
 /* ---------- Fix 178: app pages (shells only; their insides were not read for this mockup) ---------- */
 var APPS={datahub:["HQ DataHub","Your lists, skip tracing and data in one place.",["Lists","Skip tracing","Appends","Exports"]],listsource:["List Source","Pull lead lists at 3 cents a record.",["New search","Saved searches","My lists"]],organizer:["List Organizer","Clean, merge and tag your lists.",["My lists","Merge","Tags"]],scanner:["Returned Mail Scanner","Scan returned mail into a list.",["Scan","Lists"]]};
-bp("app",function(a){return (APPS[a]||APPS.datahub)[0]},function(root,arg){var a=APPS[arg]||APPS.datahub;
+bp("app",function(a){return (APPS[a]||APPS.datahub)[0]},function(root,arg,Q){if(arg==="organizer"){renderOrganizer(root,Q||{});return}var a=APPS[arg]||APPS.datahub;
   root.innerHTML=(a===APPS.datahub?P3(a[0],a[1],"#/account").replace('<div class="ptitle">',DHLOGO+'<div class="ptitle">'):P3(a[0],a[1],"#/account"))+'<div class="bp-grid2" style="grid-template-columns:220px 1fr"><nav class="panel" aria-label="'+a[0]+'">'+a[2].map(function(x,i){return '<a href="#" class="chip'+(i?"":" on")+'" style="display:block;margin:0 0 6px;text-decoration:none" data-toast="'+esc(x)+' is inside the app. Not part of this mockup.">'+x+'</a>'}).join("")+'</nav><div class="panel"><h3 style="font-size:18px">'+a[2][0]+'</h3><p class="muted">This app runs on its own page with the same header and footer as the site.</p><div class="box" style="min-height:180px;display:grid;place-items:center" aria-hidden="true">App content</div></div></div>';
 },"account");
 bp("datahub-status","Data Hub sign-up status",function(root,arg,Q){var v=Q.v||"pending",S=[["Signed up",1],["Account being set up",v!=="pending"?1:0],["Ready to use",v==="ready"?1:0]];
@@ -9792,7 +9882,7 @@ function mount(){
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   /* r71: the revision shows on the Pages pill and as the first line of its menu, from one constant (the "Mockup rNN" text below is bumped each round) */
-  window.YL_REV=window.YL_REV||"Mockup r79".replace("Mockup ","");
+  window.YL_REV=window.YL_REV||"Mockup r80".replace("Mockup ","");
   /* r79 (Dec 14): the mockup is one page with # routes, so an open tab keeps an old revision until reloaded. Check for a newer one and offer a reload. */
   (function(){var cur=parseInt(String(window.YL_REV||"").replace(/\D/g,""),10)||0;function chk(){if(document.hidden||!window.fetch)return;fetch(location.pathname+"?ylrev="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/YL_REV\|\|"Mockup r(\d+)"/.exec(t||""),n=m?+m[1]:0;if(n>cur&&!document.getElementById("ylNewRev")){var d=document.createElement("div");d.id="ylNewRev";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:99999;background:#FFC523;color:#262626;border-radius:99px;padding:10px 16px;font:700 14px Montserrat,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:92vw";d.innerHTML='A newer mockup (r'+n+') is ready. <button type="button" style="margin-left:8px;border:0;background:#262626;color:#fff;border-radius:99px;padding:6px 12px;font:inherit;cursor:pointer">Reload</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}}).catch(function(){})}setInterval(chk,120000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setTimeout(chk,20000)})();
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup "+YL_REV+"</b>";
