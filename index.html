@@ -2086,7 +2086,7 @@ body.embed .tpl-saved{max-width:900px;margin:0 auto}
 .o3nc.menu-open,.rc.menu-open{z-index:6}
 .o3nc{background:#FFF8DE;border-color:#F3DC8E;grid-template-columns:120px minmax(0,1fr) 168px 36px;grid-template-areas:"th nb go kb";padding:20px 24px}
 .o3nc:hover{border-color:#E8C964}
-.rc{grid-template-columns:80px minmax(0,1fr) 420px 196px 56px;grid-template-areas:"th nb rp bt re";column-gap:20px;padding:20px 20px 20px 24px}
+.rc{grid-template-columns:80px minmax(0,1fr) 440px 136px 56px;grid-template-areas:"th nb rp bt re";column-gap:20px;padding:20px 20px 20px 24px}
 .o3t{display:block;grid-area:th;width:100%;aspect-ratio:1.45;border-radius:8px;overflow:hidden;background:#F4F4F5;border:1px solid rgba(0,0,0,.08)}
 .o3t img{width:100%;height:100%;object-fit:cover;display:block}
 .o3t-tile{display:grid;place-items:center;width:100%;height:100%;color:#71717a;background:#F4F4F5}
@@ -2153,7 +2153,7 @@ body.embed .tpl-saved{max-width:900px;margin:0 auto}
 }
 
 
-.rbt{grid-area:bt;display:flex;gap:8px;justify-content:flex-end;align-self:center}
+.rbt{grid-area:bt;display:flex;flex-direction:column;align-items:stretch;gap:6px;align-self:center}.rbt .btn{justify-content:center;width:100%;box-sizing:border-box}
 .rbt .btn{white-space:nowrap}
 .rbt:empty{display:block}
 .o3tg{appearance:none;margin-left:auto;border:0;background:none;display:inline-flex;align-items:center;gap:4px;font:600 14px/1 var(--body);color:#52525b;cursor:pointer;padding:8px 6px;border-radius:8px}
@@ -2163,7 +2163,7 @@ body.embed .tpl-saved{max-width:900px;margin:0 auto}
 .o3col .o3tg{margin-left:auto}
 @media (max-width:1023px){
   .rc{grid-template-areas:"th nb re" "rp rp rp" "bt bt bt";grid-template-columns:96px minmax(0,1fr) 68px;column-gap:24px;row-gap:16px;padding:20px}
-  .rbt{min-height:0}.rbt:empty{display:none}.rbt .btn{flex:1 1 0;justify-content:center;height:44px}
+  .rbt{min-height:0;flex-direction:row;gap:8px}.rbt:empty{display:none}.rbt .btn{flex:1 1 0;justify-content:center;height:44px}
 
 }
 @media (max-width:639px){
@@ -10220,7 +10220,7 @@ function mount(){
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   /* r71: the revision shows on the Pages pill and as the first line of its menu, from one constant (the "Mockup rNN" text below is bumped each round) */
-  window.YL_REV=window.YL_REV||"Mockup r92".replace("Mockup ","");
+  window.YL_REV=window.YL_REV||"Mockup r93".replace("Mockup ","");
   /* r79 (Dec 14): the mockup is one page with # routes, so an open tab keeps an old revision until reloaded. Check for a newer one and offer a reload. */
   (function(){var cur=parseInt(String(window.YL_REV||"").replace(/\D/g,""),10)||0;function chk(){if(document.hidden||!window.fetch)return;fetch(location.pathname+"?ylrev="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/YL_REV\|\|"Mockup r(\d+)"/.exec(t||""),n=m?+m[1]:0;if(n>cur&&!document.getElementById("ylNewRev")){var d=document.createElement("div");d.id="ylNewRev";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:99999;background:#FFC523;color:#262626;border-radius:99px;padding:10px 16px;font:700 14px Montserrat,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:92vw";d.innerHTML='A newer mockup (r'+n+') is ready. <button type="button" style="margin-left:8px;border:0;background:#262626;color:#fff;border-radius:99px;padding:6px 12px;font:inherit;cursor:pointer">Reload</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}}).catch(function(){})}setInterval(chk,120000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setTimeout(chk,20000)})();
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup "+YL_REV+"</b>";
