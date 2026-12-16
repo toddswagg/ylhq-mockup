@@ -6640,10 +6640,12 @@ function renderRO2(){
   ["dragenter","dragover"].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.add("over")})});
   ["dragleave","drop"].forEach(function(ev){d.addEventListener(ev,function(e){e.preventDefault();d.classList.remove("over")})});
   d.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files)add(e.dataTransfer.files)});$("input[type=file]",d).onchange=function(){add(this.files);this.value=""};
-  $("#files-rolist").onclick=function(e){var b=e.target.closest("[data-rm]");if(!b)return;RO.files.splice(+b.getAttribute("data-rm").split(":")[1],1);$("#files-rolist").innerHTML=fileList(RO.files,"rolist")};
+  $("#files-rolist").onclick=function(e){var b=e.target.closest("[data-rm]");if(!b)return;RO.files.splice(+b.getAttribute("data-rm").split(":")[1],1);if(!RO.files.length){RO._ylRes=null;RO.qty=0;RO.lists=[]}$("#files-rolist").innerHTML=fileList(RO.files,"rolist")};
   $("#roCsv").onclick=function(e){e.preventDefault();demo("Example .CSV","On the live site this downloads an example list file. Nothing downloads in the mockup.")};
   $("#roB1").onclick=function(){roStep(1)};$("#roN2").onclick=function(){var e=$("#ro2Err");if(!RO.files.length){if(e)e.textContent="Upload a list first.";toast("Upload a list first.");return}if(!RO._ylRes&&window.wzOpen){window.wzOpen(RO.files,{st:RO});return}if(e)e.textContent="";roStep(3)};
 }
+/* r110: once the uploaded list is matched and cleaned, Rapid Orders goes straight to Step 3 (drop dates) and its heading lands just under the sticky menu */
+(function(){var prev=window.ylListCommitted;window.ylListCommitted=function(st){if(typeof prev==="function")try{prev(st)}catch(e){}if(st!==RO||RO.step!==2||!RO.files.length)return;var e=$("#ro2Err");if(e)e.textContent="";setTimeout(function(){if(RO.step!==2||document.querySelector("#dim.on"))return;roStep.__quiet=true;try{roStep(3)}finally{roStep.__quiet=false}var h=document.querySelector("#rStep3 .ro-h");if(h)requestAnimationFrame(function(){setTimeout(function(){try{r59ScrollTo(h)}catch(e){h.scrollIntoView({behavior:"smooth",block:"start"})}},60)})},350)}})();
 function renderRO3(){
   var o=roSrc(),hw=/Handwritten/.test(o.prod);
   $("#rStep3").innerHTML=roHead()+'<h3 class="ro-h">Step 3. Pick Drop Date(s)</h3><p class="muted" style="margin:0 0 14px">Set your delivery day and campaign start date.</p><div class="ro3">'+
@@ -8934,6 +8936,8 @@ function counts(){var o=W.st.lo||{dup:"mailing_property",tout:false,trust:false}
    var ltb=window.ltUpdateBuy||ltUpdateBuy;if(typeof ltb==="function")ltb();
    var ptb=window.pcUpdateBuy||pcUpdateBuy;if(typeof ptb==="function")ptb();
    var adv=window.formAdvance||formAdvance;if(typeof adv==="function")adv("list");
+   /* r110: a page can react once its list is matched and cleaned (Rapid Orders moves on to Step 3) */
+   if(W.st&&typeof window.ylListCommitted==="function")try{window.ylListCommitted(W.st)}catch(e){}
    toast("List ready: "+n(fin)+" records. Piece count is locked to the cleaned list.");
   
   if(window.ylDecorate)try{ylDecorate()}catch(e){};setTimeout(function(){try{if(window.ylDecorate)ylDecorate()}catch(e){}},80);
@@ -10428,7 +10432,7 @@ function mount(){
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   /* r71: the revision shows on the Pages pill and as the first line of its menu, from one constant (the "Mockup rNN" text below is bumped each round) */
-  window.YL_REV=window.YL_REV||"Mockup r109".replace("Mockup ","");
+  window.YL_REV=window.YL_REV||"Mockup r110".replace("Mockup ","");
   /* r79 (Dec 14): the mockup is one page with # routes, so an open tab keeps an old revision until reloaded. Check for a newer one and offer a reload. */
   (function(){var cur=parseInt(String(window.YL_REV||"").replace(/\D/g,""),10)||0;function chk(){if(document.hidden||!window.fetch)return;fetch(location.pathname+"?ylrev="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/YL_REV\|\|"Mockup r(\d+)"/.exec(t||""),n=m?+m[1]:0;if(n>cur&&!document.getElementById("ylNewRev")){var d=document.createElement("div");d.id="ylNewRev";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:99999;background:#FFC523;color:#262626;border-radius:99px;padding:10px 16px;font:700 14px Montserrat,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:92vw";d.innerHTML='A newer mockup (r'+n+') is ready. <button type="button" style="margin-left:8px;border:0;background:#262626;color:#fff;border-radius:99px;padding:6px 12px;font:inherit;cursor:pointer">Reload</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}}).catch(function(){})}setInterval(chk,120000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setTimeout(chk,20000)})();
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup "+YL_REV+"</b>";
