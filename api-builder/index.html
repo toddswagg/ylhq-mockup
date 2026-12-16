@@ -1296,12 +1296,12 @@
       return "<li><span class=\"n\">" + n + "</span><div><h2>" + title + "</h2><p>" + text + "</p><p><a href=\"#/" + href + "\">" + label + "</a></p></div></li>";
     }
     return "<main><h1>Get from a new account to a test proof</h1>" +
-      "<p class=\"lede\">Seven steps. Nothing on this page places an order. API key approval takes up to 24 hours, Monday–Friday. The key is shown in My Account &gt; Integrations and is never emailed.</p>" +
-      "<div class=\"cta-row\"><a class=\"button\" href=\"https://www.yellowletterhq.com/products-03-listsource-leads-membership/my-account/?action=register\">Create account</a> <a class=\"button\" href=\"#/request-key\">Request API key</a></div>" +
+      "<p class=\"lede\">Seven steps. Nothing on this page places an order. You make your own API key on Your API Key. It works right away, is shown once, and is never emailed.</p>" +
+      "<div class=\"cta-row\"><a class=\"button\" href=\"https://www.yellowletterhq.com/products-03-listsource-leads-membership/my-account/?action=register\">Create account</a> <a class=\"button\" href=\"#/overview/3\">Create API key</a></div>" +
       "<ol class=\"journey\">" +
-      step(1, "Create your free YLHQ account", "Use the same email you will put on the key request.", "setup-account", "Setup Yellow Letter Account") +
-      step(2, "Request your API key", "Submit the form. API key approval takes up to 24 hours, Monday–Friday.", "request-key", "Submit Form to Request Key") +
-      step(3, "Verify your key", "Find it in My Account &gt; Integrations, then test GET /client/templates for a 200. Keys are never emailed.", "verify-key", "Verify Key") +
+      step(1, "Create your free YLHQ account", "Log in with it. There is no separate API sign-in.", "setup-account", "Setup Yellow Letter Account") +
+      step(2, "Create your API key", "Make it yourself on Your API Key. It works right away. Copy it, because we show it only once.", "verify-key", "Your API Key") +
+      step(3, "Check your key", "Call GET /client/templates with the X-API-Key header. A 200 means the key works. Keys are never emailed.", "verify-key", "Your API Key") +
       step(4, "Add funds to your account balance", "My Account &gt; Integrations &gt; Account balance. Orders are held and retried until funds are added.", "add-credits", "Account balance") +
       step(5, "Review templates available for API", "Standard S, designer D, and custom CT codes from GET /client/templates.", "review-templates", "Review Templates for API") +
       step(6, "Run a test and see an example proof", "Merge a sample address or CSV locally. The preview does not call POST /upload.", "proof", "Test Order &amp; Proof") +
@@ -1315,12 +1315,12 @@
     return "<main><h1>Start an integration</h1><p class=\"lede\">This is the assisted path. In the real site the team is emailed through the site mailer, and on TEST that mail is caught. Here the request is stored in this browser and added to the staff queue.</p>" + notice() + intakeForm("onboarding") + "</main>";
   }
   function pageKeys() {
-    return "<main><h1>Get an API key</h1><p class=\"lede\">Keys are never emailed. Create a free Yellow Letter HQ account, submit the request, then find the key under My Account &gt; Integrations.</p>" +
+    return "<main><h1>Get an API key</h1><p class=\"lede\">Keys are never emailed. Create a free Yellow Letter HQ account, then make your own key on <a href=\"#/overview/3\">Your API Key</a>.</p>" +
       "<h2>Step 1. Create your free Yellow Letter HQ account first</h2><p>Use the same email address on the request form in step 2.</p>" +
       "<p><a class=\"button\" href=\"https://www.yellowletterhq.com/products-03-listsource-leads-membership/my-account/?action=register\">Create your free account</a></p>" +
       "<figure class=\"signup-shot\"><img alt=\"Yellow Letter HQ public Register page\" src=\"" + REGISTER_IMG + "\"><figcaption>The public Register form. Use the same email on the request in step 2.</figcaption></figure>" +
       "<h2>Step 2. Tell us you want API access</h2><div class=\"placeholder-box\"><strong>GoHighLevel form is not configured in this prototype.</strong><p>On the site, set YLHQ_API_KEY_GHL_FORM_URL to the embed URL. Until then this box is the placeholder. This page does not email a key request.</p></div>" +
-      "<h2>Step 3. Where to find your key</h2><ol><li>Log in to Yellow Letter HQ.</li><li>Open <strong>My Account</strong>.</li><li>Open <strong>Integrations</strong>.</li></ol><p>The key is shown there after the team has generated it. Keys are never emailed.</p></main>";
+      "<h2>Step 3. Create your key</h2><p>You make the key yourself on <a href=\"#/overview/3\">Your API Key</a>. It works right away and is never emailed.</p></main>";
   }
   function pageQuickstart() {
     state.progress.quickstart = true; save();
@@ -1394,7 +1394,7 @@
   function pageSetup() {
     return "<main><h1>Setup Yellow Letter Account</h1><p class=\"lede\">Create your free Yellow Letter HQ account first. Use the same email address on the key request form.</p><p><a class=\"button\" href=\"https://www.yellowletterhq.com/products-03-listsource-leads-membership/my-account/?action=register\">Create account</a></p><figure class=\"signup-shot\"><img alt=\"Yellow Letter HQ public Register page\" src=\"" + REGISTER_IMG + "\"></figure><p><a href=\"#/request-key\">Next: Submit Form to Request Key</a></p></main>";
   }
-    var PAGEREQUESTKEY_HTML = "<main>\n  <h1>Submit Form to Request Key</h1>\n  <div class=\"approval-callout\" role=\"note\">\n  <span class=\"approval-icon\" aria-hidden=\"true\">\n    <svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M12 7v5l3 2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>\n  </span>\n  <p>API key approval takes up to 24 hours, Monday\u2013Friday. You'll get an email from <a href=\"mailto:support@yellowletterhq.com\">support@yellowletterhq.com</a> once your key is approved. Your key is then shown in My Account &gt; Integrations (keys are never emailed).</p>\n</div>\n  <p>Use the same email as your Yellow Letter HQ account. <a href=\"#/overview/1\">Need an account first?</a></p>\n  <iframe\n    class=\"ghl-frame\"\n    id=\"ylhq-api-key-form\"\n    title=\"API key request form\"\n    src=\"https://api.leadconnectorhq.com/widget/form/yqH6iSsqMf9QDoMmYZ8A\"\n    data-layout=\"{'id':'INLINE'}\"\n    data-trigger-type=\"alwaysShow\"\n    data-activation-type=\"alwaysActivated\"\n    data-deactivation-type=\"neverDeactivate\"\n    data-form-id=\"yqH6iSsqMf9QDoMmYZ8A\"\n    data-height=\"680\"\n    data-layout-iframe-id=\"ylhq-api-key-form\"\n  ></iframe>\n  <script src=\"https://link.msgsndr.com/js/form_embed.js\"><\/script>\n  <p class=\"hint\">If the form does not load, <a href=\"https://api.leadconnectorhq.com/widget/form/yqH6iSsqMf9QDoMmYZ8A\">open it in a new tab</a>.</p>\n</main>";
+    var PAGEREQUESTKEY_HTML = "<main>\n  <h1>Submit Form to Request Key</h1>\n  <div class=\"approval-callout\" role=\"note\">\n  <span class=\"approval-icon\" aria-hidden=\"true\">\n    <svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" focusable=\"false\"><circle cx=\"12\" cy=\"12\" r=\"9\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/><path d=\"M12 7v5l3 2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg>\n  </span>\n  <p>You no longer need to request a key. Make it yourself on <a href=\"#/overview/3\">Your API Key</a>. It works right away and is never emailed.</p>\n</div>\n  <p>Use the same email as your Yellow Letter HQ account. <a href=\"#/overview/1\">Need an account first?</a></p>\n  <iframe\n    class=\"ghl-frame\"\n    id=\"ylhq-api-key-form\"\n    title=\"API key request form\"\n    src=\"https://api.leadconnectorhq.com/widget/form/yqH6iSsqMf9QDoMmYZ8A\"\n    data-layout=\"{'id':'INLINE'}\"\n    data-trigger-type=\"alwaysShow\"\n    data-activation-type=\"alwaysActivated\"\n    data-deactivation-type=\"neverDeactivate\"\n    data-form-id=\"yqH6iSsqMf9QDoMmYZ8A\"\n    data-height=\"680\"\n    data-layout-iframe-id=\"ylhq-api-key-form\"\n  ></iframe>\n  <script src=\"https://link.msgsndr.com/js/form_embed.js\"><\/script>\n  <p class=\"hint\">If the form does not load, <a href=\"https://api.leadconnectorhq.com/widget/form/yqH6iSsqMf9QDoMmYZ8A\">open it in a new tab</a>.</p>\n</main>";
   function pageRequestKey() {
     return PAGEREQUESTKEY_HTML;
   }
@@ -2151,11 +2151,11 @@ function mount(){
   kids.forEach(function(k){if(k.matches&&!k.classList.contains("ylhq-api")&&k.tagName==="DIV"&&/Yellow Letter HQ mockup/.test(k.innerText||"")&&k.children.length<8)k.style.display="none"});
   document.body.insertAdjacentHTML("afterbegin",h);
   var cur=/api-builder/.test(location.pathname)?"B":"A";
-  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r103 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r74#/home">Main site</a><a href="../api/?v=r74#/home">API Version A (no builder)</a><a href="../api-builder/?v=r74#/home">API Version B (with builder)</a><a href="../pages/?v=r74">Pages index</a><a href="#" id="r44role" style="border-top:1px solid #f1ead0">Viewing as: API Customer</a></div></div>');
+  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r104 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r74#/home">Main site</a><a href="../api/?v=r74#/home">API Version A (no builder)</a><a href="../api-builder/?v=r74#/home">API Version B (with builder)</a><a href="../pages/?v=r74">Pages index</a><a href="#" id="r44role" style="border-top:1px solid #f1ead0">Viewing as: API Customer</a></div></div>');
   document.querySelector("#nhtag > button").onclick=function(){document.getElementById("nhtag").classList.toggle("open")};
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
-  var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup r103</b>";
+  var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup r104</b>";
   var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r74#/home">API Version A: no builder</a><a href="api-builder/?v=r74#/home">API Version B: with builder</a>');
  }
  if(API){var sb=document.getElementById("side");if(sb){var addSide=function(){if(sb.querySelector(".nhside")||!sb.children.length)return;var d=document.createElement("div");d.className="nhside";d.innerHTML='<a href="../?v=r74#/integrations" class="nhs"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="vertical-align:-3px"><path d="M19.1 12.9a7 7 0 0 0 0-1.8l2-1.6-1.9-3.3-2.4 1a7 7 0 0 0-1.6-.9L14.9 3h-3.8l-.3 2.3a7 7 0 0 0-1.6.9l-2.4-1-1.9 3.3 2 1.6a7 7 0 0 0 0 1.8l-2 1.6 1.9 3.3 2.4-1a7 7 0 0 0 1.6.9l.3 2.3h3.8l.3-2.3a7 7 0 0 0 1.6-.9l2.4 1 1.9-3.3-2-1.6zM13 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" transform="translate(-1 0)"/></svg></span>Integrations</a>';var anchor=sb.querySelector('a[href*="my-templates"]');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(d,anchor);else sb.appendChild(d)};new MutationObserver(addSide).observe(sb,{childList:true,subtree:true});addSide()}}
@@ -2249,7 +2249,7 @@ if(document.body)mount();else document.addEventListener("DOMContentLoaded",mount
     if(h1.textContent==="Verify Key")h1.textContent="Your API key";
     if(!app.querySelector(".r44note")){
       var d=document.createElement("div");d.className="r44note";
-      d.innerHTML="<b>No separate API sign-in.</b> You use your normal Yellow Letter HQ login. Our team turns API on for your account (API Customer role), and your key then shows in My Account &gt; Integrations.";
+      d.innerHTML="<b>No separate API sign-in.</b> You use your normal Yellow Letter HQ login. You make, copy, revoke and replace your own API keys on this page.";
       h1.parentNode.insertBefore(d,h1.nextSibling);
     }
     if(!app.querySelector("#r53ApiSub")){
@@ -2351,7 +2351,8 @@ var YLHQ_API_KEYS_CONFIG={
         me=r[0].data;var d=r[1].data;d.email=me.email;render(d,newKey,newLabel,note,failMsg)})}
     load();
   }
-  function scan(){var b=document.getElementById("ylKeys");if(b&&!b.dataset.init){mount(b);
+  var BAN=null,BAN0="";function banner(on){if(!BAN){BAN=document.querySelector(".proto-banner");if(BAN)BAN0=BAN.innerHTML}if(!BAN)return;if(on&&C.mode!=="staging"){BAN.hidden=true;return}var want=on?"<strong>Staging:</strong> API keys made here are test keys. Nothing is printed, mailed or charged.":BAN0;BAN.hidden=false;if(BAN.innerHTML!==want)BAN.innerHTML=want}
+  function scan(){var b=document.getElementById("ylKeys");banner(!!b);if(b&&!b.dataset.init){mount(b);
     /* this page has its own next steps; drop the generic Back / Continue row */
     var app=document.getElementById("app");if(app)[].forEach.call(app.querySelectorAll("a.button"),function(a){if(/^(Continue|Back)$/.test((a.textContent||"").trim())&&!a.closest(".ylk-page"))a.style.display="none"})}}
   new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan();
