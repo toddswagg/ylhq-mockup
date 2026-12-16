@@ -2151,11 +2151,11 @@ function mount(){
   kids.forEach(function(k){if(k.matches&&!k.classList.contains("ylhq-api")&&k.tagName==="DIV"&&/Yellow Letter HQ mockup/.test(k.innerText||"")&&k.children.length<8)k.style.display="none"});
   document.body.insertAdjacentHTML("afterbegin",h);
   var cur=/api-builder/.test(location.pathname)?"B":"A";
-  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r105 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r74#/home">Main site</a><a href="../api/?v=r74#/home">API Version A (no builder)</a><a href="../api-builder/?v=r74#/home">API Version B (with builder)</a><a href="../pages/?v=r74">Pages index</a><a href="#" id="r44role" style="border-top:1px solid #f1ead0">Viewing as: API Customer</a></div></div>');
+  document.body.insertAdjacentHTML("beforeend",'<div class="nhtag" id="nhtag"><button type="button">Mockup r106 &#9662; · '+cur+'</button><div class="nhm"><a href="../?v=r74#/home">Main site</a><a href="../api/?v=r74#/home">API Version A (no builder)</a><a href="../api-builder/?v=r74#/home">API Version B (with builder)</a><a href="../pages/?v=r74">Pages index</a><a href="#" id="r44role" style="border-top:1px solid #f1ead0">Viewing as: API Customer</a></div></div>');
   document.querySelector("#nhtag > button").onclick=function(){document.getElementById("nhtag").classList.toggle("open")};
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
-  var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup r105</b>";
+  var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup r106</b>";
   var pm=document.getElementById("pmenu");if(pm&&!document.getElementById("nhsw"))pm.insertAdjacentHTML("afterbegin",'<h5 id="nhsw">Switch version</h5><a href="#/home">Main site</a><a href="api/?v=r74#/home">API Version A: no builder</a><a href="api-builder/?v=r74#/home">API Version B: with builder</a>');
  }
  if(API){var sb=document.getElementById("side");if(sb){var addSide=function(){if(sb.querySelector(".nhside")||!sb.children.length)return;var d=document.createElement("div");d.className="nhside";d.innerHTML='<a href="../?v=r74#/integrations" class="nhs"><span class="ic"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="vertical-align:-3px"><path d="M19.1 12.9a7 7 0 0 0 0-1.8l2-1.6-1.9-3.3-2.4 1a7 7 0 0 0-1.6-.9L14.9 3h-3.8l-.3 2.3a7 7 0 0 0-1.6.9l-2.4-1-1.9 3.3 2 1.6a7 7 0 0 0 0 1.8l-2 1.6 1.9 3.3 2.4-1a7 7 0 0 0 1.6.9l.3 2.3h3.8l.3-2.3a7 7 0 0 0 1.6-.9l2.4 1 1.9-3.3-2-1.6zM13 15a3 3 0 1 1 0-6 3 3 0 0 1 0 6z" transform="translate(-1 0)"/></svg></span>Integrations</a>';var anchor=sb.querySelector('a[href*="my-templates"]');if(anchor&&anchor.parentNode)anchor.parentNode.insertBefore(d,anchor);else sb.appendChild(d)};new MutationObserver(addSide).observe(sb,{childList:true,subtree:true});addSide()}}
@@ -2283,7 +2283,7 @@ var YLHQ_API_KEYS_CONFIG={
   liveEndpoint:null, /* at launch: the WordPress self-serve key endpoint, e.g. "/wp-json/ylhq/v1/api-keys" */
   walletHref:"#/overview/4",
   docsUrl:"https://ylhq-api-orders.yellowletterhq.com/api/v1/docs", /* public reference (Swagger); machine-readable: docsUrl + "/openapi.json" */
-  whiteGloveHref:"https://api.leadconnectorhq.com/widget/booking/xWgeFo3X8wCxirD49wxl" /* GHL calendar "Account Manager" (round robin, 30 min). One-line swap. */
+  whiteGloveHref:"https://api.leadconnectorhq.com/widget/booking/kaldXc2eSMvNPDsQmIug" /* GHL calendar "30 Min Google Meet - Don - YLHQ" (Yellow Letter HQ location), picked by Todd. One-line swap. */
   /* LIVE MODE: the customer is already logged in to yellowletterhq.com, so the page uses the WordPress session (cookie + nonce) and the separate staging login panel and SSO buttons are not shown. */
 };
 (function(){
