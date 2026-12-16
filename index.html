@@ -537,6 +537,15 @@ ul.sp-inc{padding:0;margin:0}
 .lo-cc{justify-content:center}.cta .lo-cc .btn.sec{background:#fff;color:var(--ink);border:2px solid var(--ink)}
 .lo-prev{margin:22px 0 22px;font-size:12.5px;color:var(--mu)}.lo-prev a{margin-left:10px;font-weight:700}.lo-prev a.on{color:var(--ink);text-decoration:none;cursor:default}
 .lo-feats3{grid-template-columns:repeat(3,1fr)}
+.lo-plans3{grid-template-columns:repeat(3,1fr);max-width:1100px;margin-left:auto;margin-right:auto}
+#s-datahub .r41tabs{margin-bottom:22px}
+.r100-badge{flex-direction:column;align-items:center;gap:22px}.r100-badge b{position:static;transform:none}
+.r100-logo{display:block;width:460px;max-width:100%;height:auto;border-radius:var(--r);box-shadow:0 10px 30px rgba(0,0,0,.4);border:1px solid #444}
+#r100 .r100-form{max-width:960px;margin:0 auto}#r100 .r100-form .sp-sec{margin:0;padding:0;border:0}
+#r100 .lo-plans4 .lo-plan h3{min-height:0}
+#r100 .lo-ba{grid-template-columns:minmax(0,1fr);max-width:960px;margin:0 auto}
+@media (max-width:1023px){.lo-plans3{grid-template-columns:1fr 1fr}}
+@media (max-width:767px){#r100 .lo-t th,#r100 .lo-t td{padding:8px 5px}#r100 .htk-vis{padding:16px 12px}.lo-plans3{grid-template-columns:1fr}.r100-logo{width:240px}.r100-badge{gap:14px}}
 .hw-steps{padding:0;margin:0;list-style:none}.hw-steps .feat{list-style:none}.hw-steps .feat h3{font-size:18px}.hw-steps .feat p{font-size:15px}
 @media (max-width:767px){.hw-steps{gap:12px}.hw-steps .feat{display:grid;grid-template-columns:44px 1fr;column-gap:14px;text-align:left;padding:16px}.hw-steps .feat .ico{width:44px;height:44px;margin:0;grid-row:1/4}.hw-steps .feat .ico svg{width:22px;height:22px}.hw-steps .feat .lo-k{margin:2px 0 6px}.hw-steps .feat h3{font-size:16px;margin-bottom:6px}}.lo-pr{font:500 16px/1.2 var(--head);margin:0 0 8px!important}.lo-pr b{font:800 34px/1 var(--head)}.feat .btn{margin-top:14px}.feat .btn.sm{display:inline-flex}
 @media (max-width:1023px){.lo-plans4{grid-template-columns:repeat(2,1fr)}.lo-feats,.lo-feats3{grid-template-columns:repeat(2,1fr)}}
@@ -7631,7 +7640,7 @@ LO_ICO.cal='<path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14
 LO_ICO.eye='<path d="M12 5C7 5 2.7 8.1 1 12c1.7 3.9 6 7 11 7s9.3-3.1 11-7c-1.7-3.9-6-7-11-7zm0 11.5a4.5 4.5 0 1 1 0-9 4.5 4.5 0 0 1 0 9zm0-7a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z"/>';
 LO_ICO.send='<path d="M2 21 23 12 2 3v7l15 2-15 2z"/>';
 function loIco(k){return '<div class="ico"><svg viewBox="0 0 24 24" aria-hidden="true">'+LO_ICO[k]+'</svg></div>'}
-function loFit(){var h=document.querySelector("#bp-root.lo-page .lo-hero");if(!h)return;if(window.innerWidth<992){h.style.minHeight="";return}var top=h.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0);h.style.minHeight=Math.max(0,Math.round(window.innerHeight-top))+"px"}
+function loFit(){[].forEach.call(document.querySelectorAll("#bp-root.lo-page .lo-hero,#r100 .lo-hero"),function(h){if(!h.getClientRects().length)return;if(window.innerWidth<992){h.style.minHeight="";return}var top=h.getBoundingClientRect().top+(window.scrollY||window.pageYOffset||0);h.style.minHeight=Math.max(0,Math.round(window.innerHeight-top))+"px"})}
 function loFitSoon(){loFit();setTimeout(loFit,60);setTimeout(loFit,400);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(loFit)}
 window.addEventListener("resize",loFit);
 function renderOrganizer(root,Q){
@@ -7789,6 +7798,83 @@ function renderReturnedInfo(root,Q){
   loFitSoon();
 }
 bp("returned-mail-info","YLHQ Returned Mail",function(root,arg,Q){renderReturnedInfo(root,Q||{})},"account");
+/* r100: HQ DataHub tabs in the Returned Mail / List Organizer page style */
+LO_ICO.home='<path d="M12 3 2 12h3v8h6v-6h2v6h6v-8h3L12 3z"/>';
+LO_ICO.chart='<path d="M5 9.2h3V19H5V9.2zM10.6 5h2.8v14h-2.8V5zm5.6 8H19v6h-2.8v-6z"/>';
+LO_ICO.doc='<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>';
+window.r100DH=r100DH;
+function r100DH(host,sec,sc){
+  var jump=function(id,l,cls){return '<a class="btn '+(cls||"")+'" href="#'+id+'" data-lojump="'+id+'">'+l+'</a>'};
+  var sh=function(a,b,p){return '<div class="sh"><h2>'+a+' <b>'+b+'</b></h2><div class="rule"></div>'+(p?'<p><i>'+p+'</i></p>':'')+'</div>'};
+  var faq=function(list){return '<div class="sp-faq lo-faq">'+list.map(function(q){return '<details><summary>'+q[0]+'</summary><p>'+q[1]+'</p></details>'}).join("")+'</div>'};
+  var inc=function(list){return '<ul class="sp-inc lo-inc">'+list.map(function(x){return '<li><i>&#10003;</i><span>'+x+'</span></li>'}).join("")+'</ul>'};
+  var steps=function(list){return '<div class="sp-steps lo-steps">'+list.map(function(t,k){return '<div class="sp-step"><b class="n">'+(k+1)+'</b><h3>'+t[0]+'</h3><p>'+t[1]+'</p></div>'}).join("")+'</div>'};
+  var hero=function(tag,h1,lead,price,cta,badge){return '<section class="lo-hero"><div class="wrap"><div class="roa-in"><div><span class="ro-tag">'+tag+'</span><h1>'+h1+'</h1><p>'+lead+'</p><p class="lo-hprice">'+price+'</p><div class="lo-cta">'+cta+'</div></div>'+badge+'</div></div></section>'};
+  var revs=function(what){return '<div class="lo-score"><b>5.0</b><span class="lo-stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span>from 266 Google reviews of Yellow Letter HQ, as shown on <a href="https://www.yellowletterhq.com/" target="_blank" rel="noopener">yellowletterhq.com</a> (read Dec 14, 2026)</span></div>'+
+    '<div class="lo-rev">'+[
+     ["Huge shoutout to Josh for helping me correct my mailing list and giving me some pro tips! Thank you again and I look forward to working with you guys!","Markus G.","Google review, Sep 2025"],
+     ["Been using them for years, always do a great job. Customer service is top notch!","Colin E.","Google review, Nov 2025"],
+     ["I\u2019ve had a great experience working with Yellow Letter HQ over the past year. They are always responsive, helpful, and quick to accommodate letter customizations tailored to the results we\u2019re aiming for. Highly recommend!","Melanie P.","Google review, Jan 2026"]
+    ].map(function(q){return '<blockquote class="lo-q"><span class="lo-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><p>\u201C'+q[0]+'\u201D</p><cite><b>'+q[1]+'</b>'+q[2]+'</cite></blockquote>'}).join("")+'</div>'+
+    '<p class="lo-note lo-c">These reviews are about Yellow Letter HQ as a whole, not '+what+' by itself.</p>'};
+  var SIGN='<a class="btn sec lg" href="https://hqdata.realeflow.com/Account/Account/LogOn" target="_blank" rel="noopener noreferrer" data-demo="dh-signin">Already a DataHub client? Sign in</a>';
+  var h="";
+  if(!sec){
+    var lg=document.querySelector("#s-datahub img.dh-logo")||document.querySelector("#s-datahub img.dh-signin-logo"),lsrc=lg?lg.getAttribute("src"):((DHAPPHTML||"").match(/<img class="dh-logo" src="([^"]+)"/)||[])[1];
+    var badge='<div class="roa-badge lo-badge r100-badge">'+(lsrc?'<img class="r100-logo" src="'+lsrc+'" alt="HQ DataHub logo">':'')+'<b>Unlimited skip tracing</b></div>';
+    var incl=[["home","Core Property Data","Nationwide records, owner info, mortgage and transaction history."],["chart","State AI - Sellability Score","0-1,000 score per property. Retail, Wholesale and Rental models."],["doc","Lien Data","10 dedicated lien types, each with targeted direct mail pieces."],["filter","Leadpipes Suite AI","Premium filters, Signal AI heatmaps, Target Match AI."],["find","Unlimited Skip Tracing","Included on all plans, no per-record charges."],["out","60,000 Records/Month","Up to 10,000 records per single download."]];
+    h+=hero("HQ DataHub","HQ DataHub","Explore the platform, compare plans, and continue to the signup flow when you are ready.","From <b>$97</b> / mo after a one-time buy-in",jump("dh-plans","See plans","lg")+SIGN,badge)+
+     '<section class="s"><div class="wrap">'+sh("Included on","Every Plan")+'<div class="feats lo-feats lo-feats3">'+incl.map(function(x){return '<div class="feat">'+loIco(x[0])+'<small class="lo-k">Every plan</small><h3>'+x[1]+'</h3><p>'+x[2]+'</p></div>'}).join("")+'</div></div></section>'+
+     '<section class="s alt" id="dh-plans"><div class="wrap">'+sh("Pick Your","Plan","Unlimited Skip Tracing is included on all plans.")+'<div class="lo-plans lo-plans4 lo-plans3">'+[
+       ["One time","Trial","$250","one time","90 days full access, then $349/mo. Start with 90 days of access for $250. After the first 90 days, access continues on the $349/mo plan.","#/datahub-signup/1240","Select Trial"," sec"],
+       ["Best value","Buy-In","$97","/ mo","After one-time buy-in, save up to $3,024/yr. Pay a one-time fee to unlock the lowest monthly rate. The buy-in covers your add-ons permanently. Buy-in options are listed below.","#/datahub-signup/1241","Select Buy-In",""],
+       ["No buy-in","Month-to-Month","$349","/ mo","No buy-in required, cancel anytime. Basic Leads 60K/mo with 1 State AI, Lien Data, and Unlimited Skip Tracing.","#/datahub-signup/1239","Select Month-to-Month"," sec"]
+      ].map(function(x){return '<div class="stat lo-plan"><div class="lo-k">'+x[0]+'</div><h3>'+x[1]+'</h3><div class="stat-num">'+x[2]+'<small>'+x[3]+'</small></div><p>'+x[4]+'</p><a class="btn'+x[7]+'" href="'+x[5]+'">'+x[6]+'</a></div>'}).join("")+'</div></div></section>'+
+     '<section class="s"><div class="wrap">'+sh("Buy-In Options and","Annual Savings","Each buy-in is a one-time fee. After it, the plan is $97/mo.")+'<div class="lo-ba">'+
+      '<div class="htk-vis"><div class="htk-head"><b>Buy-In Options</b><span>One-time fee</span></div><div class="tw"><table class="lo-t"><thead><tr><th>What You\'re Buying</th><th>One-Time Fee</th><th>Then Monthly</th></tr></thead><tbody>'+
+       [["State AI only","$2,500"],["Lien Data only","$1,500"],["Skip Tracing only","$1,000"],["State AI + Lien Data","$4,000"],["State AI + Lien Data + Skip Tracing","$5,000"]].map(function(r){return '<tr><td>'+r[0]+'</td><td><b>'+r[1]+'</b></td><td>$97/mo</td></tr>'}).join("")+
+      '</tbody></table></div></div>'+
+      '<div class="htk-vis"><div class="htk-head"><b>Annual Savings at $97/mo vs. Competition</b><span>Per year</span></div><div class="tw dh-save-t"><table class="lo-t"><thead><tr><th>Competitor</th><th>Their Monthly</th><th>Your Monthly</th><th>Monthly Savings</th><th>Annual Savings</th></tr></thead><tbody>'+
+       [["BatchLeads Professional","$349/mo","$252/mo","$3,024/yr"],["PropStream Pro","$199/mo","$102/mo","$1,224/yr"]].map(function(r){return '<tr><td data-l="Competitor">'+r[0]+'</td><td data-l="Their Monthly">'+r[1]+'</td><td data-l="Your Monthly">$97/mo</td><td data-l="Monthly Savings">'+r[2]+'</td><td data-l="Annual Savings"><span class="tg ok">'+r[3]+'</span></td></tr>'}).join("")+
+      '</tbody></table></div></div></div>'+
+      '<div class="lo-cta lo-cc lo-mt">'+jump("dh-plans","See plans","lg")+'</div></div></section>'+
+     '<section class="s alt"><div class="wrap">'+sh("Not on a","Plan?","Two ways to buy without a plan.")+'<div class="feats lo-feats2">'+
+      '<div class="feat">'+loIco("list")+'<h3>List Source</h3><p>A separate leads-only membership. Pull leads for your mail campaigns without a DataHub plan. Billed monthly, cancel any time.</p><a class="bm-link" href="#/datahub?s=list-source">See plans and sign up</a></div>'+
+      '<div class="feat">'+loIco("find")+'<h3>Skip Tracing</h3><p>Not on a DataHub plan? Order by the record instead: upload a list and get owner phones, emails and mailing addresses back. No membership needed.</p><a class="bm-link" href="#/datahub?s=skip-tracing">See pricing and order</a></div></div></div></section>'+
+     '<section class="s"><div class="wrap">'+sh("What Customers","Say")+revs("HQ DataHub")+'</div></section>'+
+     '<div class="cta"><div class="wrap"><h2>Get Started with HQ DataHub</h2><div class="rule"></div><p>Trial: $250 for 90 days, then $349/mo. Buy-In: one-time fee, then just $97/mo. Month-to-Month: $349/mo with Basic Leads 60K/mo, 1 State AI, Lien Data, and Unlimited Skip Tracing.</p><div class="lo-cta lo-cc"><a class="btn dark lg" href="#/datahub-signup">Get Started</a></div></div></div>';
+    host.innerHTML=h;
+  }else{
+    var d=SUBP[sec],pic=(SUBS_PIC.art||[])[d.i],skip=sec==="skip-tracing";
+    var bdg='<div class="roa-badge lo-badge">'+(pic?'<img src="'+pic+'" alt="'+esc(d.n)+'">':'')+'<b>'+(skip?'Phones, emails, addresses':'3 cents a record')+'</b></div>';
+    if(skip){
+      h+=hero("No membership needed",esc(d.n),d.lead,"From <b>$0.10</b> per hit &middot; "+d.note.split(". ")[0],jump("r100-buy","Order Skip Tracing","lg")+jump("r100-price","See pricing","sec lg"),bdg)+
+       '<section class="s"><div class="wrap">'+sh("What&#39;s","Included")+inc(d.inc)+(d.extra?'<p class="lo-terms">'+d.extra+'</p>':'')+'</div></section>'+
+       '<section class="s alt" id="r100-price"><div class="wrap">'+sh("Skip Tracing","Pricing","100 record minimum. Business skip tracing is 3 cents more a record.")+'<div class="lo-plans lo-plans4">'+d.table.map(function(t){var m=/^(\$[\d.]+)\s*(.*)$/.exec(t[1])||[0,t[1],""];return '<div class="stat lo-plan"><div class="lo-k">Records</div><h3>'+t[0]+'</h3><div class="stat-num">'+m[1]+'<small>'+(m[2]||"per hit")+'</small></div></div>'}).join("")+'</div>'+
+        '<div class="lo-cta lo-cc">'+jump("r100-buy","Order Skip Tracing","lg")+'</div></div></section>'+
+       '<section class="s"><div class="wrap">'+sh("How It","Works")+steps(d.steps)+'</div></section>'+
+       '<section class="s alt" id="r100-buy"><div class="wrap">'+sh("Order","Skip Tracing","There are no refunds on skip tracing, for any reason.")+'<div class="r100-form"></div></div></section>'+
+       '<section class="s"><div class="wrap">'+sh("What Customers","Say")+revs("Skip Tracing")+'</div></section>'+
+       '<section class="s alt"><div class="wrap">'+sh("Common","Questions")+faq(d.faq)+'</div></section>'+
+       '<div class="cta"><div class="wrap"><h2>Order Skip Tracing</h2><div class="rule"></div><p>'+d.note+'</p><div class="lo-cta lo-cc">'+jump("r100-buy","Order Skip Tracing","dark lg")+'</div></div></div>';
+    }else{
+      h+=hero("Subscription",esc(d.n),d.lead,"From <b>$"+d.price+"</b> / mo &middot; Cancel any time",jump("r100-plans","Sign up now","lg")+jump("r100-plans","See plans","sec lg"),bdg)+
+       '<section class="s"><div class="wrap">'+sh("What&#39;s","Included")+inc(d.inc)+(d.extra?'<p class="lo-terms">'+d.extra+'</p>':'')+'</div></section>'+
+       '<section class="s alt" id="r100-plans"><div class="wrap">'+sh("Pick Your","Plan","Cancel any time.")+'<div class="lo-plans">'+d.plans.map(function(pl,k){return '<div class="stat lo-plan"><div class="lo-k">'+(k?'Bundle':'Membership')+'</div><h3>'+esc(pl[0])+'</h3><div class="stat-num">$'+pl[1]+'<small>'+pl[2]+'</small></div><p>'+esc(pl[3])+'</p><a class="btn'+(k?' dark':'')+'" href="#r100-buy" data-r100plan="'+k+'">Sign up</a></div>'}).join("")+'</div>'+
+        '<h3 class="lo-sub">Signing up</h3>'+steps(d.steps)+'<p class="lo-terms">To cancel a subscription, create a ticket on the website. <a href="#/terms">Terms and Conditions</a></p></div></section>'+
+       '<section class="s" id="r100-buy"><div class="wrap">'+sh("Sign","Up")+'<div class="r100-form"></div></div></section>'+
+       '<section class="s alt"><div class="wrap">'+sh("What Customers","Say")+revs("List Source")+'</div></section>'+
+       '<section class="s"><div class="wrap">'+sh("Common","Questions")+faq(d.faq)+'</div></section>'+
+       '<div class="cta"><div class="wrap"><h2>Sign Up for List Source</h2><div class="rule"></div><p>Cancel any time.</p><div class="lo-cta lo-cc">'+jump("r100-plans","Sign up now","dark lg")+'</div></div></div>';
+    }
+    host.innerHTML=h;
+    var sub=sc&&sc.querySelector("#r42-sub"),slot=host.querySelector(".r100-form");
+    if(sub&&slot){[].forEach.call(sub.children,function(c){if(c.id!=="sp-buy")c.style.display="none"});var sb=sub.querySelector("#sp-buy");if(sb){var t=sb.querySelector("h2");if(t)t.style.display="none"}slot.appendChild(sub)}
+    [].forEach.call(host.querySelectorAll("[data-r100plan]"),function(a){a.onclick=function(e){e.preventDefault();var x=host.querySelector('input[name="spPlan"][value="'+a.getAttribute("data-r100plan")+'"]');if(x){x.checked=true;x.dispatchEvent(new Event("change"));if(x.onchange)x.onchange()}var t=document.getElementById("r100-buy");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}});
+  }
+  [].forEach.call(host.querySelectorAll("[data-lojump]"),function(a){a.onclick=function(e){e.preventDefault();var t=document.getElementById(a.getAttribute("data-lojump"));if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}});
+  loFitSoon();
+}
 /* ---------- Fix 178: app pages (shells only; their insides were not read for this mockup) ---------- */
 var APPS={datahub:["HQ DataHub","Your lists, skip tracing and data in one place.",["Lists","Skip tracing","Appends","Exports"]],listsource:["List Source","Pull lead lists at 3 cents a record.",["New search","Saved searches","My lists"]],organizer:["List Organizer","Clean, merge and tag your lists.",["My lists","Merge","Tags"]],scanner:["Returned Mail Scanner","Scan returned mail into a list.",["Scan","Lists"]]};
 bp("app",function(a){return (APPS[a]||APPS.datahub)[0]},function(root,arg,Q){if(arg==="organizer"){renderOrganizer(root,Q||{});return}var a=APPS[arg]||APPS.datahub;
@@ -10345,7 +10431,7 @@ function mount(){
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   /* r71: the revision shows on the Pages pill and as the first line of its menu, from one constant (the "Mockup rNN" text below is bumped each round) */
-  window.YL_REV=window.YL_REV||"Mockup r99".replace("Mockup ","");
+  window.YL_REV=window.YL_REV||"Mockup r100".replace("Mockup ","");
   /* r79 (Dec 14): the mockup is one page with # routes, so an open tab keeps an old revision until reloaded. Check for a newer one and offer a reload. */
   (function(){var cur=parseInt(String(window.YL_REV||"").replace(/\D/g,""),10)||0;function chk(){if(document.hidden||!window.fetch)return;fetch(location.pathname+"?ylrev="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/YL_REV\|\|"Mockup r(\d+)"/.exec(t||""),n=m?+m[1]:0;if(n>cur&&!document.getElementById("ylNewRev")){var d=document.createElement("div");d.id="ylNewRev";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:99999;background:#FFC523;color:#262626;border-radius:99px;padding:10px 16px;font:700 14px Montserrat,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:92vw";d.innerHTML='A newer mockup (r'+n+') is ready. <button type="button" style="margin-left:8px;border:0;background:#262626;color:#fff;border-radius:99px;padding:6px 12px;font:inherit;cursor:pointer">Reload</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}}).catch(function(){})}setInterval(chk,120000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setTimeout(chk,20000)})();
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup "+YL_REV+"</b>";
@@ -10389,12 +10475,14 @@ function tick(){
   var sc=document.getElementById("r42-sec");if(!sc){sc=document.createElement("div");sc.id="r42-sec";sc.className="wrap page";sc.style.display="none";dh.appendChild(sc)}
   var ov=document.getElementById("r41-dh");
   if(!ov){ov=document.createElement("div");ov.id="r41-dh";ov.innerHTML='<h2>Not on a plan?</h2><p style="color:#555;margin:0">Two ways to buy without a plan.</p><div class="g"><div class="c" id="r41-ls"><b>List Source</b><p>A separate leads-only membership. Pull leads for your mail campaigns without a DataHub plan. Billed monthly, cancel any time.</p><a class="btn" href="#/datahub?s=list-source">See plans and sign up</a></div><div class="c" id="r41-st"><b>Skip Tracing</b><p>Not on a DataHub plan? Order by the record instead: upload a list and get owner phones, emails and mailing addresses back. No membership needed.</p><a class="btn" href="#/datahub?s=skip-tracing">See pricing and order</a></div></div>';dh.appendChild(ov)}
-  [].forEach.call(dh.children,function(c){if(c===sc||c.classList.contains("r41tabs"))return;if(sec){if(c.dataset.r42==null&&c.style.display!=="none")c.dataset.r42="show";if(c.dataset.r42!=null)c.style.display="none"}else if(c.dataset.r42!=null){c.style.display="";delete c.dataset.r42}});
+  var r100=document.getElementById("r100");if(!r100){r100=document.createElement("div");r100.id="r100";r100.className="lo-page";var t0=dh.querySelector(".r41tabs");dh.insertBefore(r100,t0?t0.nextSibling:dh.firstChild)}
+  [].forEach.call(dh.children,function(c){if(c===r100||c.classList.contains("r41tabs"))return;if(c.style.display!=="none")c.style.display="none"});
   [].forEach.call(dh.querySelectorAll(".r41tabs a"),function(a){a.classList.toggle("on",a.dataset.s===sec)});
-  if(sec){sc.style.display="";if(sc.dataset.s!==sec){sc.dataset.s=sec;var o=document.getElementById("sub-root");if(o)o.id="sub-root-x";sc.innerHTML="";var i=document.createElement("div");i.id="sub-root";sc.appendChild(i);try{window.__renderSubPage(sec)}catch(e){console.error(e)}i.id="r42-sub";if(o)o.id="sub-root";
+  if(sec){if(sc.dataset.s!==sec){sc.dataset.s=sec;var o=document.getElementById("sub-root");if(o)o.id="sub-root-x";sc.innerHTML="";var i=document.createElement("div");i.id="sub-root";sc.appendChild(i);try{window.__renderSubPage(sec)}catch(e){console.error(e)}i.id="r42-sub";if(o)o.id="sub-root";
    [].forEach.call(sc.querySelectorAll(".sp-back,.crumbs"),function(e){e.style.display="none"});[].forEach.call(sc.querySelectorAll('a.btn.sec[href="#/subscriptions"]'),function(e){e.style.display="none"});
    window.scrollTo(0,0)}}
-  else{sc.style.display="none";sc.dataset.s=""}
+  else{sc.dataset.s=""}
+  if(r100.dataset.s!==sec){r100.dataset.s=sec;try{if(window.r100DH)window.r100DH(r100,sec,sc);else r100.dataset.s="_"}catch(e){console.error(e)}}
  }
 
  (function(){
