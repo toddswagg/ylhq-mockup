@@ -7372,21 +7372,81 @@ bp("handwriting-font","Make Your Handwriting Font",function(root,arg,Q){
   var us=q("#useSample");if(us)us.onclick=function(e){e.preventDefault();["slot1","slot2"].forEach(function(id){var s=q("#"+id);s.classList.add("hwf-done");s.querySelector(".hwf-e").hidden=true;s.querySelector(".hwf-pic").hidden=false;s.querySelector(".hwf-chk").hidden=false});var t=q("#toPrev");t.style.opacity=1;t.style.pointerEvents="auto"};
   var ap=q("#approve");if(ap)ap.onclick=function(e){e.preventDefault();try{sessionStorage.setItem("ylHW","pending")}catch(x){}q("#saved").hidden=false;q("#pend").hidden=false;ap.style.opacity=.4};
 });
+/* r102: self-serve API keys (staging). Talks to the staging key service (Cloudflare Worker). The staging secret lives only on that service. */
+var YLK_API="https://ylhq-staging-apikeys.mail-preview.workers.dev/v1",YLK_T="ylhqStgKeyTok";
+function ylKeys(root){
+  var box=root.querySelector("#ylKeys");if(!box)return;
+  var tok="";try{tok=sessionStorage.getItem(YLK_T)||""}catch(e){}
+  function call(m,p,b){return fetch(YLK_API+p,{method:m,headers:Object.assign({"Content-Type":"application/json"},tok?{"Authorization":"Bearer "+tok}:{}),body:b?JSON.stringify(b):(m==="POST"?"{}":undefined)}).then(function(r){return r.json().catch(function(){return {ok:false,error:{code:"bad_reply",message:"The key service did not answer. Try again."}}}).then(function(j){if(r.status===401&&tok&&p!=="/auth/login"){tok="";try{sessionStorage.removeItem(YLK_T)}catch(e){}}return j})},function(){return {ok:false,error:{code:"offline",message:"Could not reach the key service. Check your connection and try again."}}})}
+  function dt(s){try{return new Date(s).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})}catch(e){return s}}
+  function stPill(k){var c=k.status===1?["#ECFDF3","#ABEFC6","#05603A"]:["#F7F7F8","#D4D4D8","#71717A"];return '<span class="chip" style="background:'+c[0]+';border-color:'+c[1]+';color:'+c[2]+'">'+esc(k.status_text)+'</span>'}
+  var intro='<div style="margin:0 0 16px;padding:14px 16px;border:2px solid #f0e3a8;background:#fffbea;border-radius:14px"><b>Staging: These Are Test Keys</b><p style="margin:6px 0 0">Every order sent with a key from this page is a test order. Nothing is printed, mailed or charged. For live orders, use your live API key and <a href="#/integrations?tab=wallet" style="font-weight:700;color:#262626">add funds to your wallet</a> first.</p></div>';
+  function loginView(msg){
+    box.innerHTML='<div class="panel" style="max-width:860px"><h3 style="font-size:18px;margin-bottom:4px">Log In to Manage API Keys</h3><p class="muted" style="margin:0 0 14px">Use your Yellow Letter HQ email and password. On staging, only test accounts work.</p>'+intro+
+      '<div class="bp-bad" id="ylkErr" role="alert" style="'+(msg?"":"display:none;")+'margin-bottom:12px">'+(msg?esc(msg):"")+'</div><form id="ylkF" novalidate>'+fld("ylkE","Email Address","",1,"email")+fld("ylkP","Password","",1,"password")+'<button class="btn" type="submit">Log in</button></form></div>';
+    box.querySelector("#ylkF").onsubmit=function(e){e.preventDefault();var em=box.querySelector("#ylkE").value.trim(),pw=box.querySelector("#ylkP").value,er=box.querySelector("#ylkErr");
+      if(!em||!pw){er.innerHTML="<b>Error:</b> Enter your email and password.";er.style.display="";return}
+      var b=this.querySelector("button");b.disabled=true;b.textContent="Logging in\u2026";
+      call("POST","/auth/login",{email:em,password:pw}).then(function(j){if(j.ok){tok=j.data.token;try{sessionStorage.setItem(YLK_T,tok)}catch(x){}load()}else{b.disabled=false;b.textContent="Log in";er.innerHTML="<b>Error:</b> "+esc(j.error.message);er.style.display=""}})};
+  }
+  function reveal(key,label){
+    return '<div class="bp-ok" id="ylkNew" role="status" style="margin:0 0 16px;font-weight:400"><b>Your New API Key'+(label?": "+esc(label):"")+'</b><p style="margin:6px 0 10px">Copy it now and keep it somewhere safe. For your security, we show it only once.</p>'+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="ylkKey" value="'+esc(key)+'" readonly aria-label="New API key" style="flex:1;min-width:240px;font-family:ui-monospace,Menlo,monospace;font-size:14px"><button class="btn" type="button" id="ylkCopy">Copy</button><button class="btn sec" type="button" id="ylkDone">I Saved My Key</button></div>'+
+      '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Send it in the <code>X-API-Key</code> header. It works right away.</p></div>';
+  }
+  function render(d,newKey,newLabel,note){
+    var act=d.keys.filter(function(k){return k.status===1}).length;
+    var off=d.keys.filter(function(k){return k.status!==1}),shown=d.keys.filter(function(k){return k.status===1}).concat(off.slice(0,5)),hid=off.length-Math.min(off.length,5);
+    var rows=shown.map(function(k){return '<tr><td><b>'+esc(k.label)+'</b></td><td style="font-family:ui-monospace,Menlo,monospace">\u2022\u2022\u2022\u2022'+esc(k.last4)+'</td><td>'+dt(k.created_at)+'</td><td>'+stPill(k)+(k.status!==1&&k.revoked_at?'<div class="muted" style="font-size:12px;margin-top:2px">'+dt(k.revoked_at)+'</div>':'')+'</td><td style="white-space:nowrap">'+(k.status===1?'<button class="btn sec sm" type="button" data-ylk="replace" data-id="'+k.id+'">Replace</button> <button class="btn sec sm" type="button" data-ylk="revoke" data-id="'+k.id+'">Revoke</button>':'<span class="muted">\u2014</span>')+'</td></tr>'}).join("");
+    box.innerHTML='<div class="panel" style="max-width:860px"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap"><h3 style="font-size:18px;margin-bottom:4px">Your API Keys</h3><span class="muted" style="font-size:13px">Logged in as <b>'+esc(d.email||"")+'</b> \u00b7 <a href="#" id="ylkOut">Log out</a></span></div>'+
+      '<p class="muted" style="margin:0 0 14px">Make a key for each tool you connect, like Zapier or your CRM. Your current keys keep working when you add a new one.</p>'+intro+
+      (note?'<div class="note info" style="margin-bottom:14px">'+note+'</div>':'')+(newKey?reveal(newKey,newLabel):'')+
+      (d.staging_secret_configured?'':'<div class="bp-bad" style="margin-bottom:14px">Staging is not set up yet: the staging secret is not configured. You can look around, but new keys cannot be made yet.</div>')+
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end;margin:0 0 16px"><div class="fld" style="flex:1;min-width:220px;margin:0"><label class="f" for="ylkL">Key Name</label><input class="inp" id="ylkL" maxlength="60" placeholder="For example: Zapier" autocomplete="off"></div><button class="btn" type="button" id="ylkAdd"'+(act>=d.max_active?" disabled":"")+'>Create API Key</button></div>'+
+      '<div class="bp-bad" id="ylkErr" role="alert" style="display:none;margin-bottom:12px"></div>'+
+      (d.keys.length?'<div class="tw"><table class="bp-tbl"><thead><tr><th>Name</th><th>Key</th><th>Created</th><th>Status</th><th>Actions</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<p class="muted" style="margin:0">You have no API keys yet. Create one above.</p>')+
+      '<p class="muted" style="font-size:12.5px;margin:10px 0 0">'+(hid?hid+' older turned-off '+(hid===1?'key is':'keys are')+' hidden. ':'')+'Up to '+d.max_active+' active keys. We never email your key, and we can\u2019t show it again later. Lost one? Replace it.</p></div>';
+    var q=function(s){return box.querySelector(s)};
+    var er=q("#ylkErr");function fail(j){er.innerHTML="<b>Error:</b> "+esc(j.error.message);er.style.display=""}
+    q("#ylkOut").onclick=function(e){e.preventDefault();call("POST","/auth/logout");tok="";try{sessionStorage.removeItem(YLK_T)}catch(x){}loginView()};
+    var cp=q("#ylkCopy");if(cp)cp.onclick=function(){var i=q("#ylkKey");i.select();var done=function(){cp.textContent="Copied";toast("API key copied.")};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(i.value).then(done,function(){document.execCommand("copy");done()});else{document.execCommand("copy");done()}};
+    var dn=q("#ylkDone");if(dn)dn.onclick=function(){var n=q("#ylkNew");if(n)n.remove()};
+    q("#ylkAdd").onclick=function(){var b=this,l=q("#ylkL").value.trim();b.disabled=true;b.textContent="Creating\u2026";er.style.display="none";
+      call("POST","/keys",{label:l||"API Key"}).then(function(j){if(j.ok)load(j.data.key,j.data.item.label);else{b.disabled=false;b.textContent="Create API Key";fail(j)}})};
+    [].forEach.call(box.querySelectorAll("[data-ylk]"),function(b){b.onclick=function(){var id=b.getAttribute("data-id"),a=b.getAttribute("data-ylk"),k=d.keys.filter(function(x){return String(x.id)===id})[0];
+      var nm=esc(k.label)+' (\u2022\u2022\u2022\u2022'+esc(k.last4)+')';
+      modal(a==="revoke"?"Revoke This API Key?":"Replace This API Key?",a==="revoke"?'<p>Revoke <b>'+nm+'</b>? It stops working right away. Any tool that uses it can no longer send orders.</p>':'<p>Replace <b>'+nm+'</b>? We make a new key and turn this one off right away. Put the new key in your tools after you copy it.</p>',
+        [{label:"Cancel",cls:"btn sec"},{label:a==="revoke"?"Revoke Key":"Replace Key",cls:"btn",fn:function(){
+          [].forEach.call(box.querySelectorAll("[data-ylk]"),function(x){x.disabled=true});
+          call("POST","/keys/"+id+"/"+a).then(function(j){if(!j.ok){load(null,null,null,j);return}
+            if(a==="revoke"){toast("API key revoked.");load()}else load(j.data.key,j.data.item.label,j.data.old_revoked?"":"The new key is ready, but the old key could not be turned off. Try Revoke on it again.")})}}])}});
+  }
+  var me=null;
+  function load(newKey,newLabel,note,failJ){
+    if(!tok){loginView();return}
+    if(!newKey)box.innerHTML='<div class="panel" style="max-width:860px"><p class="muted" style="margin:0">Loading your API keys\u2026</p></div>';
+    Promise.all([me?Promise.resolve({ok:true,data:me}):call("GET","/me"),call("GET","/keys")]).then(function(r){
+      if(!r[0].ok||!r[1].ok){if(!tok){loginView("Your session ended. Please log in again.");return}box.innerHTML='<div class="panel" style="max-width:860px"><div class="bp-bad">'+esc((r[1].error||r[0].error).message)+'</div></div>';return}
+      me=r[0].data;var d=r[1].data;d.email=me.email;render(d,newKey,newLabel,note);
+      if(failJ){var er=box.querySelector("#ylkErr");er.innerHTML="<b>Error:</b> "+esc(failJ.error.message);er.style.display=""}})}
+  load();
+}
 bp("integrations","Integrations",function(root,arg,Q){var v=Q.v||"",t=Q.tab||"";
   var h=accTop("Integrations","Send orders from your own software with the YLHQ API or Zapier.")+mockBar([["","API turned on"],["noapi","No API access"]],v,"#/integrations");
   if(v==="noapi"){root.innerHTML=h+'<div class="panel" style="max-width:720px"><h3 style="font-size:18px;margin-bottom:6px">API Access Is Not Turned On for Your Account</h3><p class="muted" style="margin:0 0 14px">With the API you can send lists and place orders from your CRM or Zapier. Ask us to turn it on.</p><div class="bp-row" style="margin:0"><a class="btn" href="#/contact">Ask for API access</a><a class="btn sec" href="'+lnk("api-docs","API guide")+'">Read the API guide</a></div><p class="muted" style="font-size:12.5px;margin:14px 0 0">Today this shows only "Coming Soon - Create a Zap".</p></div>';return}
-  var tabs=[["","Overview"],["templates","My Templates"],["wallet","Account Balance"]];
+  var tabs=[["","Overview"],["keys","API Keys"],["templates","My Templates"],["wallet","Account Balance"]];
   var tb='<div class="bp-mock" style="background:#fff"><span>Section:</span>'+tabs.map(function(x){return '<a class="chip'+(x[0]===t?" on":"")+'" href="#/integrations'+(x[0]?"?tab="+x[0]:"")+'">'+x[1]+'</a>'}).join("")+'<a class="chip" href="#/api-orders">API order history</a></div>';
   var body;
-  if(t==="templates")body='<div class="panel" style="padding:26px"><div data-ylib data-ctx="main" data-new="#/custom-template"></div></div>';
+  if(t==="keys")body='<div id="ylKeys" data-safe-off="1"></div>';
+  else if(t==="templates")body='<div class="panel" style="padding:26px"><div data-ylib data-ctx="main" data-new="#/custom-template"></div></div>';
   else if(t==="wallet")body='<div class="panel" style="max-width:860px;padding:0;border:0;background:none;box-shadow:none"><iframe id="wlf" title="Account Balance" src="api-builder/?v=r74&embed=proof#/overview/4" style="width:100%;height:1100px;border:0;display:block" scrolling="no"></iframe></div>';
   else body='<div class="panel" style="max-width:860px"><h3 style="font-size:18px;margin-bottom:4px">API Key</h3><p class="muted" style="margin:0 0 12px">Send it in the <code>X-API-Key</code> header on every call. Keep it private, like a password.</p>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap"><input class="inp" id="apiK" value="'+KEYM+'" readonly aria-label="API key" style="flex:1;min-width:240px;font-family:ui-monospace,Menlo,monospace"><button class="btn sec" id="apiShow">Show</button><button class="btn" id="apiCopy">Copy</button></div>'+
-    '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Mockup, example only. No key is shown. Lost it? <a href="'+lnk("lost-api-key","Lost API Key")+'">Get a new key</a>.</p>'+
+    '<p class="muted" style="font-size:12.5px;margin:8px 0 0">Mockup, example only. No key is shown. Lost it? <a href="'+lnk("lost-api-key","Lost API Key")+'">Get a new key</a>.</p><a class="btn sec" href="#/integrations?tab=keys" style="margin-top:10px">Manage API Keys</a>'+
     '<div class="r53-api-sub" style="margin:14px 0 0;padding:14px 16px;border:2px solid #f0e3a8;background:#fffbea;border-radius:14px"><p style="margin:0 0 10px">You use your normal Yellow Letter HQ sign-in. To send orders through the API, subscribe to the API plan.</p><button type="button" class="btn" id="r53IntSub">Sign up for API subscription</button><div id="r53IntPlan" hidden style="margin-top:12px;padding:12px 14px;border:1px solid #e6e2d3;background:#fff;border-radius:12px"><b>API subscription</b><p style="margin:6px 0">Same Yellow Letter HQ login. No separate API sign-in.</p><ul style="margin:6px 0 10px 18px"><li>Send orders with your templates</li><li>Test Order &amp; Proof</li><li>Tracking and webhooks</li></ul><p class="muted" style="font-size:12.5px">Sample plan for this mockup. Nothing is charged.</p><button type="button" class="btn" id="r53IntGo">Subscribe</button></div><p id="r53IntOn" class="muted" hidden style="margin:10px 0 0;font-weight:700;color:#111">API subscription is on for this account (mock).</p></div></div>'+
     '<div class="bp-tiles" style="margin-top:16px"><a href="#/integrations?tab=templates"><b>My Templates</b><span>Review templates for API. Template IDs to use in your API calls.</span></a><a href="#/custom-template"><b>Design a New Mail Piece</b><span>Create a new template, then use it in the API.</span></a><a href="#/integrations?tab=wallet"><b>Account Balance</b><span>Balance: '+money(WALLET)+' (sample)</span></a><a href="#/api-orders"><b>API Order History</b><span>Orders sent by the API or Zapier.</span></a></div>'+
     '<a class="btn sec block" href="'+lnk("api-docs","API guide")+'" style="margin-top:12px">API guide and resources</a>';
-  root.innerHTML=h+tb+body;
+  root.innerHTML=h+tb+body;if(t==="keys")ylKeys(root);
   var s=$("#apiShow");if(s)s.onclick=function(){var k=$("#apiK"),on=k.value===KEYM;k.value=on?KEYF:KEYM;this.textContent=on?"Hide":"Show"};
   var subOpen=$("#r53IntSub"), plan=$("#r53IntPlan"), go=$("#r53IntGo"), onp=$("#r53IntOn");
   if(subOpen&&plan)subOpen.onclick=function(){plan.hidden=!plan.hidden};
@@ -8394,7 +8454,7 @@ function safeVal(i){var l=i.id?document.querySelector('label[for="'+i.id+'"]'):n
   if(!req)return null;if(i.getAttribute("data-pwd"))return "\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022";
   if(/email|username/.test(t))return "jane@example.com";if(/phone/.test(t))return "555-0100";if(/first/.test(t))return "Jane";if(/last/.test(t))return "Sample";if(/name/.test(t))return "Jane Sample";return "Example"}
 function safeLock(scope){var n=0;scope.querySelectorAll("input,textarea").forEach(function(i){var ty=(i.type||"text").toLowerCase();
-  if(["checkbox","radio","button","submit","hidden","file","range","color"].indexOf(ty)>-1||SAFE_SKIP.indexOf(i.id)>-1)return;n++;if(i.dataset.safe)return;i.dataset.safe="1";
+  if(["checkbox","radio","button","submit","hidden","file","range","color"].indexOf(ty)>-1||SAFE_SKIP.indexOf(i.id)>-1||i.closest("[data-safe-off]"))return;n++;if(i.dataset.safe)return;i.dataset.safe="1";
   i.readOnly=true;i.setAttribute("aria-readonly","true");i.setAttribute("autocomplete","off");i.classList.add("safe-ro");
   if(!i.value){var v=safeVal(i);if(v!==null)i.value=v;else if(!i.placeholder)i.placeholder="Example only"}});return n}
 function safeBanner(host,err){if(!host)return;var ex=host.firstElementChild;if(ex&&ex.classList.contains("mock-safe"))return;var d=document.createElement("div");d.className="mock-safe";d.setAttribute("role","note");
@@ -8403,7 +8463,7 @@ function safeSens(f){return !!f.querySelector("[data-pwd]")||Array.prototype.som
 var safeT=0;function safeScan(){safeT=0;var sc=document.querySelector(".scr.on");
   if(sc){var r=(location.hash.replace(/^#\/?/,"").split(/[?\/]/)[0])||"home",hit=SAFE_R.indexOf(r)>-1,locked=0;
     if(hit)locked=safeLock(sc);else sc.querySelectorAll("form,.mform").forEach(function(f){if(safeSens(f))locked+=safeLock(f)||1});
-    if(hit||locked)safeBanner(sc.querySelector(".wrap")||sc,!!sc.querySelector("form button[type=submit],form .btn:not([type=button]),#coPlace"))}
+    if((hit||locked)&&!sc.querySelector("[data-safe-off]"))safeBanner(sc.querySelector(".wrap")||sc,!!sc.querySelector("form button[type=submit],form .btn:not([type=button]),#coPlace"))}
   var dm=document.getElementById("dim");if(dm&&dm.classList.contains("on")){var mb=document.getElementById("mB");
     if(mb&&mb.querySelector("input,select,textarea")&&(mb.querySelector("[data-pwd]")||/payment method|card|password|api key/i.test(mb.textContent))){safeLock(mb);safeBanner(mb,false)}}}
 new MutationObserver(function(){if(!safeT)safeT=setTimeout(safeScan,20)}).observe(document.body,{childList:true,subtree:true});
@@ -10431,7 +10491,7 @@ function mount(){
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   /* r71: the revision shows on the Pages pill and as the first line of its menu, from one constant (the "Mockup rNN" text below is bumped each round) */
-  window.YL_REV=window.YL_REV||"Mockup r101".replace("Mockup ","");
+  window.YL_REV=window.YL_REV||"Mockup r102".replace("Mockup ","");
   /* r79 (Dec 14): the mockup is one page with # routes, so an open tab keeps an old revision until reloaded. Check for a newer one and offer a reload. */
   (function(){var cur=parseInt(String(window.YL_REV||"").replace(/\D/g,""),10)||0;function chk(){if(document.hidden||!window.fetch)return;fetch(location.pathname+"?ylrev="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/YL_REV\|\|"Mockup r(\d+)"/.exec(t||""),n=m?+m[1]:0;if(n>cur&&!document.getElementById("ylNewRev")){var d=document.createElement("div");d.id="ylNewRev";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:99999;background:#FFC523;color:#262626;border-radius:99px;padding:10px 16px;font:700 14px Montserrat,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:92vw";d.innerHTML='A newer mockup (r'+n+') is ready. <button type="button" style="margin-left:8px;border:0;background:#262626;color:#fff;border-radius:99px;padding:6px 12px;font:inherit;cursor:pointer">Reload</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}}).catch(function(){})}setInterval(chk,120000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setTimeout(chk,20000)})();
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup "+YL_REV+"</b>";
