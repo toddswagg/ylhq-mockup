@@ -10390,6 +10390,40 @@ html.ya-lock,html.ya-lock body{overflow:hidden}
 .ya-grid>.ya-card{width:calc((100% - 60px)/4)}
 @media(max-width:1100px){.ya-grid>.ya-card{width:calc((100% - 20px)/2)}}
 @media(max-width:600px){.ya-grid.on{gap:16px}.ya-grid>.ya-card{width:100%}}
+
+/* r116: uniform product cards */
+.ya-grid.on{display:grid!important;grid-template-columns:repeat(var(--n,4),minmax(0,258px));justify-content:center;gap:20px}
+.ya-grid>.ya-card{width:auto!important;display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.ya-card>.ya-img{aspect-ratio:16/9;width:100%}
+.ya-card>.ya-t{font:700 15.5px/1.35 Montserrat,system-ui,sans-serif;color:#262626;margin:0;padding:16px 16px 0;align-self:start}
+.ya-card>.ya-dim{font-size:13.5px;line-height:1.45;color:#666;margin:0;padding:6px 16px 0;align-self:start}
+.ya-card>.ya-slot{padding:14px 16px 0;align-self:end}
+.ya-card .ya-fl{display:block;font:700 12px Montserrat,system-ui,sans-serif;color:#262626;margin:0 0 5px}
+.ya-card .ya-sel,.ya-card .ya-stat{box-sizing:border-box;width:100%;height:40px;margin:0;border-radius:12px;font:600 13.5px 'Open Sans',sans-serif}
+.ya-card .ya-sel{border:1.5px solid #ddd;padding:0 12px;color:#262626;background:#fff;cursor:pointer}
+.ya-card .ya-stat{display:flex;align-items:center;gap:8px;padding:0 12px;border:1.5px solid #ecece8;background:#f7f7f4;color:#555}
+.ya-card .ya-stat svg{width:16px;height:16px;flex:none;padding:3px;border-radius:50%;background:#FFC523;color:#262626;stroke-width:2.6}
+.ya-card .ya-stat.soon svg{background:#ecece8;color:#777;stroke-width:2}
+.ya-card>.ya-act{padding:12px 16px 16px;display:flex;flex-direction:column;align-items:stretch}
+.ya-card .ya-btn{margin:0!important;width:100%;height:42px;box-sizing:border-box}
+.ya-card .ya-dl{margin-top:10px}
+.ya-card .ya-dl.off{color:#bbb;pointer-events:none}
+.ya-card.soon .ya-dim{color:#888}
+.ya-card>.ya-dim{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1100px){.ya-grid.on{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){
+.ya-grid.on{grid-template-columns:1fr!important;gap:14px}
+.ya-grid>.ya-card{grid-row:auto;grid-template-rows:auto auto 1fr auto;grid-template-columns:112px minmax(0,1fr);row-gap:0}
+.ya-card>.ya-img{grid-column:1;grid-row:1/5;aspect-ratio:auto;height:100%}
+.ya-card>.ya-t,.ya-card>.ya-dim,.ya-card>.ya-slot,.ya-card>.ya-act{grid-column:2}
+.ya-card>.ya-t{font-size:14.5px;padding:12px 14px 0;min-height:calc(2 * 1.35em);box-sizing:content-box}
+.ya-card>.ya-dim{font-size:12.5px;padding:4px 14px 0}
+.ya-card>.ya-slot{padding:10px 14px 0}
+.ya-card .ya-sel,.ya-card .ya-stat{height:36px;font-size:13px}
+.ya-card>.ya-act{padding:10px 14px 12px}
+.ya-card .ya-btn{height:40px}
+.ya-card .ya-dl{margin-top:8px}
+}
 </style>
 <script id="yai-js">
 (function(){
@@ -10423,16 +10457,22 @@ function render(root,arg,q,raw){
   img:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="m21 16-5-5-8 8"/></svg>',
   dl:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 20h14"/></svg>',
   x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>'};
- var DIM={ps:"8.5 x 11 in · folded and sealed",l10:"8.5 x 11 in letter · #10 envelope",linv:"8.5 x 11 in letter · 6.5 x 4.75 in envelope",grc:"11 x 8.5 in flat · folds to 5.5 x 8.5 in",pc425:"5.5 x 4.25 in",pch:"8.5 x 5.5 in",pcj:"11 x 5.5 in",hwl10:"8.5 x 11 in letter · handwritten #10 envelope",hwlinv:"8.5 x 11 in letter · handwritten invitation envelope",hwgc:"5.5 x 8.5 in flat · folds to 5.5 x 4.25 in"};
+ var DIM={ps:"8.5 x 11 in · folded and sealed",l10:"8.5 x 11 in letter",linv:"8.5 x 11 in letter",grc:"Folds to 5.5 x 8.5 in",pc425:"5.5 x 4.25 in",pch:"8.5 x 5.5 in",pcj:"11 x 5.5 in",hwl10:"8.5 x 11 in letter",hwlinv:"8.5 x 11 in letter",hwgc:"Folds to 5.5 x 4.25 in",hwpc:"4.25 x 5.5 in",hwpch:"8.5 x 5.5 in"};
  var COPY_L=I.copy+'<span>Copy prompt</span>';
- function card(p){var has=p.prompts.length,first=has?pById(p.prompts[0].id):null;
-  var sel=has&&p.prompts.length>1?'<label class="ya-fl" for="ya-s-'+p.key+'">Style</label><select class="ya-sel" id="ya-s-'+p.key+'" data-style="'+esc(p.key)+'">'+p.prompts.map(function(pr,i){return '<option value="'+i+'">'+esc(pr.label)+'</option>'}).join("")+'</select>':'';
-  var note=has&&p.prompts[0].note?'<p class="ya-note" data-note>'+esc(p.prompts[0].note)+'</p>':(has?'<p class="ya-note" data-note hidden></p>':'');
-  return '<article class="ya-card'+(has?'':' soon')+(p.key===hlKey?' hl':'')+'" data-key="'+esc(p.key)+'"><div class="ya-img"><img loading="lazy" src="'+esc(tplImg(p.tpl))+'" alt="">'+(has?'':'<span class="ya-badge">Prompt coming soon</span>')+'</div><div class="ya-cb"><h3>'+esc(p.name)+'</h3><p class="ya-dim">'+(has?esc(DIM[p.key]||(first.facts&&first.facts.Size)||""):"Prompt coming soon")+'</p>'+sel+note+
-  (has?'<button type="button" class="btn ya-btn" data-copy="'+esc(first.file)+'">'+COPY_L+'</button><a class="ya-dl" href="ai-prompts/'+esc(first.file)+'" download data-dl>'+I.dl+'Download .md</a>':'<button type="button" class="btn sec ya-btn" disabled>Copy prompt</button>')+'</div></article>'}
+ function card(p){var has=p.prompts.length,first=has?pById(p.prompts[0].id):null,multi=has&&p.prompts.length>1;
+  var IC_ST='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',IC_CL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>';
+  var slot=multi?'<select class="ya-sel" id="ya-s-'+p.key+'" data-style="'+esc(p.key)+'">'+p.prompts.map(function(pr,i){return '<option value="'+i+'">'+esc(pr.label)+'</option>'}).join("")+'</select>':
+   (has?'<span class="ya-stat" id="ya-s-'+p.key+'">'+IC_ST+'<span>Single style</span></span>':'<span class="ya-stat soon" id="ya-s-'+p.key+'">'+IC_CL+'<span>Coming soon</span></span>');
+  return '<article class="ya-card'+(has?'':' soon')+(p.key===hlKey?' hl':'')+'" data-key="'+esc(p.key)+'">'+
+   '<div class="ya-img"><img loading="lazy" src="'+esc(tplImg(p.tpl))+'" alt="">'+'</div>'+
+   '<h3 class="ya-t">'+esc(p.name)+'</h3>'+
+   '<p class="ya-dim">'+esc(DIM[p.key]||(first&&first.facts&&first.facts.Size)||"")+'</p>'+
+   '<div class="ya-slot">'+(multi?'<label class="ya-fl" for="ya-s-'+p.key+'">Style</label>':'<span class="ya-fl">Style</span>')+slot+'</div>'+
+   '<div class="ya-act">'+(has?'<button type="button" class="btn ya-btn" data-copy="'+esc(first.file)+'">'+COPY_L+'</button><a class="ya-dl" href="ai-prompts/'+esc(first.file)+'" download data-dl>'+I.dl+'Download .md</a>':'<button type="button" class="btn sec ya-btn" disabled>'+COPY_L+'</button><span class="ya-dl off" aria-hidden="true">'+I.dl+'Download .md</span>')+'</div>'+
+   '</article>'}
  function rulesByProduct(){return D.products.filter(function(p){return p.prompts.length}).map(function(p){return '<details class="yai-zd ya-rp"><summary>'+esc(p.name)+'</summary><div class="yai-zt">'+p.prompts.map(function(pr){var m=pById(pr.id);return '<div class="ya-rpi">'+(p.prompts.length>1||pr.note?'<h5>'+esc(pr.label)+'</h5>':'')+(m.facts&&m.facts.Size?'<ul class="yai-facts"><li><b>Size</b> '+esc(m.facts.Size)+'</li></ul>':'')+(pr.note?'<p class="yai-note">'+esc(pr.note)+'</p>':'')+(m.g?gline(m.g)+zbox(m.g):'')+'</div>'}).join("")+'</div></details>'}).join("")}
  var tabs=D.cats.map(function(c){return '<button type="button" role="tab" class="ya-tab'+(c.k===cat?' on':'')+'" aria-selected="'+(c.k===cat)+'" data-tab="'+c.k+'">'+c.k+'<span>'+c.n+'</span></button>'}).join("");
- var grids=D.cats.map(function(c){return '<div class="ya-grid'+(c.k===cat?' on':'')+'" role="tabpanel" data-cat="'+c.k+'">'+D.products.filter(function(p){return p.cat===c.k}).map(card).join("")+'</div>'}).join("");
+ var grids=D.cats.map(function(c){return '<div class="ya-grid'+(c.k===cat?' on':'')+'" role="tabpanel" data-cat="'+c.k+'" style="--n:'+(c.n===4?4:3)+'">'+D.products.filter(function(p){return p.cat===c.k}).map(card).join("")+'</div>'}).join("");
  var upForm='<div class="yai-up"><div><div class="row"><label for="yai-name">Design Name</label><input type="text" id="yai-name" placeholder="For example, Spring postcard" autocomplete="off"></div><div class="row"><label for="yai-prod">Product</label><select id="yai-prod">'+D.products.filter(function(p){return p.prompts.length}).map(function(p){return '<option value="'+esc(p.key)+'"'+(p.key===hlKey?' selected':'')+'>'+esc(p.name)+'</option>'}).join("")+'</select></div><div class="row"><label for="yai-file">PDF or HTML from Your AI Tool</label><input type="file" id="yai-file" accept=".pdf,.html,.htm,.png,.jpg,.jpeg,application/pdf,text/html,image/png,image/jpeg"><p class="yai-note" style="margin:6px 0 0">PDF is best. HTML works if it follows the prompt. PNG or JPG at 300 ppi is a last resort.</p></div><label class="yai-chk"><input type="checkbox" id="yai-rights"><span>I own or have the rights to every image and logo in this design.</span></label><p class="yai-fee" style="margin:10px 0 0;padding:10px 12px;border:1.5px solid #f5c400;background:#fffbe6;border-radius:12px;font-size:13.5px"><b>$65 design fee.</b> A design made with AI or uploaded is custom work, so our designers build the template for you.</p><p class="yai-err" id="yai-err"></p><button type="button" class="yai-btn" id="yai-go">Upload for designer review</button></div><div class="yai-qc"><h3>What Happens Next</h3><ul id="yai-qc" class="yai-tl"><li data-s="1"><b>Received</b><span>We have your file.</span></li><li data-s="2"><b>Designer Review</b><span>A YLHQ designer downloads it and checks the locked areas, bleed and cut.</span></li><li data-s="3"><b>Template Ready</b><span>The template is built in your account. You get a proof to approve.</span></li></ul><p class="yai-note" id="yai-qcn">Starts when you upload.</p></div></div>';
  var h='<div class="ya-page'+(emb()?' ya-emb':'')+'">'+
  '<section class="lo-hero ya-hero"><div class="wrap"><div class="roa-in ya-in"><div class="ya-copy">'+
@@ -10630,7 +10670,7 @@ function mount(){
  }else{
   var old=document.querySelector("header.hdr");if(old)old.insertAdjacentHTML("beforebegin",h);else document.body.insertAdjacentHTML("afterbegin",h);
   /* r71: the revision shows on the Pages pill and as the first line of its menu, from one constant (the "Mockup rNN" text below is bumped each round) */
-  window.YL_REV=window.YL_REV||"Mockup r115".replace("Mockup ","");
+  window.YL_REV=window.YL_REV||"Mockup r116".replace("Mockup ","");
   /* r79 (Dec 14): the mockup is one page with # routes, so an open tab keeps an old revision until reloaded. Check for a newer one and offer a reload. */
   (function(){var cur=parseInt(String(window.YL_REV||"").replace(/\D/g,""),10)||0;function chk(){if(document.hidden||!window.fetch)return;fetch(location.pathname+"?ylrev="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){var m=/YL_REV\|\|"Mockup r(\d+)"/.exec(t||""),n=m?+m[1]:0;if(n>cur&&!document.getElementById("ylNewRev")){var d=document.createElement("div");d.id="ylNewRev";d.setAttribute("role","status");d.style.cssText="position:fixed;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));z-index:99999;background:#FFC523;color:#262626;border-radius:99px;padding:10px 16px;font:700 14px Montserrat,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.18);max-width:92vw";d.innerHTML='A newer mockup (r'+n+') is ready. <button type="button" style="margin-left:8px;border:0;background:#262626;color:#fff;border-radius:99px;padding:6px 12px;font:inherit;cursor:pointer">Reload</button>';d.querySelector("button").onclick=function(){location.reload()};document.body.appendChild(d)}}).catch(function(){})}setInterval(chk,120000);document.addEventListener("visibilitychange",function(){if(!document.hidden)chk()});setTimeout(chk,20000)})();
   var l=document.querySelector("#mocktag .lbl");if(l)l.innerHTML="<b>Mockup "+YL_REV+"</b>";
